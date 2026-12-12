@@ -43,3 +43,15 @@ The main statements in [SheafExterior](../GR/SheafExterior.lean) are in the name
 | `ordinary_d` | The ordinary form read on a plot differentiates by mathlib's exterior derivative. |
 
 The sheaf results use smooth manifolds without boundary in Lean's `Type`, with a finite real coordinate index type. Neither a metric nor a dimension of four is required.
+
+## Products and integration
+
+[ZeroForms](../GR/ZeroForms.lean) identifies scalars with zero-forms and evaluates their exterior derivatives on a single path. The value is precisely the coefficient of the first-order term in the scalar along that path.
+
+For a form of degree $p$ and a form of degree $q$, concatenate their arguments, sum with the signs of all permutations and divide by $p!q!$. [TensorProduct](../GR/TensorProduct.lean) proves that concatenation and rearrangement preserve the fan identities. [ExteriorProduct](../GR/ExteriorProduct.lean) verifies alternation by pairing opposite summands. [SheafWedge](../GR/SheafWedge.lean) defines this product directly on internal paths and proves it commutes with pullback and with reading the form on a plot. For example [CoordinateArea](../GR/CoordinateArea.lean) proves at every stage that
+
+$$
+(dx^i\wedge dx^j)(v,w)=v_iw_j-w_iv_j.
+$$
+
+[SheafFormLinearity](../GR/SheafFormLinearity.lean) proves real linearity of the exterior derivative. [ChainPairing](../GR/ChainPairing.lean) proves real linearity of integration in the form. By [Stokes](stokes.md), closed forms take equal values on homologous chains, and the integral on a cycle is unchanged by adding an exact form. These statements use explicit boundary and primitive witnesses. They make no claim of a de Rham isomorphism.

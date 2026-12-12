@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · 12 December 2026 · **M1, M3, M4 and M10 meet their stated criteria here.**
+[Overview](README.md) · 12 December 2026 · **M1, M2, M3, M4 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 57.559… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 57.916… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -25,14 +25,14 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M2
 
-**Calculus · 10 points.** Tangent paths 100, vector fields 100, tensors 100, differential forms 75, exterior derivative 100, integration 100, Stokes 100.
+**Calculus · 10 points.** Tangent paths 100, vector fields 100, tensors 100, differential forms 100, exterior derivative 100, integration 100, Stokes 100.
 
 [GluedFields](GR/GluedFields.lean) identifies global sections with matching fields. [AtlasConnection](GR/AtlasConnection.lean) constructs differential operators, and [TransportTensor](GR/TransportTensor.lean) treats tensor slots along edges. [TensorBasis](GR/TensorBasis.lean), [TensorTransform](GR/TensorTransform.lean) and [TensorDescent](GR/TensorDescent.lean) classify natural multilinear functions of paths of any finite covariant rank and prove the pullback and overlap laws.
 
 - [x] Construct the tangent bundle from infinitesimal paths and its sections.
 - [x] Construct [alternating functions on internal paths](docs/forms.md) in every degree. [SheafFormDescent](GR/SheafFormDescent.lean) proves their equivalence with forms on the chart quotient. [SheafExterior](GR/SheafExterior.lean) proves naturality, uniqueness on plots and d² = 0.
 - [x] Establish [integration and Stokes on oriented smooth cubical chains](docs/stokes.md), with the [change of parameters law](GR/IntegrationOrientation.lean) and [boundary squared equal to zero](GR/BoundarySquared.lean). This is real integration with an explicit chain as input. It does not construct a fundamental chain on every manifold.
-- [ ] Complete the form operations with the exterior product and its pullback law.
+- [x] Construct the [exterior product on sheaf paths](GR/SheafWedge.lean) and prove its pullback law, the [coordinate minor formula](GR/CoordinateArea.lean) and [linearity](GR/SheafFormLinearity.lean). [ChainPairing](GR/ChainPairing.lean) proves invariance for homologous cycles and cohomologous forms.
 
 ## M3
 

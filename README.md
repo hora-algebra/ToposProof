@@ -26,18 +26,18 @@ An alternating function of infinitesimal paths defines a differential form. Alte
 
 [Stokes on oriented cubical chains](docs/stokes.md) · [Integration theorem](GR/CubicalStokes.lean) · [Boundary squared](GR/BoundarySquared.lean)
 
-For finite integer combinations of parametrized boxes, the integral of the exterior derivative equals the integral over the signed faces. The geometric boundary squares to zero. The sign of a change of parameters is governed by its Jacobian determinant.
+For finite integer combinations of parametrized boxes, the integral of the exterior derivative equals the integral over the signed faces. The geometric boundary squares to zero. [Closed forms integrate equally over homologous chains](GR/ChainPairing.lean). The sign of a change of parameters is governed by its Jacobian determinant.
 
 ## Milestones · マイルストーン
 
-**4 of 10 milestones complete · 57.6 / 100 weighted coverage** · 12 December 2026
+**5 of 10 milestones complete · 57.9 / 100 weighted coverage** · 12 December 2026
 
 [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones) · [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
 | Milestone | Coverage | Points | Next proof or construction |
 |---|---:|---:|---|
 | [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 100% | 12.0 / 12 | ✓ [Local smooth line and descent over open covers](docs/sheaf.md) |
-| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 96% | 9.6 / 10 | Exterior products and their pullback law |
+| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 100% | 10.0 / 10 | ✓ [Exterior calculus and Stokes on cubical chains](docs/stokes.md) |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 100% | 12.0 / 12 | ✓ [Maximal geodesics and parallel transport](docs/motion.md) |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
 | [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 50% | 6.0 / 12 | Integrated action with boundary hypotheses |
@@ -51,7 +51,7 @@ The [initial release](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38
 
 [日本語の研究報告（測地線までの版、PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
 
-無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
+無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外積・外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
 
 ## A test case where scalars miss geometry
 
@@ -75,4 +75,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 270 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,144 declarations including 1,996 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 278 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,240 declarations including 2,039 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
