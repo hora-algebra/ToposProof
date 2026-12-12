@@ -18,6 +18,10 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 
 On every closed coordinate box, vary the inverse metric over the dual numbers. The boundary term is the integral of an explicit flux form. Fixing the first jet of the variation on the faces removes this term. In vacuum, stationarity on all such boxes is equivalent to the Einstein equation with cosmological term. For a symmetric source the corresponding test uses prescribed virtual work.
 
+[Conservation from parallel transport](docs/divergence.md) · [Balance law](GR/IntrinsicBalance.lean)
+
+Parallel transport of both arguments of a stress tensor measures its covariant derivative. A trace independent of the frame gives the divergence. The intrinsic field equation implies stress conservation for constant cosmological term and constant invertible coupling.
+
 ## Free fall and parallel transport
 
 [Geodesics and transport over real time](docs/motion.md) · [Maximal geodesic theorem](GR/MaximalPlot.lean) · [Global parallel transport theorem](GR/PlotTransport.lean)
@@ -81,4 +85,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 289 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,426 declarations including 2,122 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 295 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,469 declarations including 2,145 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

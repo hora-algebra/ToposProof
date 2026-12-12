@@ -52,6 +52,7 @@ import GR.Derivative
 import GR.Descent
 import GR.Deviation
 import GR.DifferentialEquiv
+import GR.DivergenceIsometry
 import GR.DoublePaths
 import GR.DualOrbit
 import GR.Edge
@@ -95,12 +96,14 @@ import GR.Gluing
 import GR.Harmonic
 import GR.HilbertAction
 import GR.Horizontal
+import GR.HorizontalSlope
 import GR.Infinitesimal
 import GR.InfinitesimalFan
 import GR.InfinitesimalVariation
 import GR.IntegrationOrientation
 import GR.InternalLogic
 import GR.InternalTangent
+import GR.IntrinsicBalance
 import GR.IntrinsicConnection
 import GR.IntrinsicEinstein
 import GR.IntrinsicGeodesic
@@ -150,10 +153,13 @@ import GR.Oriented
 import GR.OrientedBox
 import GR.OrientedTransfer
 import GR.OverlapMaps
+import GR.PairTrace
 import GR.PairingSlope
 import GR.Palatini
 import GR.ParallelMetric
 import GR.PathContraction
+import GR.PathCovariant
+import GR.PathDivergence
 import GR.PathEquation
 import GR.PathFields
 import GR.PathForms

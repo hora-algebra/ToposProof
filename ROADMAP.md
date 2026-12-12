@@ -57,7 +57,7 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 **Field equations · 12 points.** Action with cosmological term 100, conservation 100, perfect fluid 0, Maxwell 50.
 
-[SheafCorrespondence](GR/SheafCorrespondence.lean) and [the sheaf formulation](docs/plots.md) treat arbitrary plots, perfect pairings and observer sections. [IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
+[SheafCorrespondence](GR/SheafCorrespondence.lean) and [the sheaf formulation](docs/plots.md) treat arbitrary plots, perfect pairings and observer sections. [IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities. [Divergence from horizontal paths](docs/divergence.md) gives the [intrinsic source balance](GR/IntrinsicBalance.lean) and its [isometry law](GR/DivergenceIsometry.lean).
 
 - [x] Derive the equations from an [integrated action](docs/action.md). The proof retains [the boundary integral](GR/HilbertAction.lean), then fixes the first jet of the variation and proves [equivalence on spacetime plots](GR/SpacetimeAction.lean). General symmetric sources enter as virtual work.
 - [ ] Establish intrinsic conservation for perfect fluids and Maxwell fields.
