@@ -12,6 +12,12 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 
 [The intrinsic Levi-Civita theorem](docs/connection.md) characterizes the unique connection by a metric law on double paths and symmetry under the canonical flip. [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
+## The action principle
+
+[Integrated first variation](docs/action.md) · [Boundary formula](GR/HilbertAction.lean) · [Equivalence on spacetime plots](GR/SpacetimeAction.lean)
+
+On every closed coordinate box, vary the inverse metric over the dual numbers. The boundary term is the integral of an explicit flux form. Fixing the first jet of the variation on the faces removes this term. In vacuum, stationarity on all such boxes is equivalent to the Einstein equation with cosmological term. For a symmetric source the corresponding test uses prescribed virtual work.
+
 ## Free fall and parallel transport
 
 [Geodesics and transport over real time](docs/motion.md) · [Maximal geodesic theorem](GR/MaximalPlot.lean) · [Global parallel transport theorem](GR/PlotTransport.lean)
@@ -30,7 +36,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 
 ## Milestones · マイルストーン
 
-**5 of 10 milestones complete · 57.9 / 100 weighted coverage** · 12 December 2026
+**5 of 10 milestones complete · 59.4 / 100 weighted coverage** · 12 December 2026
 
 [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones) · [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
@@ -40,7 +46,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 | [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 100% | 10.0 / 10 | ✓ [Exterior calculus and Stokes on cubical chains](docs/stokes.md) |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 100% | 12.0 / 12 | ✓ [Maximal geodesics and parallel transport](docs/motion.md) |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
-| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 50% | 6.0 / 12 | Integrated action with boundary hypotheses |
+| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 63% | 7.5 / 12 | Intrinsic fluid and Maxwell conservation |
 | [M6 · Solutions / 厳密解と観測](ROADMAP.md#m6) | 13% | 1.5 / 12 | Schwarzschild exterior and redshift |
 | [M7 · Weak fields / 弱重力](ROADMAP.md#m7) | 0% | 0 / 8 | Linearized equations and gauge transformations |
 | [M8 · Causality / 因果構造](ROADMAP.md#m8) | 4% | 0.4 / 10 | Extend pointwise cones to causal curves |
@@ -51,7 +57,7 @@ The [initial release](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38
 
 [日本語の研究報告（測地線までの版、PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
 
-無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外積・外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
+無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外積・外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．さらに，各座標近傍で作用を積分し，境界で逆計量の変分とその一次微分を固定すると，停留条件が層上の Einstein 方程式と同値になることを証明した．対称な源がある場合は，その仮想仕事を指定する．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
 
 ## A test case where scalars miss geometry
 
@@ -75,4 +81,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 278 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,240 declarations including 2,039 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 289 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,426 declarations including 2,122 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

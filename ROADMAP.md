@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 57.916… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 0 + 50) / 400 = 7.5 points. The total is 59.416… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -55,11 +55,12 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M5
 
-**Field equations · 12 points.** Action with cosmological term 50, conservation 100, perfect fluid 0, Maxwell 50.
+**Field equations · 12 points.** Action with cosmological term 100, conservation 100, perfect fluid 0, Maxwell 50.
 
 [SheafCorrespondence](GR/SheafCorrespondence.lean) and [the sheaf formulation](docs/plots.md) treat arbitrary plots, perfect pairings and observer sections. [IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
 
-- [ ] Derive the equations from an integrated action with justified boundary treatment. Establish intrinsic conservation for perfect fluids and Maxwell fields.
+- [x] Derive the equations from an [integrated action](docs/action.md). The proof retains [the boundary integral](GR/HilbertAction.lean), then fixes the first jet of the variation and proves [equivalence on spacetime plots](GR/SpacetimeAction.lean). General symmetric sources enter as virtual work.
+- [ ] Establish intrinsic conservation for perfect fluids and Maxwell fields.
 
 ## M6
 
