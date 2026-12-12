@@ -30,6 +30,10 @@ For a unit velocity field, energy balance and the relativistic Euler equation to
 
 The electromagnetic field is a two-form. Its stress is the unique pairing given by the metric trace adjustment of the quadratic field tensor. Source-free fields have conserved stress. With current, the divergence is the Lorentz force term in the stated convention.
 
+[Coupled Einstein–Maxwell action](docs/coupled.md) · [Joint variational theorem](GR/JointAction.lean)
+
+For a closed electromagnetic field and constant invertible coupling, stationarity of a single action under simultaneous metric and exact field variations is equivalent to the coupled equations. Here the electromagnetic stress follows by varying the action itself.
+
 ## Free fall and parallel transport
 
 [Geodesics and transport over real time](docs/motion.md) · [Maximal geodesic theorem](GR/MaximalPlot.lean) · [Global parallel transport theorem](GR/PlotTransport.lean)
@@ -93,4 +97,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 313 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,610 declarations including 2,235 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 326 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,714 declarations including 2,298 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
