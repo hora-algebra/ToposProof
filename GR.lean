@@ -62,11 +62,17 @@ import GR.EinsteinLocal
 import GR.Etale
 import GR.EtaleConnection
 import GR.EtaleEinstein
+import GR.EulerPaths
 import GR.ExteriorDerivative
 import GR.ExteriorProduct
 import GR.FibreTrace
 import GR.FieldCalculus
 import GR.FieldChart
+import GR.FlowKinematics
+import GR.FluidAtlas
+import GR.FluidEuler
+import GR.FluidStress
+import GR.FluidTensor
 import GR.FormBasis
 import GR.FormComparison
 import GR.FormDescent
@@ -106,6 +112,7 @@ import GR.InternalTangent
 import GR.IntrinsicBalance
 import GR.IntrinsicConnection
 import GR.IntrinsicEinstein
+import GR.IntrinsicFluid
 import GR.IntrinsicGeodesic
 import GR.IntrinsicTransport
 import GR.Inverse
@@ -167,6 +174,7 @@ import GR.PathMetric
 import GR.PathOrientation
 import GR.PathTensor
 import GR.PathTransport
+import GR.PerfectFluid
 import GR.PerfectPairing
 import GR.PlotCurves
 import GR.PlotGeodesic
@@ -274,6 +282,7 @@ import GR.VacuumScalar
 import GR.Variation
 import GR.VectorField
 import GR.VectorTransfer
+import GR.VelocityGradient
 import GR.VolumeElement
 import GR.VolumeFlux
 import GR.Wave

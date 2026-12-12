@@ -22,6 +22,10 @@ On every closed coordinate box, vary the inverse metric over the dual numbers. T
 
 Parallel transport of both arguments of a stress tensor measures its covariant derivative. A trace independent of the frame gives the divergence. The intrinsic field equation implies stress conservation for constant cosmological term and constant invertible coupling.
 
+[Perfect fluid equations](docs/fluid.md) · [Energy balance, Euler and dust free fall](GR/PerfectFluid.lean)
+
+For a unit velocity field, energy balance and the relativistic Euler equation together are equivalent to conservation of perfect fluid stress. Pressureless dust with invertible energy density has zero acceleration.
+
 ## Free fall and parallel transport
 
 [Geodesics and transport over real time](docs/motion.md) · [Maximal geodesic theorem](GR/MaximalPlot.lean) · [Global parallel transport theorem](GR/PlotTransport.lean)
@@ -40,7 +44,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 
 ## Milestones · マイルストーン
 
-**5 of 10 milestones complete · 59.4 / 100 weighted coverage** · 12 December 2026
+**5 of 10 milestones complete · 62.4 / 100 weighted coverage** · 12 December 2026
 
 [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones) · [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
@@ -50,7 +54,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 | [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 100% | 10.0 / 10 | ✓ [Exterior calculus and Stokes on cubical chains](docs/stokes.md) |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 100% | 12.0 / 12 | ✓ [Maximal geodesics and parallel transport](docs/motion.md) |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
-| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 63% | 7.5 / 12 | Intrinsic fluid and Maxwell conservation |
+| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 88% | 10.5 / 12 | Maxwell equations and intrinsic stress conservation |
 | [M6 · Solutions / 厳密解と観測](ROADMAP.md#m6) | 13% | 1.5 / 12 | Schwarzschild exterior and redshift |
 | [M7 · Weak fields / 弱重力](ROADMAP.md#m7) | 0% | 0 / 8 | Linearized equations and gauge transformations |
 | [M8 · Causality / 因果構造](ROADMAP.md#m8) | 4% | 0.4 / 10 | Extend pointwise cones to causal curves |
@@ -85,4 +89,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 295 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,469 declarations including 2,145 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 304 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,539 declarations including 2,192 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
