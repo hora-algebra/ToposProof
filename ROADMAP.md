@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · Baseline of 12 December 2026 · **All ten milestones are open.**
+[Overview](README.md) · Development branch, 12 December 2026 · **M4 meets its stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,44 +12,47 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 75 + 0 + 50) / 400 = 5.25 points. The total is 27.595… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 47.595… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
-**Foundations · 12 points.** Internal logic 0, smooth reals 0, infinitesimal object 50, Kock–Lawvere 50, microlinearity 0, scope of model 50.
+**Foundations · 12 points.** Internal logic 100, smooth reals 75, infinitesimal object 100, Kock–Lawvere 100, microlinearity 100, scope of model 100.
 
-[Infinitesimal](GR/Infinitesimal.lean) proves a Kock–Lawvere result for natural families. [Yoneda](GR/Yoneda.lean) explains the polynomial restriction of affine observables. Smooth real functions require additional structure.
+[Smooth stages](docs/smooth.md) covers the internal logic, smooth charts, tangent extension and Kock–Lawvere isomorphism. [GluedLimits](GR/GluedLimits.lean) proves preservation of connected diagrams of extensions covering real reductions. It applies to the glued spacetime, with the hypotheses on the diagram given explicitly.
 
-- [ ] Specify an internal model and smooth line, verify the infinitesimal axioms and prove the required limit diagrams for microlinear spaces. Identify which spaces are covered.
+- [x] Verify the infinitesimal axioms and gluing on the specified spaces.
+- [ ] Address locality of the smooth line and open-cover descent. A presheaf model can have generalized elements that require more than one open to test a disjunction.
 
 ## M2
 
-**Calculus · 10 points.** Tangent paths 50, vector fields 0, tensors 50, differential forms 0, exterior derivative 0, integration 0, Stokes 0.
+**Calculus · 10 points.** Tangent paths 100, vector fields 100, tensors 75, differential forms 0, exterior derivative 0, integration 0, Stokes 0.
 
-[SyntheticChart](GR/SyntheticChart.lean) supplies directional differentiation and a chain rule. [Tensor](GR/Tensor.lean) handles tensor calculations in coordinates.
+[GluedFields](GR/GluedFields.lean) identifies global sections with matching fields. [AtlasConnection](GR/AtlasConnection.lean) constructs differential operators, and [TransportTensor](GR/TransportTensor.lean) treats tensor slots along edges. A general classification of path tensors remains to be done.
 
-- [ ] Construct the tangent bundle from infinitesimal paths and its sections. Prove tensor and form operations are intrinsic, prove d² = 0, and derive Stokes with orientation and boundary hypotheses.
+- [x] Construct the tangent bundle from infinitesimal paths and its sections.
+- [ ] Prove tensor and form operations are intrinsic, prove d² = 0, and derive Stokes with orientation and boundary hypotheses.
 
 ## M3
 
-**Lorentz geometry · 12 points.** Nondegeneracy 75, signature 50, time orientation 25, Levi-Civita 75, geodesics 50, parallel transport 25.
+**Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 75, Levi-Civita 100, geodesics 50, parallel transport 50.
 
-[Koszul](GR/Koszul.lean) treats Levi-Civita data. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
+[TimeOrientation](GR/TimeOrientation.lean) proves a comparison including the choice of timelike field. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
 
-- [ ] Construct time-oriented Lorentz metrics and prove existence and uniqueness of their intrinsic torsion-free metric connection. Recover geodesics and parallel transport with precise existence hypotheses.
+- [x] Construct Lorentz metrics with a timelike observer and prove existence and uniqueness of the infinitesimal torsion-free metric connection.
+- [ ] Compare time directions independently of the representative observer. Recover geodesics and parallel transport with precise existence hypotheses.
 
 ## M4
 
-**Curvature · 10 points.** Riemann, Ricci, scalar curvature, tensor symmetries, both Bianchi identities and Einstein divergence each score 75.
+**Curvature · 10 points.** Riemann, Ricci, scalar curvature, tensor symmetries, both Bianchi identities and Einstein divergence each score 100 on the specified smooth atlas model.
 
-[Bianchi](GR/Bianchi.lean), [Contract](GR/Contract.lean) and [Conservation](GR/Conservation.lean) give the algebraic identities. [CurvatureChart](GR/CurvatureChart.lean) tracks coordinate changes.
+[Transport](docs/transport.md) explains the proof chain. [LoopCurvature](GR/LoopCurvature.lean) supplies the contractions and overlap law. [TransportTensor](GR/TransportTensor.lean) proves the symmetries and differential identities for the transported tensors. [AtlasConnection](GR/AtlasConnection.lean) gives the curvature commutator for arbitrary matching fields.
 
-- [ ] Compute transport around an infinitesimal rectangle over the ring with d² = e² = 0 and de retained. Fix loop orientation and prove agreement of the de coefficient with chart curvature.
-- [ ] Prove the comparison is natural on overlaps and carries all contractions, symmetries and differential identities to the intrinsic theory.
+- [x] Compute transport around an infinitesimal rectangle over the ring with d² = e² = 0 and de retained. Fix loop orientation and prove agreement of the de coefficient with chart curvature.
+- [x] Prove the comparison is natural on overlaps and carries all contractions, symmetries and differential identities to the intrinsic theory.
 
 ## M5
 
-**Field equations · 12 points.** Action with cosmological term 50, conservation 75, perfect fluid 0, Maxwell 50.
+**Field equations · 12 points.** Action with cosmological term 50, conservation 100, perfect fluid 0, Maxwell 50.
 
 [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
 
@@ -85,8 +88,8 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M10
 
-**Classical comparison · 6 points.** Smooth spacetime interpretation 50, metric 50, connection 50, curvature 50, field equations 50, global bridge 0.
+**Classical comparison · 6 points.** Smooth spacetime interpretation 75, metric 75, connection 75, curvature 75, field equations 100, global bridge 75.
 
-[Comparison](GR/Comparison.lean) uses real dual-number probes for a chart-level interpretation. [OpenCover](GR/OpenCover.lean), [Manifold](GR/Manifold.lean) and [Descent](GR/Descent.lean) provide gluing and compatibility results.
+[SyntheticManifold](GR/SyntheticManifold.lean) compares solution spaces for a fixed atlas. [GluedSpace](GR/GluedSpace.lean) and [GluedFields](GR/GluedFields.lean) compare global scalars and tangent sections. See [the precise scope](docs/fields.md).
 
 - [ ] Prove the comparison on smooth spacetimes is compatible with restrictions, change of atlas and gluing. Establish preservation and reflection of the geometric structures and equations on its stated domain.

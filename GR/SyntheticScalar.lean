@@ -111,6 +111,6 @@ theorem diff_partial : Partial (diff (U:=U)) where
     obtain ⟨f,rfl⟩ := (smoothEquiv U).surjective F
     rw [diff_eq, diff_eq, diff_eq, diff_eq, partials.comm]
 
-def patch (U : Domain I) : Patch I := ⟨Functions U, diff, diff_partial⟩
+abbrev patch (U : Domain I) : Patch I := ⟨Functions U, diff, diff_partial⟩
 
 end GR.Synthetic
