@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 100) / 400 = 12 points. The total is 63.916… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 100) / 400 = 12 points. The total is 64.416… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -65,11 +65,13 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M6
 
-**Solutions and observables · 12 points.** Minkowski 75, Schwarzschild 0, Kerr 0, FLRW 0, gravitational redshift 0, light bending 0.
+**Solutions and observables · 12 points.** Minkowski 100, Schwarzschild 0, Kerr 0, FLRW 0, gravitational redshift 0, light bending 0.
 
 [WaveFlat](GR/WaveFlat.lean) treats flatness in the exact wave family. [WaveVariation](GR/WaveVariation.lean) relates harmonicity to local variation. The additional exact wave results are tracked separately in the [overview](README.md).
 
-- [ ] Verify the four metrics on specified domains against their appropriate field equations and derive redshift and light bending from observer and geodesic data.
+- [x] Verify [Minkowski spacetime](docs/solutions.md#minkowski-spacetime) on all of real four-space, including vanishing of the two-route curvature experiment and complete [inertial motion](GR/InertialPaths.lean).
+- [ ] Verify Schwarzschild, Kerr and FLRW on specified domains against their appropriate field equations.
+- [ ] Derive redshift and light bending from observer and geodesic data.
 
 ## M7
 

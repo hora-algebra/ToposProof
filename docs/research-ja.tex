@@ -22,7 +22,7 @@
 \fancyhead[L]{\sffamily\bfseries\small\color{sea}GR IN SDG\quad\color{quiet}研究報告}
 \fancyhead[R]{\small\sffamily\color{quiet}2026 年 12 月 12 日}
 \fancyfoot[L]{\footnotesize\href{https://github.com/hora-algebra/gr-in-sdg}{\texttt{github.com/hora-algebra/gr-in-sdg}}}
-\fancyfoot[R]{\sffamily\small\color{quiet}\thepage\enspace / \enspace 3}
+\fancyfoot[R]{\sffamily\small\color{quiet}\thepage\enspace / \enspace 4}
 \renewcommand{\headrulewidth}{0.45pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
@@ -85,7 +85,6 @@ $\Ric(v,w)=\tr(a\mapsto\mathcal R(a,w)v)$ とおく．$g(v,Lw)=\Ric(v,w)$ で定
 \prooflink{SheafNaturality}{naturality\_oriented}\quad \doctag{plots}{構成と仮定}}
 \newpage
 \heading{02\quad 自由落下と平行移動}{無限小の初期値から実時間の曲線へ}
-点と速度を与えて自由落下の軌道を求める問題と，あらかじめ与えた曲線に沿ってベクトルを平行移動する問題では，解の存在する時間区間に違いがある．この違いを，二つの方程式の形から説明できる．
 \parthead{一つの接続から二つの方程式が定まる}
 $J\subseteq\R$ を連結な開区間とする．その表す時間の空間も $J$ と書き，曲線 $c:J\to X$ を取る．時刻 $t$ における速度 $\dot c(t)$ とは経路 $d\mapsto c(t+d)$ のことである．$p:TX\to X$ を $0$ における評価，$0_X:X\to TX$ を零切断とする．接ベクトルの曲線 $w:J\to TX$ が $c$ に沿って平行であるとは，
 \[
@@ -99,14 +98,38 @@ $J\subseteq\R$ を連結な開区間とする．その表す時間の空間も $
 \]
 と同値である．逆向きの証明には，開区間からの滑らかな写像の等しさを実点で判定できることを用いる．
 \key{\lead{平行移動}\quad 任意の実時刻 $a\in J$ と任意の $q\in T_{c(a)}X$ に対し，$w(a)=q$ を満たす平行な場 $w$ が $J$ 全体で一意的に存在する．}
-$x$ を固定するとこれは線形方程式 $w'=A(t)w$ である．各時刻の近傍で，初期値が恒等写像である作用素方程式 $B'=A(t)B$ を解く．可逆性は開条件なので，近傍を縮めれば，その中のどの時刻を初期時刻に選んでも任意の初期値から解が得られる．局所解の一意性により区間をまたいで貼り合わせる．平行な二つの場の内積は一定であり，平行移動は有限線形結合を保つ．
+$x$ を固定すると線形方程式 $w'=A(t)w$ が得られる．初期値が恒等写像の作用素方程式 $B'=A(t)B$ を局所的に解き，可逆な範囲で使う．局所解の一意性により区間全体に貼り合わせる．平行移動は線形で内積を保つ．
 \key{\lead{測地線}\quad 時空の台多様体が Hausdorff であるとする．任意の実時刻 $a$ と任意の接ベクトル $q$ に対し，$\dot c(a)=q$ を満たす極大測地線が一意的に存在する．同じ初期値をもつ他の解は，この測地線の制限である．}
-位置と速度を同時に求める方程式は $(x,v)'=(v,-\Gamma_x(v,v))$ である．局所解の存在には \mbox{Picard-Lindelöf} の定理を用いる．同じ基点に近づく二つの解は共通の座標で比較し，異なる基点は \mbox{Hausdorff} 性で分離する．極大区間には有限の端点があってよい．
-解の存在証明には実解析を用いた．初期値を一般化されたパラメータとともに動かしたときの解の滑らかな依存性は，今回の定理の範囲外である．
-\subnote{Lean の証明\quad \prooflink{PlotTransport}{Motion.plot\_transport}\quad
-\prooflink{MaximalPlot}{Motion.maximal\_plot}\quad \doctag{motion}{証明の流れ}}
+位置と速度は $(x,v)'=(v,-\Gamma_x(v,v))$ を満たす．局所解の存在には Picard--Lindelöf の定理を用いる．異なる極限点は Hausdorff 性で分離する．極大区間は有限でもよい．一般化された初期値の族に対する滑らかな依存性は未証明である．
+\parthead{ミンコフスキー時空}
+$\R^4$ 上の計量 $\operatorname{diag}(-1,1,1,1)$ と観測者 $\partial_0$ は，$\Lambda=0$ で真空の方程式を満たす．二通りの平行移動から測る曲率は全ての一般化された点でゼロとなる．時刻 $a$ に位置 $p$ と速度 $v$ を与えると，極大測地線は全実時間で定義された直線 $p+(t-a)v$ である．
+\subnote{Lean の証明\quad \prooflink{InertialPaths}{Minkowski.complete}\quad \prooflink{PlotTransport}{Motion.plot\_transport}\quad
+\prooflink{MaximalPlot}{Motion.maximal\_plot}}
 \newpage
-\heading{03\quad 検証と限界}{どこまで一般相対論を記述したか}
+\heading{03\quad 作用と物質場}{重力と電磁場を同時に変分する}
+時空上の計量 $g$ と電磁場 $F$ をひとつの作用に入れる．二重数 $\varepsilon^2=0$ を用いると，計量と電磁場の両方を変えたときの一次の係数を，それぞれの変化から取り出せる．
+\parthead{積分と境界}
+無限小の経路に交代多重線形に作用する微分形式を考える．外微分 $d$ は引き戻しと可換であり，$d^2=0$ を満たす．向きの付いた直方体を滑らかに時空に写し，その有限整数結合を鎖 $C$ とする．各面に符号を付けて境界 $\partial C$ を取ると，$\partial^2 C=0$ であり，次数の合う微分形式 $\omega$ に対して
+\[
+ \int_C d\omega=\int_{\partial C}\omega
+\]
+が成り立つ．この境界公式を作用の一次変分に用いる．
+\parthead{一つの作用から二つの方程式へ}
+$F$ は閉じた $2$ 形式とする．$h=g^{-1}$ を使って添字を上げ，$\rho=\sqrt{-\det g}$，$R=\Scal$ とおく．結合係数 $\kappa$ は可逆で，各方向で微分がゼロとする．座標近傍に含まれる閉直方体 $W$ ごとに
+\[
+ S_W=\int_W \rho\left(R-2\Lambda-\frac{\kappa}{2}F^{ij}F_{ij}\right)d^4x,
+ \qquad h\mapsto h+\varepsilon K,\quad F\mapsto F+\varepsilon\,dB
+\]
+を考える．$K$ は対称で，境界では $K$ とその全ての一階偏微分がゼロとする．$1$ 形式 $B$ も境界でゼロとする．この条件で境界積分が消える．
+\key{\lead{停留条件}\quad 全ての $W,K,B$ で $S_W$ の $\varepsilon$ の係数がゼロになることと，電磁場の応力を源とする Einstein 方程式と $\nabla^i F_{ij}=0$ がともに成り立つことは同値である．}
+$K$ だけを動かすと計量の変化から電磁場の応力が得られ，$B$ だけを動かすと部分積分により電流の項が残る．逆に二つの変化の積には $\varepsilon^2$ が掛かるため，一次の係数は二つの和になる．$dF=0$ は初めに課した条件である．
+\parthead{完全流体と自由落下}
+$g(u,u)=-1$ を満たす速度場 $u$，エネルギー密度 $e$，圧力 $p$ に対して，$T=(e+p)g(u,-)\otimes g(u,-)+pg$ とおく．$T$ の発散がゼロであることは，エネルギー保存と相対論的 Euler 方程式の組に同値である．特に $p=0$ で $e$ が可逆なら，$\nabla_u u=0$ が従う．
+\subnote{Lean の証明\quad \prooflink{CubicalStokes}{stokes}\quad
+\prooflink{JointAction}{einstein\_maxwell\_critical}\quad
+\prooflink{PerfectFluid}{fluid\_balance}}
+\newpage
+\heading{04\quad 検証と限界}{どこまで一般相対論を記述したか}
 \parthead{具体例\quad スカラーが区別できない真空波}
 可換環 $R_0$ 上の可換代数 $S$ と，$P_{xx}+P_{yy}=0$ を満たす $P\in S[u,x,y]$ に対し，
 \[
@@ -132,11 +155,11 @@ $2$ が可逆なら，$P=s(x^2-y^2)$ の曲率の一成分は $-s$ である．�
 \textsf{項目}&\textsf{対象}&\textsf{得点 / 配点}&\textsf{証明済みの内容または残る課題}\\
 \midrule
 M1&合成微分幾何の基礎&12 / 12&\lead{達成}\quad 層，無限小，局所性\\
-M2&微分積分&4.3 / 10&微分形式，積分，Stokes の定理\\
+M2&微分積分&10 / 10&\lead{達成}\quad 微分形式と直方体鎖の Stokes 公式\\
 M3&時空の幾何&12 / 12&\lead{達成}\quad 測地線と平行移動\\
 M4&曲率&10 / 10&\lead{達成}\quad 曲率と Bianchi 恒等式\\
-M5&場の方程式&6 / 12&境界項を含む作用，物質場\\
-M6&厳密解と観測&1.5 / 12&標準的な厳密解，赤方偏移，光の偏向\\
+M5&場の方程式&12 / 12&\lead{達成}\quad 作用，完全流体，電磁場\\
+M6&厳密解と観測&2 / 12&球対称解，回転解，宇宙解，観測量\\
 M7&弱重力&0 / 8&線形化，ゲージ，偏極，エネルギー流束\\
 M8&大域的因果構造&0.4 / 10&因果曲線，大域的双曲性，特異点定理\\
 M9&初期値問題&0 / 8&拘束方程式，時空の発展と一意性\\
@@ -144,6 +167,6 @@ M10&古典理論との対応&6 / 6&\lead{達成}\quad 解の対応と座標変�
 \bottomrule
 \end{tabular*}
 \endgroup
-\par\lead{合計 52.2 / 100}\quad 実装担当とは別の AI が設計した \href{\repo ROADMAP.md}{10 項目の基準} による自己評価である．得点は残りの作業時間を表さない．与えた計量の下で自由落下を解くことと，初期データから計量を求めることは別の問題である．後者はこの研究では未解決である．
+\par\lead{合計 64.4 / 100}\quad 実装担当とは別の AI が設計した \href{\repo ROADMAP.md}{10 項目の基準} による自己評価である．得点は残りの作業時間を表さない．与えた計量の下で自由落下を解くことと，初期データから計量を求めることは別の問題である．後者はこの研究では未解決である．
 \subnote{検証\quad Lean 4.37.0-rc1．\href{\repo verification.txt}{公理監査の記録} と \href{\repo README.md\#reproduce-the-lean-check}{再現手順} を公開した．本文と証明は AI が作成した．人間による著述，理解，確認を主張しない．}
 \end{document}

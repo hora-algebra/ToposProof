@@ -51,6 +51,7 @@ import GR.Density
 import GR.Derivative
 import GR.Descent
 import GR.Deviation
+import GR.Diagonal
 import GR.DifferentialEquiv
 import GR.DivergenceIsometry
 import GR.DoublePaths
@@ -112,6 +113,7 @@ import GR.Harmonic
 import GR.HilbertAction
 import GR.Horizontal
 import GR.HorizontalSlope
+import GR.InertialPaths
 import GR.Infinitesimal
 import GR.InfinitesimalFan
 import GR.InfinitesimalVariation
@@ -169,12 +171,17 @@ import GR.MetricEquiv
 import GR.MetricLift
 import GR.MicroConnection
 import GR.Microlinear
+import GR.Minkowski
 import GR.Moduli
 import GR.NaturalComparison
 import GR.NaturalScalar
 import GR.OpenCover
+import GR.OpenEinstein
 import GR.OpenEtale
 import GR.OpenForms
+import GR.OpenLorentz
+import GR.OpenRicci
+import GR.OpenScalars
 import GR.Oriented
 import GR.OrientedBox
 import GR.OrientedTransfer
