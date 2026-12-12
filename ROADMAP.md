@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · Development branch, 12 December 2026 · **M4 and M10 meet their stated criteria here.**
+[Overview](README.md) · Development branch, 12 December 2026 · **M1, M4 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,16 +12,16 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 49.702… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 50.202… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
-**Foundations · 12 points.** Internal logic 100, smooth reals 75, infinitesimal object 100, Kock–Lawvere 100, microlinearity 100, scope of model 100.
+**Foundations · 12 points.** Internal logic 100, smooth reals 100, infinitesimal object 100, Kock–Lawvere 100, microlinearity 100, scope of model 100.
 
 [Smooth stages](docs/smooth.md) covers the internal logic, smooth charts, tangent extension and Kock–Lawvere isomorphism. [GluedLimits](GR/GluedLimits.lean) proves preservation of connected diagrams of extensions covering real reductions. It applies to the glued spacetime, with the hypotheses on the diagram given explicitly.
 
 - [x] Verify the infinitesimal axioms and gluing on the specified spaces.
-- [ ] Address locality of the smooth line and open-cover descent. A presheaf model can have generalized elements that require more than one open to test a disjunction.
+- [x] Establish [locality of the smooth line and open-cover descent](docs/sheaf.md), with sheaf Kock–Lawvere, local logic, the local ring law, a counterexample to excluded middle and fully faithful smooth charts.
 
 ## M2
 

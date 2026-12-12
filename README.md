@@ -12,13 +12,13 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 
 ## Milestones · マイルストーン
 
-**2 of 10 criteria groups complete on this branch · 49.7 / 100 weighted coverage** · 12 December 2026
+**3 of 10 criteria groups complete on this branch · 50.2 / 100 weighted coverage** · 12 December 2026
 
 [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
 | Milestone | Coverage | Points | Next proof or construction |
 |---|---:|---:|---|
-| [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 96% | 11.5 / 12 | Local smooth line and descent over open covers |
+| [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 100% | 12.0 / 12 | ✓ [Local smooth line and descent over open covers](docs/sheaf.md) |
 | [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 43% | 4.3 / 10 | Exterior calculus and integration |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 83% | 10.0 / 12 | Existence and uniqueness along finite paths |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
@@ -53,4 +53,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 166 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 3,531 declarations including 1,334 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 188 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,015 declarations including 1,505 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
