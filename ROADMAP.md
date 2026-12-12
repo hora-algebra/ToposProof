@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · Development branch, 12 December 2026 · **M4 meets its stated criteria here.**
+[Overview](README.md) · Development branch, 12 December 2026 · **M4 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 49.202… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 49.702… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -89,9 +89,9 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M10
 
-**Classical comparison · 6 points.** Smooth spacetime interpretation 75, metric 100, connection 100, curvature 100, field equations 100, global bridge 75.
+**Classical comparison · 6 points.** Smooth spacetime interpretation 100, metric 100, connection 100, curvature 100, field equations 100, global bridge 100.
 
 [SyntheticManifold](GR/SyntheticManifold.lean) compares solution spaces for a fixed atlas. [GluedSpace](GR/GluedSpace.lean) and [GluedFields](GR/GluedFields.lean) compare global scalars and tangent sections. [The path comparison](docs/correspondence.md) identifies perfect pairings, observer fields and the equations for fixed chart choices. [AtlasConnection](GR/AtlasConnection.lean) compares the covariant derivative and curvature operators.
 
 - [x] Prove the field equation is local on a cover of ordinary points by étale maps.
-- [ ] Prove the comparison on smooth spacetimes is compatible with change of atlas and gluing. Establish preservation and reflection of the geometric structures and equations on its stated domain.
+- [x] Prove compatibility with change of atlas and gluing. [Diffeomorphism naturality](docs/rechart.md) gives the equivalences, checks the ordinary derivative formulas and proves preservation and reflection of the geometric data and equation. The final change-of-atlas theorem uses small smooth manifolds without boundary and matching-family tensors.
