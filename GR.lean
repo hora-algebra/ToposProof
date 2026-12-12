@@ -12,6 +12,7 @@ import GR.Causal
 import GR.Chart
 import GR.ChartConnector
 import GR.ChartDefs
+import GR.ChartRoutes
 import GR.ChartStage
 import GR.Comparison
 import GR.Composition
@@ -34,6 +35,7 @@ import GR.DualOrbit
 import GR.Edge
 import GR.EdgeChart
 import GR.EdgeMetric
+import GR.FibreTrace
 import GR.FieldCalculus
 import GR.FieldChart
 import GR.Framed
@@ -53,6 +55,7 @@ import GR.InfinitesimalVariation
 import GR.InternalLogic
 import GR.InternalTangent
 import GR.IntrinsicConnection
+import GR.IntrinsicEinstein
 import GR.Inverse
 import GR.IsometricPaths
 import GR.Jacobi
@@ -62,6 +65,7 @@ import GR.LocalOrbit
 import GR.LoopCurvature
 import GR.Manifold
 import GR.Maxwell
+import GR.MeasuredCurvature
 import GR.MetricEquiv
 import GR.MetricLift
 import GR.MicroConnection
@@ -72,6 +76,7 @@ import GR.OpenCover
 import GR.OverlapMaps
 import GR.PairingSlope
 import GR.Palatini
+import GR.PathContraction
 import GR.PathEquation
 import GR.PathFields
 import GR.PathMetric
@@ -83,6 +88,9 @@ import GR.Point
 import GR.Profile
 import GR.Rectangle
 import GR.ReducedFrame
+import GR.RicciMeasurement
+import GR.RouteAlgebra
+import GR.RouteObservation
 import GR.Scalar
 import GR.ScalarWave
 import GR.Scaling

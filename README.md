@@ -4,9 +4,9 @@ A Lean 4 project working toward a formulation of general relativity in synthetic
 
 ## Development branch
 
-**[The comparison theorem](docs/correspondence.md)** · [Lean statement and both round trips](GR/SpacetimeCorrespondence.lean)
+**[The coordinate-free Einstein equation](docs/intrinsic.md)** · [Lean statement and equivalence](GR/IntrinsicEinstein.lean) · [Smooth comparison](docs/correspondence.md)
 
-On a smooth four-manifold, a Lorentz metric, observer and sourced Einstein solution can be specified by a perfect pairing of infinitesimal paths, a section of the path projection and an equation tested on path pairs. The result uses the preferred smooth atlas. It compares solutions and leaves their existence for prescribed initial data open.
+Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. The result uses the preferred smooth atlas. It compares solutions and leaves their existence for prescribed initial data open.
 
 [The intrinsic Levi-Civita theorem](docs/connection.md) characterizes the unique connection by a metric law on double paths and symmetry under the canonical flip. [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
@@ -31,7 +31,7 @@ On a smooth four-manifold, a Lorentz metric, observer and sourced Einstein solut
 
 The [baseline on main](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38b01198282454466ba86e48b62c6ba/ROADMAP.md) was 27.6 points. The score is an assessment of a fixed list of mathematical criteria. The Lean audit verifies the proofs. It does not determine the scores.
 
-一般相対論のSDGによる形式化が目標です。開発ブランチでは無限小平行移動からの曲率の復元と恒等式の比較を検証しました。初期値問題や弱重力の導出などは未完です。数値は各基準に照らした自己評価です。
+一般相対論のSDGによる形式化が目標です。開発ブランチでは、無限小の正方形を二通りにたどる平行移動だけから曲率を復元し、座標を使わずに定義した場の方程式と通常の場の方程式の解の一対一対応を証明しました。初期値問題や弱重力の導出などは未完です。数値は各基準に照らした自己評価です。
 
 ## A test case where scalars miss geometry
 
@@ -53,4 +53,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 130 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 3,001 declarations including 1,097 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 138 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 3,127 declarations including 1,166 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

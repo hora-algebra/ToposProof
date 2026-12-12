@@ -45,7 +45,7 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 **Curvature · 10 points.** Riemann, Ricci, scalar curvature, tensor symmetries, both Bianchi identities and Einstein divergence each score 100 on the specified smooth atlas model.
 
-[Transport](docs/transport.md) explains the proof chain. [LoopCurvature](GR/LoopCurvature.lean) supplies the contractions and overlap law. [TransportTensor](GR/TransportTensor.lean) proves the symmetries and differential identities for the transported tensors. [AtlasConnection](GR/AtlasConnection.lean) gives the curvature commutator for arbitrary matching fields.
+[The two-route measurement](docs/intrinsic.md) determines curvature on all tangent paths and proves both traces independent of the frame. [Transport](docs/transport.md) explains the proof chain. [LoopCurvature](GR/LoopCurvature.lean) supplies the contractions and overlap law. [TransportTensor](GR/TransportTensor.lean) proves the symmetries and differential identities for the transported tensors. [AtlasConnection](GR/AtlasConnection.lean) gives the curvature commutator for arbitrary matching fields.
 
 - [x] Compute transport around an infinitesimal rectangle over the ring with d² = e² = 0 and de retained. Fix loop orientation and prove agreement of the de coefficient with chart curvature.
 - [x] Prove the comparison is natural on overlaps and carries all contractions, symmetries and differential identities to the intrinsic theory.
@@ -54,7 +54,7 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 **Field equations · 12 points.** Action with cosmological term 50, conservation 100, perfect fluid 0, Maxwell 50.
 
-[InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
+[IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
 
 - [ ] Derive the equations from an integrated action with justified boundary treatment. Establish intrinsic conservation for perfect fluids and Maxwell fields.
 
