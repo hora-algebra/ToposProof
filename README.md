@@ -1,10 +1,10 @@
 # GR in SDG
 
-A Lean 4 project working toward a formulation of general relativity in synthetic differential geometry. The strongest results so far concern local curvature identities and exact polynomial waves. The current model uses commutative algebras, natural families and dual numbers. A general internal theory of smooth spacetimes remains open.
+A Lean 4 project working toward a formulation of general relativity in synthetic differential geometry. The model uses smooth test algebras, natural maps and infinitesimal paths. For a fixed smooth manifold atlas, the project proves a bijection between classical metric solutions and solutions expressed by infinitesimal holonomy.
 
 ## Development branch
 
-[Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. The table below records the starting assessment on main.
+[Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. The table below records the starting assessment on main.
 
 ## Milestones · マイルストーン
 
@@ -49,4 +49,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 77 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 1,534 declarations including 641 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 95 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 2,290 declarations including 806 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
