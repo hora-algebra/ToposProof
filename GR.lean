@@ -6,6 +6,7 @@ import GR.AtlasEquiv
 import GR.AtlasVector
 import GR.Basic
 import GR.Bianchi
+import GR.BilinearMatch
 import GR.Boost
 import GR.Causal
 import GR.Chart
@@ -52,6 +53,7 @@ import GR.LocalOrbit
 import GR.LoopCurvature
 import GR.Manifold
 import GR.Maxwell
+import GR.MetricEquiv
 import GR.MetricLift
 import GR.MicroConnection
 import GR.Microlinear
@@ -60,10 +62,16 @@ import GR.NaturalScalar
 import GR.OpenCover
 import GR.OverlapMaps
 import GR.Palatini
+import GR.PathEquation
 import GR.PathFields
+import GR.PathMetric
+import GR.PathOrientation
+import GR.PathTensor
+import GR.PerfectPairing
 import GR.Point
 import GR.Profile
 import GR.Rectangle
+import GR.ReducedFrame
 import GR.Scalar
 import GR.ScalarWave
 import GR.Scaling
@@ -74,6 +82,7 @@ import GR.Smooth
 import GR.SmoothDual
 import GR.SmoothMap
 import GR.SmoothStage
+import GR.SpacetimeCorrespondence
 import GR.Specialization
 import GR.StageLimits
 import GR.SyntheticChart
@@ -83,10 +92,14 @@ import GR.TangentStage
 import GR.TangentSum
 import GR.TaylorStage
 import GR.Tensor
+import GR.TensorBasis
+import GR.TensorDescent
+import GR.TensorTransform
 import GR.TidalLines
 import GR.TimeOrientation
 import GR.Trace
 import GR.TransportTensor
+import GR.TupleLifting
 import GR.VacuumScalar
 import GR.Variation
 import GR.VectorField

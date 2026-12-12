@@ -4,18 +4,22 @@ A Lean 4 project working toward a formulation of general relativity in synthetic
 
 ## Development branch
 
+**[The comparison theorem](docs/correspondence.md)** · [Lean statement and both round trips](GR/SpacetimeCorrespondence.lean)
+
+On a smooth four-manifold, a Lorentz metric, observer and sourced Einstein solution can be specified by a perfect pairing of infinitesimal paths, a section of the path projection and an equation tested on path pairs. The result uses the preferred smooth atlas. It compares solutions and leaves their existence for prescribed initial data open.
+
 [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
 ## Milestones · マイルストーン
 
-**1 of 10 criteria groups complete on this branch · 47.6 / 100 weighted coverage** · 12 December 2026
+**1 of 10 criteria groups complete on this branch · 48.7 / 100 weighted coverage** · 12 December 2026
 
 [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
 | Milestone | Coverage | Points | Next proof or construction |
 |---|---:|---:|---|
 | [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 96% | 11.5 / 12 | Local smooth line and descent over open covers |
-| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 39% | 3.9 / 10 | Intrinsic multilinear tensors and exterior calculus |
+| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 43% | 4.3 / 10 | Exterior calculus and integration |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 79% | 9.5 / 12 | Existence and uniqueness along finite paths |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
 | [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 50% | 6.0 / 12 | Integrated action with boundary hypotheses |
@@ -23,7 +27,7 @@ A Lean 4 project working toward a formulation of general relativity in synthetic
 | [M7 · Weak fields / 弱重力](ROADMAP.md#m7) | 0% | 0 / 8 | Linearized equations and gauge transformations |
 | [M8 · Causality / 因果構造](ROADMAP.md#m8) | 4% | 0.4 / 10 | Extend pointwise cones to causal curves |
 | [M9 · Initial data / 初期値問題](ROADMAP.md#m9) | 0% | 0 / 8 | Derive the constraint equations |
-| [M10 · Comparison / 古典理論との対応](ROADMAP.md#m10) | 79% | 4.8 / 6 | Compare different choices of atlas |
+| [M10 · Comparison / 古典理論との対応](ROADMAP.md#m10) | 92% | 5.5 / 6 | Compare different choices of atlas |
 
 The [baseline on main](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38b01198282454466ba86e48b62c6ba/ROADMAP.md) was 27.6 points. The score is an assessment of a fixed list of mathematical criteria. The Lean audit verifies the proofs. It does not determine the scores.
 
@@ -49,4 +53,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 106 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 2,551 declarations including 909 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 119 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 2,777 declarations including 990 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
