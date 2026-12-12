@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · 12 December 2026 · **M1, M4 and M10 meet their stated criteria here.**
+[Overview](README.md) · 12 December 2026 · **M1, M3, M4 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 50.202… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 52.202… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -34,13 +34,13 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M3
 
-**Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 100, Levi-Civita 100, geodesics 50, parallel transport 50.
+**Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 100, Levi-Civita 100, geodesics 100, parallel transport 100.
 
 [Time orientation and locality](docs/locality.md) proves observer independence of the future cone and descends the solution comparison to time orientations. [The intrinsic Levi-Civita theorem](docs/connection.md) proves unique existence directly for a natural map on double paths and [ConnectorDerivative](GR/ConnectorDerivative.lean) recovers the covariant derivative. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
 
 - [x] Construct Lorentz metrics with a timelike observer and prove existence and uniqueness of the infinitesimal torsion-free metric connection.
 - [x] Compare time directions independently of the representative observer.
-- [ ] Recover geodesics and parallel transport with precise existence hypotheses.
+- [x] Recover geodesics and parallel transport with precise existence hypotheses. [Finite curves](docs/motion.md) compares the intrinsic laws with smooth ODEs and proves [maximality on Hausdorff manifolds](GR/MaximalPlot.lean), [unique parallel extension on connected open intervals](GR/PlotTransport.lean) and [linear isometry](GR/ParallelMetric.lean). Initial data here are individual tangents at real instants. The theorem allows geodesics of finite lifetime.
 
 ## M4
 
