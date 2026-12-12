@@ -36,7 +36,7 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 **Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 75, Levi-Civita 100, geodesics 50, parallel transport 50.
 
-[TimeOrientation](GR/TimeOrientation.lean) proves a comparison including the choice of timelike field. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
+[PathOrientation](GR/PathOrientation.lean) compares timelike fields. [The intrinsic Levi-Civita theorem](docs/connection.md) proves unique existence directly for a natural map on double paths and [ConnectorDerivative](GR/ConnectorDerivative.lean) recovers the covariant derivative. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
 
 - [x] Construct Lorentz metrics with a timelike observer and prove existence and uniqueness of the infinitesimal torsion-free metric connection.
 - [ ] Compare time directions independently of the representative observer. Recover geodesics and parallel transport with precise existence hypotheses.
