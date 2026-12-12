@@ -18,16 +18,22 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 
 A single infinitesimal path specifies both the initial position and the velocity. On a Hausdorff smooth spacetime it determines a unique geodesic on its maximal open interval. Along a prescribed smooth curve, parallel transport exists throughout the given connected open interval, preserves the metric and is linear. Both constructions allow curves passing through several charts.
 
+## Exterior calculus
+
+[Forms on spacetime plots](docs/forms.md) · [Derivative and naturality](GR/SheafExterior.lean)
+
+An alternating function of infinitesimal paths defines a differential form. Alternating the infinitesimal slopes of its components gives the exterior derivative. It squares to zero and commutes with pullback by arbitrary morphisms of the spacetime sheaves.
+
 ## Milestones · マイルストーン
 
-**4 of 10 milestones complete · 52.2 / 100 weighted coverage** · 12 December 2026
+**4 of 10 milestones complete · 54.7 / 100 weighted coverage** · 12 December 2026
 
 [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones) · [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
 | Milestone | Coverage | Points | Next proof or construction |
 |---|---:|---:|---|
 | [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 100% | 12.0 / 12 | ✓ [Local smooth line and descent over open covers](docs/sheaf.md) |
-| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 43% | 4.3 / 10 | Exterior calculus and integration |
+| [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 68% | 6.8 / 10 | Exterior products, integration and Stokes |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 100% | 12.0 / 12 | ✓ [Maximal geodesics and parallel transport](docs/motion.md) |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
 | [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 50% | 6.0 / 12 | Integrated action with boundary hypotheses |
@@ -39,9 +45,9 @@ A single infinitesimal path specifies both the initial position and the velocity
 
 The [initial release](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38b01198282454466ba86e48b62c6ba/ROADMAP.md) was 27.6 points. The score is an assessment of a fixed list of mathematical criteria. The Lean audit verifies the proofs. It does not determine the scores.
 
-[日本語の研究報告（PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
+[日本語の研究報告（測地線までの版、PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
 
-無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．数値は各基準に照らした自己評価である．
+無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外微分が引き戻しと可換であることと $d^2=0$ を証明した．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
 
 ## A test case where scalars miss geometry
 
@@ -65,4 +71,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 254 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,892 declarations including 1,877 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 264 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,032 declarations including 1,944 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

@@ -52,9 +52,14 @@ import GR.EinsteinLocal
 import GR.Etale
 import GR.EtaleConnection
 import GR.EtaleEinstein
+import GR.ExteriorDerivative
 import GR.FibreTrace
 import GR.FieldCalculus
 import GR.FieldChart
+import GR.FormBasis
+import GR.FormComparison
+import GR.FormDescent
+import GR.FormPlots
 import GR.FormalCover
 import GR.FormalEqualizer
 import GR.FormalOpen
@@ -126,6 +131,7 @@ import GR.NaturalComparison
 import GR.NaturalScalar
 import GR.OpenCover
 import GR.OpenEtale
+import GR.OpenForms
 import GR.Oriented
 import GR.OrientedTransfer
 import GR.OverlapMaps
@@ -135,6 +141,7 @@ import GR.ParallelMetric
 import GR.PathContraction
 import GR.PathEquation
 import GR.PathFields
+import GR.PathForms
 import GR.PathMetric
 import GR.PathOrientation
 import GR.PathTensor
@@ -176,7 +183,10 @@ import GR.SheafDifferential
 import GR.SheafEinstein
 import GR.SheafExponent
 import GR.SheafExtension
+import GR.SheafExterior
 import GR.SheafFibre
+import GR.SheafFormDescent
+import GR.SheafForms
 import GR.SheafFunctions
 import GR.SheafGeometricTransfer
 import GR.SheafKL
