@@ -46,3 +46,13 @@ $$\\operatorname{Ric}(v,w)+\\left(\\Lambda-\\tfrac12\\operatorname{Scal}\\right)
 ## Scope of the formalization
 
 Lean uses an external description of the sheaf semantics. The space of plots, paths, pairings, connector and field balance are expressed by sheaves and morphisms. Linearity, perfection, transport and the two traces use explicit tests on the formal domains with representatives in $X$. The proofs show how these tests compare to the whole sheaf on smooth spacetimes. They do not assert that every object of an arbitrary smooth topos admits frames or a Levi-Civita connection. The site, diagram hypotheses and classical metatheory are described in [the foundation notes](sheaf.md).
+
+## Naturality on plots
+
+[SheafAtlasMap](../GR/SheafAtlasMap.lean) turns the locally represented changes of atlas of [the earlier comparison](rechart.md) into genuine isomorphisms of the sheaves of plots. In particular every smooth diffeomorphism between the small smooth manifolds of that comparison induces an isomorphism. On each matching pair of probes it has the prescribed action at **all** generalized points.
+
+[SheafDifferential](../GR/SheafDifferential.lean) defines differentiation by postcomposition on internal paths. [SheafPullback](../GR/SheafPullback.lean) computes the pullback of the metric, source and scalar couplings on arbitrary plots, and checks the observer sections are related by this same differential. [SheafGeometricTransfer](../GR/SheafGeometricTransfer.lean) proves the connector identity
+
+$$T f \\circ K_M = K_N \\circ T^2 f$$
+
+for a pulled-back metric and checks both curvature traces. [SheafNaturality](../GR/SheafNaturality.lean) proves that the solution comparison commutes with change of presentation before and after taking the time-orientation quotient.

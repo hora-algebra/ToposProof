@@ -2,19 +2,19 @@
 
 A Lean 4 project working toward a formulation of general relativity in synthetic differential geometry. The model uses smooth test algebras, natural maps and infinitesimal paths. The project proves a natural bijection between smooth Einstein solutions and solutions defined by infinitesimal parallel transport.
 
-## Development branch
+## Einstein solutions
 
 **[Einstein solutions on the sheaf of plots](docs/plots.md)** · [Lean equivalence](GR/SheafCorrespondence.lean) · [Sheaf field equation](GR/SheafEinstein.lean)
 
 **[The coordinate-free Einstein equation](docs/intrinsic.md)** · [Lean statement and equivalence](GR/IntrinsicEinstein.lean) · [Smooth comparison](docs/correspondence.md)
 
-Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. [Time orientation and locality](docs/locality.md) removes the choice of a particular timelike observer and treats open restrictions. [Change of atlas](docs/rechart.md) proves the correspondence respects smooth diffeomorphisms. The sheaf version allows parameter domains that require several charts. The comparison leaves their existence for prescribed initial data open.
+Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. [Time orientation and locality](docs/locality.md) removes the choice of a particular timelike observer and treats open restrictions. [Change of atlas](docs/rechart.md) and [naturality on plots](docs/plots.md#naturality-on-plots) prove the correspondence respects smooth diffeomorphisms. The sheaf version allows parameter domains that require several charts. The comparison leaves their existence for prescribed initial data open.
 
 [The intrinsic Levi-Civita theorem](docs/connection.md) characterizes the unique connection by a metric law on double paths and symmetry under the canonical flip. [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
 ## Milestones · マイルストーン
 
-**3 of 10 criteria groups complete on this branch · 50.2 / 100 weighted coverage** · 12 December 2026
+**3 of 10 milestones complete · 50.2 / 100 weighted coverage** · 12 December 2026
 
 [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
@@ -31,9 +31,9 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 | [M9 · Initial data / 初期値問題](ROADMAP.md#m9) | 0% | 0 / 8 | Derive the constraint equations |
 | [M10 · Comparison / 古典理論との対応](ROADMAP.md#m10) | 100% | 6.0 / 6 | ✓ [Change of atlas and solution correspondence](docs/rechart.md) |
 
-The [baseline on main](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38b01198282454466ba86e48b62c6ba/ROADMAP.md) was 27.6 points. The score is an assessment of a fixed list of mathematical criteria. The Lean audit verifies the proofs. It does not determine the scores.
+The [initial release](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38b01198282454466ba86e48b62c6ba/ROADMAP.md) was 27.6 points. The score is an assessment of a fixed list of mathematical criteria. The Lean audit verifies the proofs. It does not determine the scores.
 
-一般相対論のSDGによる形式化が目標です。開発ブランチでは、無限小の正方形を二通りにたどる平行移動だけから曲率を復元し、座標を使わずに定義した場の方程式と通常の場の方程式の解の一対一対応を証明しました。この対応はアトラスを替えても保たれます。初期値問題や弱重力の導出などは未完です。数値は各基準に照らした自己評価です。
+一般相対論のSDGによる形式化が目標です。無限小の正方形を二通りにたどる平行移動だけから曲率を復元し、座標を使わずに定義した場の方程式と通常の場の方程式の解の一対一対応を証明しました。この対応はアトラスを替えても保たれます。初期値問題や弱重力の導出などは未完です。数値は各基準に照らした自己評価です。
 
 ## A test case where scalars miss geometry
 
@@ -47,6 +47,8 @@ For $P=s(x^2-y^2)$ a curvature component is $-s$. When 2 is invertible, isometri
 
 ## Reproduce the Lean check
 
+The default branch `main` tracks audited checkpoints. Changes on [`codex/intrinsic-gr`](https://github.com/hora-algebra/gr-in-sdg/tree/codex/intrinsic-gr) advance to `main` after a clean Lean build and axiom audit.
+
 Install Git, Python 3.10+ and elan. Run from the repository root with network access for dependency setup.
 
 ```sh
@@ -55,4 +57,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 213 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,413 declarations including 1,641 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 222 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,471 declarations including 1,679 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

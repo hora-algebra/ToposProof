@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · Development branch, 12 December 2026 · **M1, M4 and M10 meet their stated criteria here.**
+[Overview](README.md) · 12 December 2026 · **M1, M4 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
