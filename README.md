@@ -4,9 +4,11 @@ A Lean 4 project working toward a formulation of general relativity in synthetic
 
 ## Development branch
 
+**[Einstein solutions on the sheaf of plots](docs/plots.md)** · [Lean equivalence](GR/SheafCorrespondence.lean) · [Sheaf field equation](GR/SheafEinstein.lean)
+
 **[The coordinate-free Einstein equation](docs/intrinsic.md)** · [Lean statement and equivalence](GR/IntrinsicEinstein.lean) · [Smooth comparison](docs/correspondence.md)
 
-Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. [Time orientation and locality](docs/locality.md) removes the choice of a particular timelike observer and treats open restrictions. [Change of atlas](docs/rechart.md) proves the correspondence respects smooth diffeomorphisms. It compares solutions and leaves their existence for prescribed initial data open.
+Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. [Time orientation and locality](docs/locality.md) removes the choice of a particular timelike observer and treats open restrictions. [Change of atlas](docs/rechart.md) proves the correspondence respects smooth diffeomorphisms. The sheaf version allows parameter domains that require several charts. The comparison leaves their existence for prescribed initial data open.
 
 [The intrinsic Levi-Civita theorem](docs/connection.md) characterizes the unique connection by a metric law on double paths and symmetry under the canonical flip. [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
@@ -53,4 +55,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 188 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,015 declarations including 1,505 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 213 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 4,413 declarations including 1,641 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

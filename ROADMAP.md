@@ -55,7 +55,7 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 **Field equations · 12 points.** Action with cosmological term 50, conservation 100, perfect fluid 0, Maxwell 50.
 
-[IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
+[SheafCorrespondence](GR/SheafCorrespondence.lean) and [the sheaf formulation](docs/plots.md) treat arbitrary plots, perfect pairings and observer sections. [IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities.
 
 - [ ] Derive the equations from an integrated action with justified boundary treatment. Establish intrinsic conservation for perfect fluids and Maxwell fields.
 
