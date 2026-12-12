@@ -1,4 +1,5 @@
 import GR.IntrinsicFluid
+import GR.PathCurrent
 
 /-!
 # Euler's equation on all paths and the coordinate comparison
@@ -34,17 +35,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (I → ℝ) M]
 theorem pair_path_field (z : Here I q A) (w : TangentAt (glued I M) ((into I q).app z)) :
     Bilinear.value g.val w (u.value ((into I q).app z)) =
       form (fun j => Grid.read z (lower ((fromPaths g).g.val q) ((vectorFields I M u).val q) j))
-        ((localFrame z).basis w) := by
-  rw [local_gram,contraction]
-  refine congrArg (fun a => form a ((localFrame z).basis w)) ?_
-  funext j
-  let f : ((atlas I M).patch q).ring →+* A.ring := Grid.read z
-  change _ = f _
-  unfold lower
-  erw [map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [field_coords]
-  exact (map_mul f ((fromPaths g).g.val q j i) ((vectorFields I M u).val q i)).symm
+        ((localFrame z).basis w) :=
+  pair_with_section g.val u z w
 
 theorem slope_frame (z : Here I q A) (w : TangentAt (glued I M) ((into I q).app z)) :
     slopeOf p w =

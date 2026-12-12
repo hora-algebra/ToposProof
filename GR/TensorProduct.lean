@@ -19,17 +19,19 @@ def PathTuple.select (z : PathTuple X K A) (r : L → K) : PathTuple X L A :=
 namespace Tensor
 variable [Fintype K] [DecidableEq K]
 
-def permute (a : Tensor X K) (σ : Equiv.Perm K) : Tensor X K := by
+def relabel [Fintype L] [DecidableEq L] (a : Tensor X K) (σ : K ≃ L) : Tensor X L := by
   refine ⟨⟨fun A z => a.val.val A (z.select σ), fun _ _ φ z =>
     a.val.property _ _ φ (z.select σ)⟩,?_⟩
-  intro A L _ h x c v
+  intro A N _ h x c v
   refine (a.property h x (c ∘ σ) (v ∘ σ)).trans ?_
-  rw [← (σ.symm.arrowCongr (Equiv.refl L)).sum_comp
-    (fun r : K → L => (∏ k, (c ∘ σ) k (r k)) *
+  rw [← (σ.symm.arrowCongr (Equiv.refl N)).sum_comp
+    (fun r : K → N => (∏ k, (c ∘ σ) k (r k)) *
       a.val.val A (.of x (fun k => (v ∘ σ) k (r k))))]
   refine Finset.sum_congr rfl fun r _ => ?_
   exact congrArg (· * a.val.val A (.of x (fun k => v (σ k) (r (σ k)))))
     (Equiv.prod_comp σ (fun k => c k (r k)))
+
+def permute (a : Tensor X K) (σ : Equiv.Perm K) : Tensor X K := a.relabel σ
 
 def concatenate (a : Tensor X (Fin m)) (b : Tensor X (Fin n)) : Tensor X (Fin (m+n)) := by
   let left : Fin m → Fin (m+n) := Fin.castAdd n

@@ -26,6 +26,10 @@ Parallel transport of both arguments of a stress tensor measures its covariant d
 
 For a unit velocity field, energy balance and the relativistic Euler equation together are equivalent to conservation of perfect fluid stress. Pressureless dust with invertible energy density has zero acceleration.
 
+[Maxwell fields](docs/maxwell.md) · [Stress from path measurements](GR/ElectromagneticStress.lean) · [Force law](GR/MaxwellForce.lean)
+
+The electromagnetic field is a two-form. Its stress is the unique pairing given by the metric trace adjustment of the quadratic field tensor. Source-free fields have conserved stress. With current, the divergence is the Lorentz force term in the stated convention.
+
 ## Free fall and parallel transport
 
 [Geodesics and transport over real time](docs/motion.md) · [Maximal geodesic theorem](GR/MaximalPlot.lean) · [Global parallel transport theorem](GR/PlotTransport.lean)
@@ -44,7 +48,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 
 ## Milestones · マイルストーン
 
-**5 of 10 milestones complete · 62.4 / 100 weighted coverage** · 12 December 2026
+**6 of 10 milestones complete · 63.9 / 100 weighted coverage** · 12 December 2026
 
 [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones) · [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
@@ -54,7 +58,7 @@ For finite integer combinations of parametrized boxes, the integral of the exter
 | [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 100% | 10.0 / 10 | ✓ [Exterior calculus and Stokes on cubical chains](docs/stokes.md) |
 | [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 100% | 12.0 / 12 | ✓ [Maximal geodesics and parallel transport](docs/motion.md) |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
-| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 88% | 10.5 / 12 | Maxwell equations and intrinsic stress conservation |
+| [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 100% | 12.0 / 12 | ✓ [Action, fluids and Maxwell conservation](docs/maxwell.md) |
 | [M6 · Solutions / 厳密解と観測](ROADMAP.md#m6) | 13% | 1.5 / 12 | Schwarzschild exterior and redshift |
 | [M7 · Weak fields / 弱重力](ROADMAP.md#m7) | 0% | 0 / 8 | Linearized equations and gauge transformations |
 | [M8 · Causality / 因果構造](ROADMAP.md#m8) | 4% | 0.4 / 10 | Extend pointwise cones to causal curves |
@@ -65,7 +69,7 @@ The [initial release](https://github.com/hora-algebra/gr-in-sdg/blob/6b5df6bdc38
 
 [日本語の研究報告（測地線までの版、PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
 
-無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外積・外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．さらに，各座標近傍で作用を積分し，境界で逆計量の変分とその一次微分を固定すると，停留条件が層上の Einstein 方程式と同値になることを証明した．対称な源がある場合は，その仮想仕事を指定する．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
+無限小の正方形の二辺をどちらの順序でたどるかで，平行移動に差が生じる．この差から曲率を復元し，合成微分幾何で定めた場の方程式と通常の場の方程式の解の間に自然な全単射を構成した．与えた時空上の測地線の初期値問題も扱った．時空そのものを初期データから構成する Einstein 方程式の初期値問題は未解決である．その後，層上の微分形式について外積・外微分が引き戻しと可換であることと $d^2=0$ を証明した．向きを付けた直方体の鎖について Stokes の定理と $\partial^2=0$ も得た．さらに，各座標近傍で作用を積分し，境界で逆計量の変分とその一次微分を固定すると，停留条件が層上の Einstein 方程式と同値になることを証明した．対称な源がある場合は，その仮想仕事を指定する．完全流体の応力保存とエネルギー・Euler 方程式の同値性，および Maxwell 場の応力の保存と電流がある場合の力の項も証明した．最新の評価は上表に示す．数値は各基準に照らした自己評価である．
 
 ## A test case where scalars miss geometry
 
@@ -89,4 +93,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 304 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,539 declarations including 2,192 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 313 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 5,610 declarations including 2,235 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

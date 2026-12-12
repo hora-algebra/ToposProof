@@ -59,6 +59,8 @@ import GR.Edge
 import GR.EdgeChart
 import GR.EdgeMetric
 import GR.EinsteinLocal
+import GR.ElectromagneticSquare
+import GR.ElectromagneticStress
 import GR.Etale
 import GR.EtaleConnection
 import GR.EtaleEinstein
@@ -144,6 +146,11 @@ import GR.ManifoldPaths
 import GR.MaximalEvolution
 import GR.MaximalPlot
 import GR.Maxwell
+import GR.MaxwellAtlas
+import GR.MaxwellClosed
+import GR.MaxwellForce
+import GR.MaxwellGauge
+import GR.MaxwellPaths
 import GR.MeasuredCurvature
 import GR.MetricDescent
 import GR.MetricEquiv
@@ -166,6 +173,7 @@ import GR.Palatini
 import GR.ParallelMetric
 import GR.PathContraction
 import GR.PathCovariant
+import GR.PathCurrent
 import GR.PathDivergence
 import GR.PathEquation
 import GR.PathFields
@@ -277,6 +285,7 @@ import GR.TimeOrientation
 import GR.Trace
 import GR.TransportTensor
 import GR.TupleLifting
+import GR.TwoFormTensor
 import GR.UniqueEvolution
 import GR.VacuumScalar
 import GR.Variation

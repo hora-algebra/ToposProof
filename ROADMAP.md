@@ -1,6 +1,6 @@
 # What would count as GR in SDG?
 
-[Overview](README.md) · 12 December 2026 · **M1, M2, M3, M4 and M10 meet their stated criteria here.**
+[Overview](README.md) · 12 December 2026 · **M1, M2, M3, M4, M5 and M10 meet their stated criteria here.**
 
 A separate AI agent proposed the rubric independently of the code inventory. The development agent assessed the evidence. These are judgments about coverage, with no external review. The rubric samples a research programme and does not exhaust GR.
 
@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 50) / 400 = 10.5 points. The total is 62.416… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 100) / 400 = 12 points. The total is 63.916… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -55,13 +55,13 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M5
 
-**Field equations · 12 points.** Action with cosmological term 100, conservation 100, perfect fluid 100, Maxwell 50.
+**Field equations · 12 points.** Action with cosmological term 100, conservation 100, perfect fluid 100, Maxwell 100.
 
 [SheafCorrespondence](GR/SheafCorrespondence.lean) and [the sheaf formulation](docs/plots.md) treat arbitrary plots, perfect pairings and observer sections. [IntrinsicEinstein](GR/IntrinsicEinstein.lean) proves equivalence of the sourced equation defined by paths and the smooth one. [InfinitesimalVariation](GR/InfinitesimalVariation.lean) handles local variation with a divergence term. [Conservation](GR/Conservation.lean) and [Maxwell](GR/Maxwell.lean) give balance identities. [Divergence from horizontal paths](docs/divergence.md) gives the [intrinsic source balance](GR/IntrinsicBalance.lean) and its [isometry law](GR/DivergenceIsometry.lean).
 
 - [x] Derive the equations from an [integrated action](docs/action.md). The proof retains [the boundary integral](GR/HilbertAction.lean), then fixes the first jet of the variation and proves [equivalence on spacetime plots](GR/SpacetimeAction.lean). General symmetric sources enter as virtual work.
 - [x] Prove [energy balance and Euler’s equation](docs/fluid.md) equivalent to intrinsic conservation of [perfect fluid stress](GR/PerfectFluid.lean), including free fall for dust of invertible density.
-- [ ] Establish intrinsic conservation for Maxwell fields.
+- [x] Establish [intrinsic Maxwell stress conservation](docs/maxwell.md) and [the force law with current](GR/MaxwellForce.lean). The [stress characterization](GR/ElectromagneticStress.lean) uses a metric trace tested in every finite frame.
 
 ## M6
 
