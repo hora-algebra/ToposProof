@@ -6,13 +6,13 @@ A Lean 4 project working toward a formulation of general relativity in synthetic
 
 **[The coordinate-free Einstein equation](docs/intrinsic.md)** · [Lean statement and equivalence](GR/IntrinsicEinstein.lean) · [Smooth comparison](docs/correspondence.md)
 
-Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. The result uses the preferred smooth atlas. It compares solutions and leaves their existence for prescribed initial data open.
+Transport two vectors across an arbitrary infinitesimal square in opposite orders. The mixed coefficient of their pairing determines the curvature. Two frame-independent traces then give the sourced Einstein equation. On a smooth four-manifold, its solutions with Lorentz signature and an observer correspond in both directions to ordinary smooth solutions. [Time orientation and locality](docs/locality.md) removes the choice of a particular timelike observer and treats open restrictions. The result uses the preferred smooth atlas. It compares solutions and leaves their existence for prescribed initial data open.
 
 [The intrinsic Levi-Civita theorem](docs/connection.md) characterizes the unique connection by a metric law on double paths and symmetry under the canonical flip. [Infinitesimal transport and the field equation](docs/transport.md) proves the rectangle comparison and descent on overlaps. [Smooth stages and solution spaces](docs/smooth.md) explains the hypotheses and the scope of the comparison. [Fields on the glued spacetime](docs/fields.md) describes the comparison with sections of the tangent projection and the restriction to time-oriented Lorentz metrics.
 
 ## Milestones · マイルストーン
 
-**1 of 10 criteria groups complete on this branch · 48.7 / 100 weighted coverage** · 12 December 2026
+**1 of 10 criteria groups complete on this branch · 49.2 / 100 weighted coverage** · 12 December 2026
 
 [Scoring and proof links](ROADMAP.md) · [Verification record](verification.txt) · [Rights and provenance](RIGHTS.md)
 
@@ -20,7 +20,7 @@ Transport two vectors across an arbitrary infinitesimal square in opposite order
 |---|---:|---:|---|
 | [M1 · SDG foundations / 基礎](ROADMAP.md#m1) | 96% | 11.5 / 12 | Local smooth line and descent over open covers |
 | [M2 · Calculus / 微分積分](ROADMAP.md#m2) | 43% | 4.3 / 10 | Exterior calculus and integration |
-| [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 79% | 9.5 / 12 | Existence and uniqueness along finite paths |
+| [M3 · Lorentz geometry / 時空幾何](ROADMAP.md#m3) | 83% | 10.0 / 12 | Existence and uniqueness along finite paths |
 | [M4 · Curvature / 曲率](ROADMAP.md#m4) | 100% | 10.0 / 10 | ✓ [Infinitesimal holonomy and the Bianchi identities](docs/transport.md) |
 | [M5 · Einstein equations / 場の方程式](ROADMAP.md#m5) | 50% | 6.0 / 12 | Integrated action with boundary hypotheses |
 | [M6 · Solutions / 厳密解と観測](ROADMAP.md#m6) | 13% | 1.5 / 12 | Schwarzschild exterior and redshift |
@@ -53,4 +53,4 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks dependency revisions, compiles the 138 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 3,127 declarations including 1,166 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.
+[check.py](check.py) checks dependency revisions, compiles the 146 GR files and umbrella in a fresh directory, runs [Audit.lean](Audit.lean) and rewrites verification.txt with hashes. The recorded run used Lean 4.37.0-rc1 and counted 3,233 declarations including 1,212 public theorem declarations. Counts include generated declarations. The allowed axioms are propext, Classical.choice and Quot.sound. This check relies on Lean and compiled dependencies. It cannot certify that a definition captures its intended physics or validate the progress estimates.

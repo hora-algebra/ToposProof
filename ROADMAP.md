@@ -12,7 +12,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 48.702… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (50 + 100 + 0 + 50) / 400 = 6 points. The total is 49.202… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
@@ -34,12 +34,13 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 ## M3
 
-**Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 75, Levi-Civita 100, geodesics 50, parallel transport 50.
+**Lorentz geometry · 12 points.** Nondegeneracy 100, signature 100, time orientation 100, Levi-Civita 100, geodesics 50, parallel transport 50.
 
-[PathOrientation](GR/PathOrientation.lean) compares timelike fields. [The intrinsic Levi-Civita theorem](docs/connection.md) proves unique existence directly for a natural map on double paths and [ConnectorDerivative](GR/ConnectorDerivative.lean) recovers the covariant derivative. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
+[Time orientation and locality](docs/locality.md) proves observer independence of the future cone and descends the solution comparison to time orientations. [The intrinsic Levi-Civita theorem](docs/connection.md) proves unique existence directly for a natural map on double paths and [ConnectorDerivative](GR/ConnectorDerivative.lean) recovers the covariant derivative. [MicroConnection](GR/MicroConnection.lean) characterizes the unique metric and closing infinitesimal transport. [EdgeChart](GR/EdgeChart.lean) verifies the transformation law. [WaveFrame](GR/WaveFrame.lean) supplies a frame for the wave family. [Geodesic](GR/Geodesic.lean) and [Deviation](GR/Deviation.lean) connect trajectories and curvature.
 
 - [x] Construct Lorentz metrics with a timelike observer and prove existence and uniqueness of the infinitesimal torsion-free metric connection.
-- [ ] Compare time directions independently of the representative observer. Recover geodesics and parallel transport with precise existence hypotheses.
+- [x] Compare time directions independently of the representative observer.
+- [ ] Recover geodesics and parallel transport with precise existence hypotheses.
 
 ## M4
 
@@ -92,4 +93,5 @@ Average the criterion levels within each milestone and multiply by its weight di
 
 [SyntheticManifold](GR/SyntheticManifold.lean) compares solution spaces for a fixed atlas. [GluedSpace](GR/GluedSpace.lean) and [GluedFields](GR/GluedFields.lean) compare global scalars and tangent sections. [The path comparison](docs/correspondence.md) identifies perfect pairings, observer fields and the equations for fixed chart choices. [AtlasConnection](GR/AtlasConnection.lean) compares the covariant derivative and curvature operators.
 
-- [ ] Prove the comparison on smooth spacetimes is compatible with restrictions, change of atlas and gluing. Establish preservation and reflection of the geometric structures and equations on its stated domain.
+- [x] Prove the field equation is local on a cover of ordinary points by étale maps.
+- [ ] Prove the comparison on smooth spacetimes is compatible with change of atlas and gluing. Establish preservation and reflection of the geometric structures and equations on its stated domain.

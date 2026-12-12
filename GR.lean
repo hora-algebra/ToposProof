@@ -35,6 +35,10 @@ import GR.DualOrbit
 import GR.Edge
 import GR.EdgeChart
 import GR.EdgeMetric
+import GR.EinsteinLocal
+import GR.Etale
+import GR.EtaleConnection
+import GR.EtaleEinstein
 import GR.FibreTrace
 import GR.FieldCalculus
 import GR.FieldChart
@@ -58,6 +62,7 @@ import GR.IntrinsicConnection
 import GR.IntrinsicEinstein
 import GR.Inverse
 import GR.IsometricPaths
+import GR.IsometricTrace
 import GR.Jacobi
 import GR.Koszul
 import GR.LaurentTarget
@@ -73,6 +78,7 @@ import GR.Microlinear
 import GR.Moduli
 import GR.NaturalScalar
 import GR.OpenCover
+import GR.Oriented
 import GR.OverlapMaps
 import GR.PairingSlope
 import GR.Palatini
@@ -86,6 +92,7 @@ import GR.PathTransport
 import GR.PerfectPairing
 import GR.Point
 import GR.Profile
+import GR.RealStage
 import GR.Rectangle
 import GR.ReducedFrame
 import GR.RicciMeasurement
@@ -115,6 +122,7 @@ import GR.TensorBasis
 import GR.TensorDescent
 import GR.TensorTransform
 import GR.TidalLines
+import GR.TimeCone
 import GR.TimeOrientation
 import GR.Trace
 import GR.TransportTensor
