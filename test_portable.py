@@ -13,7 +13,7 @@ class Portable(unittest.TestCase):
 
     def test_generated_sources(self):
         for host, extension in self.hosts.items():
-            for module in ("Image", "KL"):
+            for module in ("Image", "KL", "Split"):
                 data = (ROOT / "certificates" / (module.lower() + ".tpw")).read_bytes()
                 source = ROOT / "hosts" / host / ("Wire" + module + "." + extension)
                 actual = Renderer(host).render(data, "Wire" + module)

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def prepare(host, extension, dest):
     for source in sorted((ROOT / "hosts" / host).glob("*." + extension)):
         shutil.copyfile(source, dest / source.name)
-    for name in ("Image", "KL"):
+    for name in ("Image", "KL", "Split"):
         mod = "Wire" + name
         wire = ROOT / "certificates" / (name.lower() + ".tpw")
         generated = subprocess.check_output([sys.executable, "-I", "-S", "-B",
@@ -33,7 +33,7 @@ def agda(dest):
 def rocq(dest):
     prepare("rocq", "v", dest)
     subprocess.run(["rocq", "--version"], cwd=dest, check=True)
-    for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "Examples"):
+    for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "WireSplit", "Examples"):
         print(f"Checking {mod}.v", flush=True)
         subprocess.run(["rocq", "compile", "-q", mod + ".v"],
                        cwd=dest, check=True)

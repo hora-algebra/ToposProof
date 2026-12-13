@@ -7,7 +7,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics",
            "Deduction", "Soundness", "Sequent", "Actions", "LocalWitness",
-           "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL",
+           "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL", "ReplaySplit",
            "Readback", "ModelFailure", "Corpus")
 
 

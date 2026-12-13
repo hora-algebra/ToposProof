@@ -1,4 +1,4 @@
-Require Import Replay WireImage WireKL.
+Require Import Replay WireImage WireKL WireSplit.
 Open Scope list_scope.
 
 Definition empty (U : nat -> Type) : Env U nil := fun _ v => match v with end.
@@ -78,3 +78,32 @@ Proof. discriminate. Qed.
 Print Assumptions image_fixed.
 Print Assumptions KL.cancel.
 Print Assumptions no_proof_without_law.
+
+Module Split.
+Section Additive.
+Variable V : Type.
+Variables sub add : V -> V -> V.
+Variable z : V.
+Definition types (_ : nat) := V.
+Definition vector := TAtom 0.
+Definition binop := TArr vector (TArr vector vector).
+Definition ops : Env types WireSplit.gamma :=
+  extend types (a := binop)
+  (extend types (a := binop)
+  (extend types (a := vector) (empty types) z) add) sub.
+
+Theorem inverse
+  (a : forall x, add z x = x) (b : forall x, sub x x = z)
+  (c : forall x y, add (sub x y) y = x)
+  (d : forall x y, sub (add x y) y = x) :
+  forall e : V -> V,
+  (forall x y, e (add x y) = add (e x) (e y)) ->
+  (forall x y, e (sub x y) = sub (e x) (e y)) ->
+  (forall x, e (e x) = e x) ->
+  (forall v, ((e (sub v (e v)) = z /\ e (e v) = e v) /\ add (sub v (e v)) (e v) = v)) /\
+  (forall k w, e k = z -> e w = w ->
+    (sub (add k w) (e (add k w)) = k /\ e (add k w) = w)).
+Proof. exact (WireSplit.interpreted types ops (conj a (conj b (conj c (conj d I))))). Qed.
+End Additive.
+End Split.
+Print Assumptions Split.inverse.

@@ -7,6 +7,7 @@ import toposproof as tp
 import theory as th
 import wire
 from developments.sdg import book, sdg
+from developments import splitting
 
 ROOT = Path(__file__).resolve().parent
 A = ["atom", "A"]
@@ -124,6 +125,7 @@ class Exchange(unittest.TestCase):
         d = ROOT / "examples" / "theories"
         for key, spec, source, name in (
             ("Image", tp.load(d / "idempotent.json"), tp.load(d / "image.json"), "image_fixed"),
+            ("Split", splitting.small(), splitting.book(), "split"),
             ("KL", sdg(), book(), "KL_cancel")
         ):
             t = th.Theory(spec)

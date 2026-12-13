@@ -9,6 +9,7 @@ open import Agda.Builtin.Maybe
 open import Agda.Builtin.Bool
 import WireImage
 import WireKL
+import WireSplit
 
 action : (X : Set) → (X → X) → Model.Env (λ _ → X) WireImage.Γ
 action X e vz = e
@@ -71,3 +72,27 @@ wrong-version = refl
 wrong-rule : decode (84 ∷ 80 ∷ 1 ∷ 0 ∷ 0 ∷ 2 ∷ 15 ∷ []) ≡
              just (erase (truth {Γ = []} {H = []})) → Empty
 wrong-rule ()
+
+module Split (V : Set) (sub add : V → V → V) (z : V) where
+  ops : Model.Env (λ _ → V) WireSplit.Γ
+  ops vz = sub
+  ops (vs vz) = add
+  ops (vs (vs vz)) = z
+  ops (vs (vs (vs ())))
+
+  _and_ : Set → Set → Set
+  A and B = Σ A (λ _ → B)
+
+  inverse : ((x : V) → add z x ≡ x) →
+            ((x : V) → sub x x ≡ z) →
+            ((x y : V) → add (sub x y) y ≡ x) →
+            ((x y : V) → sub (add x y) y ≡ x) →
+            (e : V → V) →
+            ((x y : V) → e (add x y) ≡ add (e x) (e y)) →
+            ((x y : V) → e (sub x y) ≡ sub (e x) (e y)) →
+            ((x : V) → e (e x) ≡ e x) →
+            ((v : V) → (((e (sub v (e v)) ≡ z) and (e (e v) ≡ e v))
+                        and (add (sub v (e v)) (e v) ≡ v))) and
+            ((k w : V) → e k ≡ z → e w ≡ w →
+             (sub (add k w) (e (add k w)) ≡ k) and (e (add k w) ≡ w))
+  inverse a b c d = WireSplit.interpreted (λ _ → V) ops (a , b , c , d , tt)
