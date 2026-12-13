@@ -38,6 +38,38 @@ class Linking(unittest.TestCase):
         self.assertEqual(len(plan.steps), 11)
         self.assertIn("proof_KL_cancel.in_model F", link.render(plan))
 
+    def test_module_boundaries(self):
+        plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["product_rule", "KL_cancel"])
+        for packed in (False, True):
+            one = link.render(plan, "Full", packed=packed)
+            self.assertEqual(link.modules(plan, "Full", packed=packed, budget=len(one)), [("Full", one)])
+            whole = [line for line in one.splitlines()
+                     if line.startswith(("def ", "noncomputable def ", "theorem "))]
+            for budget in (1, len(plan.steps[0].data), 2000):
+                parts = link.modules(plan, "Full", packed=packed, budget=budget)
+                previous = "backend.Graph" if packed else "metatheory.Link"
+                index, split = 0, []
+                for name, text in parts:
+                    self.assertTrue(text.startswith("import " + previous + "\n"))
+                    previous = name
+                    count = text.count("def packet")
+                    self.assertGreater(count, 0)
+                    if count > 1:
+                        size = sum(len(s.data) for s in plan.steps[index:index + count])
+                        self.assertLessEqual(size, budget)
+                    index += count
+                    split.extend(line for line in text.splitlines()
+                                 if line.startswith(("def ", "noncomputable def ", "theorem ")))
+                self.assertEqual(index, len(plan.steps))
+                self.assertEqual(parts[-1][0], "Full")
+                self.assertEqual(split, whole)
+        for invalid in (0, -1, True, "512"):
+            with self.assertRaises(ValueError):
+                link.modules(plan, budget=invalid)
+        with self.assertRaises(ValueError):
+            link.modules(replace(plan, steps=()))
+
+
     def test_mismatched_predecessor(self):
         plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["KL_cancel"])
         last = plan.steps[-1]

@@ -30,7 +30,30 @@ def replay_kernel(tmp, module):
                    env=dict(os.environ, LEAN_PATH=str(tmp)))
 
 
+def check_parts(tmp):
+    src = {"theorems": [
+        {"name": "one", "goal": ["top"], "proof": ["truth"]},
+        {"name": "two", "goal": ["eq", ["top"], ["top"]], "proof": ["refl"]},
+        {"name": "pair", "goal": ["conj", ["top"], ["eq", ["top"], ["top"]]],
+         "proof": ["both", ["use", "one"], ["use", "two"]]},
+    ]}
+    p = link.plan(th.Theory(dict(sorts=[], operations={}, axioms={})), src, ["pair"])
+    parts = link.modules(p, "Series", packed=True, budget=1)
+    if len(parts) != 3:
+        raise ValueError("missing split")
+    for name, text in parts:
+        audit = run(tmp, name, text, save=True)
+        replay_kernel(tmp, name)
+    if "Series.interpreted_pair" not in audit:
+        raise ValueError("missing linked theorem")
+    reject(tmp, "CrossLink", parts[2][1], ".cons proof_one", ".cons proof_two",
+           "Application type mismatch")
+    reject(tmp, "CrossByte", parts[1][1], 'tpBytes% "84 ', 'tpBytes% "85 ', "type mismatch")
+    print("PASS Series", len(parts), "modules", flush=True)
+
+
 def check(tmp):
+    check_parts(tmp)
     bundle = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["product_rule", "KL_cancel"])
     for label, p in (("GraphCases", corpus()), ("GraphCalculus", bundle)):
         src = link.render(p, label, packed=True)

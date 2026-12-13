@@ -169,7 +169,7 @@ end ToposProof.Gravity.{name}Replay
 """
 
 
-def replay(tmp, paths, names, *, packed=False):
+def replay(tmp, paths, names, *, packed=False, budget=48000):
     if packed:
         from backend.graph import build
         build(tmp)
@@ -178,7 +178,10 @@ def replay(tmp, paths, names, *, packed=False):
         print(name, bundle.digest(), len(bundle.steps), "packets",
               sum(len(s.data) for s in bundle.steps), "bytes", bundle.axioms, flush=True)
         module = name + "Book"
-        generic = run(tmp, module, link.render(bundle, module, packed=packed), save=True)
+        files = link.modules(bundle, module, packed=packed, budget=budget)
+        for index, (part, src) in enumerate(files, 1):
+            print(f"{part} ({index}/{len(files)})", flush=True)
+            generic = run(tmp, part, src, save=True)
         smooth = run(tmp, name + "Smooth", bridge(name, bundle), paths)
         for goal in bundle.targets:
             if (f"{module}.interpreted_{goal}" not in generic or
@@ -192,13 +195,18 @@ def main():
     parser.add_argument("books", nargs="*", help=", ".join(BOOKS))
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--packed", action="store_true", help="share typed constructor graphs")
+    parser.add_argument("--module-bytes", type=int, default=48000,
+                        help="group whole packets by wire bytes per Lean module (0 for one file)")
     args = parser.parse_args()
     if set(args.books) - BOOKS.keys():
         parser.error("unknown book")
+    if args.module_bytes < 0:
+        parser.error("negative module size")
     with tempfile.TemporaryDirectory(prefix="toposproof-geometry-") as dest:
         tmp = Path(dest)
         verify(TRACKS, tmp, args.jobs)
-        replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS, packed=args.packed)
+        replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS,
+               packed=args.packed, budget=args.module_bytes or None)
 
 
 if __name__ == "__main__":

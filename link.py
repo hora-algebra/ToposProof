@@ -78,7 +78,14 @@ def plan(theory, book, targets=()):
 
 def render(bundle, namespace="LinkedBook", *, packed=False):
     """Emit explicit sequents, byte strings, typed witnesses and a proof of each cut."""
+    return modules(bundle, namespace, packed=packed, budget=None)[0][1]
+
+
+def modules(bundle, namespace="LinkedBook", *, packed=False, budget=48000):
+    """Group whole packets by wire size. Only the last module exports the target theorems."""
     tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
+    tp.require(budget is None or type(budget) is int and budget > 0, "invalid module budget")
+    tp.require(bundle.steps, "empty book")
     writer = typed.Writer()
     packets = [wire.decode(s.data) for s in bundle.steps]
     context = packets[0].context
@@ -104,7 +111,16 @@ def render(bundle, namespace="LinkedBook", *, packed=False):
         prop = writer.term(premises[k], context)
         writer.lines.append(f"def input_{k} : Deriv laws {prop} := .hyp {i} rfl")
         derivations[k] = "input_" + k
+    parts = []
+    used = 0
     for i, (step, packet) in enumerate(zip(bundle.steps, packets)):
+        if budget and used and used + len(step.data) > budget:
+            writer.lines.append(f"#print axioms proof_{bundle.steps[i-1].name}")
+            parts.append((f"{namespace}Part{len(parts)}", writer.lines))
+            # Retain the name table. Each file imports all earlier definitions.
+            writer.lines = []
+            used = 0
+        used += len(step.data)
         hyps = ", ".join(writer.term(p, context) for p in packet.premises)
         h = writer.name("h", f"Hyps {ctx}", f"[{hyps}]")
         goal = writer.term(packet.goal, context)
@@ -142,9 +158,12 @@ theorem interpreted_{target} {{E : Base}} [Topos E] {{M : Model E}} (F : M.Theor
 
 #print axioms valid_{target}
 #print axioms interpreted_{target}""")
-    defs = "\n".join(writer.lines)
+    parts.append((namespace, writer.lines))
     module = "backend.Graph" if packed else "metatheory.Link"
-    return f"""import {module}
+    files = []
+    for name, lines in parts:
+        defs = "\n".join(lines)
+        files.append((name, f"""import {module}
 
 noncomputable section
 namespace {namespace}
@@ -155,7 +174,9 @@ set_option maxHeartbeats 8000000
 {defs}
 end {namespace}
 end
-"""
+"""))
+        module = name
+    return files
 
 
 def main():
