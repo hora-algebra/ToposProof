@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 0 / 10 | 0 / 34 | 6 / 33 | 0 / 33 | **6 / 100** |
+| [Second](NEXT.md) | 0 / 10 | 0 / 34 | 9 / 33 | 0 / 33 | **9 / 100** |
 <!-- /scores -->
 
 Each programme has its own weighted acceptance tests. A milestone closes when all of its checks pass. The points record which tests have passed. They give no percentage for the completion of GR, representation theory or the proof assistant.
