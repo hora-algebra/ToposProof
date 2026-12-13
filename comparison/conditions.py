@@ -38,6 +38,14 @@ def render():
         if name == "perfect":
             tp.require(body[0] == "conj" and body[2][0] == "ex", "expected an inverse")
             define("inverse", [body[2][1], *ctx], body[2][2])
+        if name == "lorentz":
+            scope, frame = list(ctx), body
+            for _ in range(4):
+                tp.require(frame[0] == "ex", "expected four frame vectors")
+                scope.insert(0, frame[1])
+                frame = frame[2]
+            tp.require(frame[0] == "conj", "expected products and reconstruction")
+            define("frame", scope, frame)
         define(name, ctx, body)
     return "\n".join(out + ["end ToposProof.Gravity.Conditions", ""])
 

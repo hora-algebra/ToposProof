@@ -90,3 +90,26 @@ class Coordinates(unittest.TestCase):
         _, a, b = body[2][2][2]
         self.assertEqual((a[0], b[0]), ("all", "all"))
         self.assertNotEqual(a, b)
+
+    def test_local_frame_predicate(self):
+        from comparison import conditions as c
+        from developments.ring import I, O, neg
+        from prooflib import exists
+        m = c.metric
+        terms = {name: body for name, _, body in c.conditions()}
+        e = ("a", "b", "c", "d")
+        gram = m.conjunction([
+            eq(app("B", v, w), O if i != j else (neg(I) if i == 0 else I))
+            for i, v in enumerate(e) for j, w in enumerate(e)
+        ])
+        x = [mul(neg(app("B", e[0], "v")), app(e[0], "i"))] + [
+            mul(app("B", w, "v"), app(w, "i")) for w in e[1:]]
+        spans = forall([("v", m.V), ("i", m.J)], eq(
+            app("v", "i"), add(add(x[0], x[1]), add(x[2], x[3]))))
+        expected = ["conj", gram, spans]
+        for v in reversed(e):
+            expected = exists(v, m.V, expected)
+        t = theory.Theory(c.koszul.signature())
+        params = (("B", m.PAIR),)
+        self.assertEqual(c.typed(t, params, terms["lorentz"]), c.typed(t, params, expected))
+        self.assertEqual(terms["signature"][2], m.lorentz(m.pairing("s", "g")))
