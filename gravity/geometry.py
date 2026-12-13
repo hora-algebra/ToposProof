@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import jets, transport
+from developments import jets, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -17,6 +17,11 @@ import theory as th
 from verify_lean import verify
 
 BOOKS = {
+    "Trace": (
+        trace,
+        ("trace_in_four", "traced", "trace_in_frame", "sum_scale"),
+        "eb276c241eebf9252c3ed72ecdd3e9f5740069955c306ba85bb1b0f525b5f69f",
+    ),
     "Transport": (
         transport,
         ("square_transport", "unique_curvature", "freeze_square"),

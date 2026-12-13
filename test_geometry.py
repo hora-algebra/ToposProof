@@ -141,3 +141,31 @@ class Squares(unittest.TestCase):
         p = link.plan(th.Theory(transport.signature()), transport.book(), ["square_transport"])
         self.assertEqual(len(p.axioms), 8)
         self.assertLessEqual(set(p.axioms), sdg(False)["axioms"].keys())
+
+
+class FiniteTrace(unittest.TestCase):
+    def test_frame_independence(self):
+        from developments import trace as tr
+        from prooflib import forall, imp, eq
+        spec, book = th.Theory(tr.signature()), tr.book()
+        rows = [th.compiled_row(spec, r) for r in book["theorems"]]
+        used, _ = th.examine(spec, rows)
+        self.assertEqual(set(used["trace_in_four"]), {"add_comm", "add_assoc", "mul_comm"})
+        self.assertEqual(used["trace_invariant"], ["mul_comm"])
+        self.assertEqual(used["sum_scale"], ["dist"])
+        self.assertEqual(used["trace_in_frame"], [])
+        self.assertEqual(len(checked("Trace").steps), 15)
+        expected = eq(tr.trace("s", "x", "p", "L"), tr.trace("s", "y", "q", "L"))
+        for h in reversed((tr.four_sum("s"), tr.frame("s", "x", "p"),
+                           tr.frame("s", "y", "q"), tr.linear("L", True))):
+            expected = imp(h, expected)
+        row = next(x for x in book["theorems"] if x["name"] == "trace_in_four")
+        self.assertEqual(row["goal"], forall(
+            [("s", metric.SUM), *tr.TWO, *koszul.slots(*tr.LABELS)], expected))
+        # Dropping just the linearity hypothesis invalidates the derivation.
+        h = row["goal"]
+        while h[0] == "all":
+            h = h[3]
+        h[2][2][2] = h[2][2][2][2]
+        with self.assertRaises(ValueError):
+            link.plan(spec, book, ["trace_in_four"])
