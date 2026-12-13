@@ -19,6 +19,8 @@ class Graph:
     def __init__(self):
         self.nodes = {}
         self.terms = {}
+        self.types = {}
+        self.contexts = {}
         self.ty_type = self.node("Ty")
 
     def node(self, head, *indices):
@@ -26,6 +28,12 @@ class Graph:
         return self.nodes.setdefault(entry, len(self.nodes))
 
     def ty(self, a):
+        key = repr(a)
+        if key not in self.types:
+            self.types[key] = self._type(a)
+        return self.types[key]
+
+    def _type(self, a):
         if a in ("One", tp.PROP):
             return self.node("Ty." + a.lower())
         if a[0] == "atom":
@@ -39,7 +47,10 @@ class Graph:
         return result
 
     def ctx(self, g):
-        return self.seq(self.ty_type, list(map(self.ty, g)))
+        key = repr(g)
+        if key not in self.contexts:
+            self.contexts[key] = self.seq(self.ty_type, list(map(self.ty, g)))
+        return self.contexts[key]
 
     def var(self, g, i):
         a = self.ty(g[i])

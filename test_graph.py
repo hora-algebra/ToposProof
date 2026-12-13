@@ -41,6 +41,20 @@ class ConstructorGraphs(unittest.TestCase):
                     self.assertIn(f"proof_{goal}.in_model F", out)
             self.assertNotIn("backend.Graph", plain)
 
+    def test_types_and_contexts_preserve_numbering(self):
+        class Direct(Graph):
+            def ty(self, a):
+                return self._type(a)
+
+            def ctx(self, g):
+                return self.seq(self.ty_type, list(map(self.ty, g)))
+
+        plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["product_rule", "KL_cancel"])
+        for step in (*corpus().steps, *plan.steps):
+            p = wire.decode(step.data)
+            self.assertEqual(Graph().witness(p), Direct().witness(p))
+
+
     def test_cli(self):
         d = ROOT / "examples/theories"
         output = subprocess.check_output(
