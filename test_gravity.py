@@ -25,3 +25,16 @@ class ScalarModel(unittest.TestCase):
         self.assertEqual(data, (ROOT / "certificates/kl.tpw").read_bytes())
         self.assertEqual(wire.lean(data, "ReplayKL") + "\n",
                          (ROOT / "metatheory/ReplayKL.lean").read_text())
+
+    def test_interpreted_packets(self):
+        from gravity.replay import SCALAR, selected
+        cases = list(selected(SCALAR))
+        self.assertEqual([name for name, _, _ in cases], list(SCALAR))
+        for name, src, _ in cases:
+            self.assertIn(f"theorem interpreted_{name} : Law statement.goal", src)
+        premises = {name: keys for name, _, (_, _, keys) in cases}
+        self.assertEqual(premises["derivative_unique"], ["KL"])
+        self.assertIn("KL", premises["derivative_exists"])
+        self.assertIn("covers", premises["derivative_exists"])
+        self.assertNotIn("KL", premises["product_rule"])
+        self.assertIn("square_zero", premises["product_rule"])

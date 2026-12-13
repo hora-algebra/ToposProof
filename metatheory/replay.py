@@ -66,7 +66,7 @@ def run(tmp, name, proof, extra_paths=()):
     if not rows or "sorryAx" in output.stdout:
         raise ValueError("missing audit or admission")
     for decl, axioms in rows:
-        if not set(axioms.split(", ")) <= {"propext", "Quot.sound", "Classical.choice"}:
+        if not {a.strip() for a in axioms.split(",")} <= {"propext", "Quot.sound", "Classical.choice"}:
             raise ValueError(f"unexpected assumption in {decl}")
     return dict(rows)
 
