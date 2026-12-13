@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, connection, conservation, contracted, contraction, differential, directions, einstein, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Equation": (
+        equation,
+        ("variable_source", "constant_source", "conserved_source"),
+        "d89e494cacece00d96da79b1a15a83822e0fa9f4a518f490a49ad7427ee926fb",
+    ),
     "Conservation": (
         conservation,
         ("variable_coupling", "field_balance", "energy_momentum", "conservation_of_regular", "stationary_from_conservation", "regular_nilpotent"),

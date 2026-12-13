@@ -81,3 +81,44 @@ class Einstein(unittest.TestCase):
         self.assertNotEqual(kappa, zero)
         self.assertEqual(times(kappa, div), zero)
         self.assertNotEqual(div, zero)
+
+
+class MeasuredEquation(unittest.TestCase):
+    def test_end_to_end(self):
+        from developments import equation as eqn
+        from developments import balance as g
+        from prooflib import exists
+        p = checked("Equation")
+        self.assertEqual(len(p.steps), 253)
+        self.assertEqual(set(p.axioms), {"KL", "covers", "describe", "square_zero",
+            "two_halves", "add_assoc", "add_comm", "add_neg", "add_zero", "dist",
+            "mul_assoc", "mul_comm", "mul_one"})
+        necessary_steps = {"square_transport", "chart_second_bianchi", "chart_curvature",
+            "contracted_bianchi", "carried_curvature", "derivative_skew_adjoint",
+            "differentiate_ricci", "differentiate_scalar", "ricci_balance_exists",
+            "variable_coupling", "divergence_einstein", "covariant_pair_exists", "unit_regular"}
+        self.assertTrue(necessary_steps <= {step.name for step in p.steps})
+        s, e, f, q, B, F, C, A, z, x, l, k, S = [n for n, _ in eqn.COUPLED]
+        W, other = "W", "Vprime"
+        laws = [g.linear(s), g.fubini(s), g.frame(s, e, q), g.dual(app(B, x), f, q),
+            g.bilinear(B), g.parallel(B, F), g.field_bilinear(F), g.torsion_field(F),
+            g.curvature_field(F, C), g.ricci_field(s, C, A), g.scalar_field(s, B, A, z),
+            c.field(B, A, z, l, k, S)]
+        unique = forall([(other, c.PAIR_RATE)], imp(c.pair_jet(F, S, x, other), eq(other, W)))
+        record = ["conj", c.pair_jet(F, S, x, W), unique]
+        result = exists(W, c.PAIR_RATE, ["conj", record, c.vanishes(s, e, f, W)])
+        t, src = th.Theory(eqn.signature()), eqn.book()
+        rows = {r["name"]: r["goal"] for r in src["theorems"]}
+
+        def same(name, scope, hypotheses, conclusion):
+            actual = tp.elaborate(rows[name], t.ops)
+            goal = statement(scope, hypotheses, conclusion)
+            self.assertEqual(actual, tp.elaborate(goal, t.ops))
+
+        same("conserved_source", eqn.COUPLED,
+            [*laws, c.stationary(k, x), c.stationary(l, x), c.unit(app(k, x))], result)
+        probe = c.pair_jet(F, S, x, W)
+        same("constant_source", eqn.SOLUTION, [*laws, probe, c.stationary(k, x)],
+             c.law(s, e, f, l, x, k, W))
+        same("variable_source", [*eqn.SOLUTION, ("u", c.COV)],
+             [*laws, probe, c.scalar_jet(k, x, "u")], c.variable_law(s, e, f, l, x, k, S, W, "u"))
