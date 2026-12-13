@@ -7,6 +7,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+
+from hosts import exercise
 
 
 def prepare(host, extension, dest):
@@ -29,9 +33,9 @@ def prepare(host, extension, dest):
 def agda(dest):
     prepare("agda", "agda", dest)
     subprocess.run(["agda", "--version"], cwd=dest, check=True)
-    for source in ("Examples.agda", "Topos/Local.agda"):
-        subprocess.run(["agda", "--safe", "--without-K", "--no-libraries", "-W", "error",
-                        "-i", ".", source], cwd=dest, check=True)
+    cmd = ["agda", "--safe", "--without-K", "--no-libraries", "-W", "error", "-i", "."]
+    subprocess.run([*cmd, "Examples.agda"], cwd=dest, check=True)
+    exercise.agda(dest, cmd)
 
 
 def rocq(dest):

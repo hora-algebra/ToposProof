@@ -16,6 +16,8 @@ def node(name, *args):
 
 
 class Renderer:
+    higher_order = False
+
     def __init__(self, target):
         self.target = target
         self.environments = []
@@ -115,13 +117,24 @@ class Renderer:
             named_goal = [arg("q", term(goal))] if self.target == "rocq" else []
             return node(op, arg("a", self.ty(t[1])), arg("p", self.term(t[2], [t[1]] + ctx)),
                         *named_goal, prove(d, t), prove(e, tp.replace(goal), t[1], t[2]))
-        if op == "refl" and tp.infer(goal[1], ctx) != tp.PROP:
+        if op == "refl" and (self.higher_order or tp.infer(goal[1], ctx) != tp.PROP):
             return "same"
-        if op == "rewrite" and tp.infer(xs[0], ctx) != tp.PROP:
+        if op == "rewrite" and (self.higher_order or tp.infer(xs[0], ctx) != tp.PROP):
             x, y, t, d, e = xs
             a = tp.infer(x, ctx)
             return node("transport", arg("a", self.ty(a)), arg("x", term(x)), arg("y", term(y)),
                         self.term(t, [a] + ctx), prove(d, ["eq", x, y]), prove(e, tp.replace(t, x)))
+        if op == "beta" and self.higher_order:
+            _, fn, x = goal[1]
+            return node(op, arg("a", self.ty(fn[1])),
+                        arg("t", self.term(fn[2], [fn[1]] + ctx)), arg("x", term(x)))
+        if op == "ext" and self.higher_order:
+            f, g = goal[1:]
+            _, a, b = tp.infer(f, ctx)
+            def applied(z):
+                return ["app", tp.replace(z), ["var", 0]]
+            return node(op, arg("a", self.ty(a)), arg("b", self.ty(b)), arg("f", term(f)),
+                        arg("g", term(g)), prove(xs[0], ["eq", applied(f), applied(g)], a))
         if op == "proj":
             return "projL" if goal[1][0] == "fst" else "projR"
         if op == "eta":

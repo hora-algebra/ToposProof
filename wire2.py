@@ -101,11 +101,8 @@ def verify(data, expected):
     return packet
 
 
-def lean(data, expected, namespace="ExpectedProof"):
-    """Type the independent expectation and prove exact byte acceptance in Lean."""
-    import re
-    from typed import Writer
-    tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
+def indexed(data, expected):
+    """Use the reader's statement and number its atoms for a host proof checker."""
     packet = verify(data, expected)
     positions = {a: "s" + str(i) for i, a in enumerate(expected.theory.sorts)}
 
@@ -119,14 +116,24 @@ def lean(data, expected, namespace="ExpectedProof"):
     # Take the header from the verifier's input. Only the proof comes from
     # the producer. The kernel compares its exact encoding with every byte.
     s = expected.statement()
+    return wire.Packet(numeric(s["context"]), numeric(s["premises"]),
+                       numeric(s["goal"]), numeric(packet.proof))
+
+
+def lean(data, expected, namespace="ExpectedProof"):
+    """Type the independent expectation and prove exact byte acceptance in Lean."""
+    import re
+    from typed import Writer
+    tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
+    packet = indexed(data, expected)
     w = Writer()
-    g = numeric(s["context"])
+    g = packet.context
     ctx = w.ctx(g)
-    hyps = [w.term(numeric(x), g) for x in s["premises"]]
+    hyps = [w.term(x, g) for x in packet.premises]
     stack = w.name("h", "Hyps " + ctx, "[" + ", ".join(hyps) + "]")
-    goal = numeric(s["goal"])
+    goal = packet.goal
     p = w.term(goal, g)
-    d = w.proof(numeric(packet.proof), goal, g, stack)
+    d = w.proof(packet.proof, goal, g, stack)
     declarations = "\n".join(w.lines)
     return f"""import metatheory.Wide
 
