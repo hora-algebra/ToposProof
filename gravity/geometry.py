@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import contraction, jets, trace, transport
+from developments import contraction, directions, jets, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -17,6 +17,11 @@ import theory as th
 from verify_lean import verify
 
 BOOKS = {
+    "Directions": (
+        directions,
+        ("connection_jet", "rate_torsion_free", "curvature_from_paths"),
+        "4fe7833b69ce035113be3e79236a6ca5b731e8167ee3dfa40405daa8c52d3546",
+    ),
     "Contraction": (
         contraction,
         ("unique_ricci", "unique_scalar", "ricci_components", "scalar_components"),

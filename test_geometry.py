@@ -209,3 +209,35 @@ class FiniteTrace(unittest.TestCase):
         changed[2] = app(s, lam("a", koszul.J, app(C, app(e, "a"), v, w, "a")))
         with self.assertRaises(ValueError):
             link.plan(spec, book, ["ricci_components"])
+
+
+class ConnectionPaths(unittest.TestCase):
+    def test_without_supplied_jet(self):
+        from developments import directions as d
+        from prooflib import app, eq, forall, imp
+        theory, src = th.Theory(d.signature()), d.book()
+        rows = [th.compiled_row(theory, r) for r in src["theorems"]]
+        deps, edges = th.examine(theory, rows)
+        self.assertEqual(deps["shift_direction"], [])
+        self.assertNotIn("KL", deps["shift_vector"])
+        self.assertEqual(deps["unique_rate"], ["KL"])
+        self.assertEqual(deps["rate_torsion_free"], ["KL"])
+        self.assertIn("describe", deps["connection_jet"])
+        self.assertEqual(set(edges["curvature_from_paths"]),
+                         {"connection_jet", "shift_direction", "shift_vector", "unique_curvature"})
+        book = checked("Directions")
+        self.assertEqual(len(book.steps), 50)
+        targets = {row["name"]: row["goal"] for row in src["theorems"]}
+        result = targets["unique_curvature"]
+        for _ in d.SECTION:
+            result = result[3]
+        for _ in d.tr.assumptions():
+            result = result[2]
+        self.assertEqual(targets["curvature_from_paths"], forall(d.RAYS, imp(
+            eq(app("inc", "o"), d.O), imp(d.based("o", "G", "K"),
+                imp(d.bilinear_along("K"), result)))))
+        for bad in ("describe", "KL", "square_zero"):
+            spec = d.signature()
+            del spec["axioms"][bad]
+            with self.assertRaisesRegex(ValueError, bad):
+                link.plan(th.Theory(spec), src, ["curvature_from_paths"])
