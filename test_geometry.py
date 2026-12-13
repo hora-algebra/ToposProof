@@ -353,3 +353,29 @@ class MeasuredTensor(unittest.TestCase):
         direct = forall(args, imp(ob.multilinear("G", 2), imp(ob.multilinear("P", 3),
             imp(ob.formula("G", "P", C), ob.multilinear(C, 3)))))
         self.assertEqual(tp.elaborate(rows["curvature_trilinear"], ops), tp.elaborate(direct, ops))
+
+    def test_contraction_operators(self):
+        from developments import ricci as ri, contraction as c
+        from prooflib import free
+        self.assertIn("u", free(c.ricci_operator("C", "u", "v")))
+        self.assertIn("k", free(c.covector("e", "T", "k")))
+        p = checked("Ricci")
+        self.assertEqual(len(p.steps), 34)
+        self.assertEqual(set(p.axioms), {"add_assoc", "add_comm", "dist", "mul_assoc", "mul_comm"})
+        self.assertLessEqual({"trace_invariant", "four_fubini", "matrix_linear", "ricci_bilinear",
+                              "raise_linear", "ricci_endomorphism", "unique_scalar", "unique_ricci"},
+                             {s.name for s in p.steps})
+        f = ri.book()["theorems"][-1]["goal"]
+        for _ in range(8):
+            self.assertEqual(f[0], "all")
+            f = f[3]
+        conditions = [ri.four_sum("s"), ri.frame("s", "e", c.projections()),
+                      ri.multilinear("C", 3), ri.perfect("s", "g")]
+        for h in conditions:
+            self.assertEqual(f[:2], ["imp", h])
+            f = f[2]
+        self.assertEqual(f[0], "conj")
+        self.assertEqual(f[1][:3], ["ex", "A", ri.PAIR])
+        self.assertEqual(f[2][:3], ["all", "T", ri.PAIR])
+        self.assertEqual(f[2][3][:2], ["imp", c.ricci_law("s", "C", "T")])
+        self.assertEqual(f[2][3][2][:3], ["ex", "r", ri.R])
