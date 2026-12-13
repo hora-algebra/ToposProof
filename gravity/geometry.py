@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, connection, conservation, contracted, contraction, differential, directions, einstein, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,21 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Conservation": (
+        conservation,
+        ("variable_coupling", "field_balance", "energy_momentum", "conservation_of_regular", "stationary_from_conservation", "regular_nilpotent"),
+        "6c9cb85a9c9324b7248939dd2e79c4969b53fe4b530ec52fba2fc2263c8907c6",
+    ),
+    "Einstein": (
+        einstein,
+        ("divergence_offset", "divergence_einstein"),
+        "a897273dba6bd89253e870235d8e589155cbb68465a5016310656b9fd4ee17a6",
+    ),
+    "Stress": (
+        stress,
+        ("covariant_pair_exists", "linear_scalar_jet", "covariant_product", "divergence_product"),
+        "794c1525fa6f16de2f5c42eb6621094c09aaecb01db229112406e68008d90ea8",
+    ),
     "Balance": (
         balance,
         ("trilinear_field", "unique_covariant_ricci", "contracted_field"),
