@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 3 of 12 milestones accepted. Core 30/50, gravitation 3/25, representation theory 0/25.
+**13 December 2026** — 4 of 12 milestones accepted. Core 38/50, gravitation 3/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -50,7 +50,9 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 - [x] **4** In Lean, interpret each context, type, term and predicate in an arbitrary elementary topos with an interpretation of the signature. Verify substitution and reindexing.
 - [x] **4** Prove the logical rules sound, including quantification, equality and local existence. Verify that an existential proof alone cannot supply a global section in general.
-- [ ] **4** Prove the general implication from acceptance of the formal certificate to semantic validity, assuming a model of the declared axioms. For a sequent in a fixed context, the conclusion is inclusion of the interpreted subobjects. Track extra structure such as an NNO only where used.
+[From TPW/1 to a semantic theorem](docs/wire.md)
+
+- [x] **4** Prove the general implication from acceptance of the formal certificate to semantic validity, assuming a model of the declared axioms. For a sequent in a fixed context, the conclusion is inclusion of the interpreted subobjects. Track extra structure such as an NNO only where used.
 
 ### P5
 
@@ -58,7 +60,9 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 Test the path from the same serialized certificate to the interpreted theorem. Each host must validate decoding, the derivation and the link to its semantic conclusion. Include one extended theory, a bad encoding and an interpretation missing an axiom. A host may use its own verified semantics. P4 earns no points here by itself.
 
-- [ ] **4** Lean replay and rejection tests.
+[Lean replay record](docs/wire.md#replay-record-for-p4-and-the-lean-part-of-p5)
+
+- [x] **4** Lean replay and rejection tests.
 - [ ] **4** Agda replay and rejection tests.
 - [ ] **4** Rocq replay and rejection tests.
 
