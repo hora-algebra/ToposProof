@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, arr, beta, eq, exists, forall, hyp, imp, lam, witness
+from prooflib import Book, app, arr, beta, eq, exists, forall, fresh, hyp, imp, lam, subst, witness
 from . import algebra, infinitesimal, jets
 from .infinitesimal import SQUARE
 from .jets import SLOPE, beta_args, has_slopes, signature
@@ -39,8 +39,11 @@ def sides(o, H, u, r, v, F):
 
 
 def extends(o, H):
-    return forall([("u", V), ("r", R), ("v", V)],
-                  exists("F", SQUARE, sides(o, H, "u", "r", "v", "F")))
+    # The ray family may itself depend on a vector r or a field F.
+    placeholder = fresh(o, H)
+    schema = forall([("u", V), ("r", R), ("v", V)],
+                    exists("F", SQUARE, sides(o, placeholder, "u", "r", "v", "F")))
+    return subst(schema, placeholder, H)
 
 
 def prove_diagonal(b):

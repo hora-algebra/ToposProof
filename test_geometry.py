@@ -303,3 +303,23 @@ class CommutingDerivatives(unittest.TestCase):
             forall([(f, p.COV), *p.vector_vars(u, v)], eq(lhs, rhs))))
         with self.assertRaises(ValueError):
             link.plan(theory, src, ["partial_commutes"])
+
+
+class ConnectionJet(unittest.TestCase):
+    def test_trilinearity(self):
+        from developments import connection as c
+        from prooflib import eq, forall, free, imp
+        theory, src = th.Theory(c.signature()), c.book()
+        rows = {r["name"]: r["goal"] for r in src["theorems"]}
+        self.assertEqual(len(checked("Connection").steps), 32)
+        target = c.multilinear("P", 3)
+        for condition in reversed([eq(c.i("o"), c.O), c.first_order("G", "P", "K"),
+                                   c.joint("o", "K"), c.bilinear_along("K")]):
+            target = imp(condition, target)
+        goal = forall([("o", c.D), *c.SECTION], target)
+        self.assertEqual(tp.elaborate(rows["rate_trilinear"], theory.ops),
+                         tp.elaborate(goal, theory.ops))
+        # u, v, r and F were also binder names in the square extension formula.
+        for v in ("u", "v", "r", "F"):
+            self.assertIn(v, free(c.df.extends("o", v)))
+        self.assertLessEqual(free(rows["field_joint"]), set(theory.ops))

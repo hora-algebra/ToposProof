@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import contraction, differential, directions, jets, partial, trace, transport
+from developments import connection, contraction, differential, directions, jets, partial, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -17,6 +17,11 @@ import theory as th
 from verify_lean import verify
 
 BOOKS = {
+    "Connection": (
+        connection,
+        ("field_based", "field_bilinear", "field_joint", "base_bilinear", "rate_trilinear"),
+        "8ace05d0b48e65969997a89062e54a7c12545c883b27f729e4c8280e6d4940b4",
+    ),
     "Partial": (
         partial,
         ("coordinate_operator", "partial_linear", "partial_sum", "partial_product", "partial_commutes"),
