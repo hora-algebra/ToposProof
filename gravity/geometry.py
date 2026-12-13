@@ -21,7 +21,7 @@ BOOKS = {
     "Patch": (
         patch,
         ("coordinate_system", "patch_symbols", "patch_extension", "patch_curvature", "patch_ricci", "patch_scalar"),
-        "f3546aaf645c381ed674b4841b49c9f6685795836aa837b89fbc3eac5e07940a",
+        "6a573c02bb7fad61610c2f08b1a2a6c0a06de1aa870f6e0b8e52e6b38cbbc335",
     ),
     "Spacetime": (
         spacetime,

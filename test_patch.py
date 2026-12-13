@@ -19,11 +19,11 @@ def patch_plan():
 class JetProof(unittest.TestCase):
     def test_scope(self):
         bundle = patch_plan()
-        self.assertEqual(len(bundle.steps), 139)
-        self.assertEqual(sum(len(r.data) for r in bundle.steps), 640874)
+        self.assertEqual(len(bundle.steps), 140)
+        self.assertEqual(sum(len(r.data) for r in bundle.steps), 617398)
         self.assertEqual(set(bundle.axioms), {"KL", "add_assoc", "add_comm", "add_neg",
             "add_zero", "dist", "mul_assoc", "mul_comm", "mul_one", "square_zero", "two_halves"})
-        self.assertTrue({"christoffel_unique", "extension_law", "rates_trilinear",
+        self.assertTrue({"christoffel_unique", "extension_law", "combine_trilinear", "rates_trilinear",
             "square_transport", "mixed_unique", "observation_unique", "frame_transpose",
             "ricci_forced", "scalar_forced"} <= {r.name for r in bundle.steps})
 

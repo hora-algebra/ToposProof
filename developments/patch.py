@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, arr, assumptions, beta, eq, hyp, lam
+from prooflib import Book, app, arr, assumptions, beta, eq, forall, hyp, lam
 from . import contraction, extension, four, gram, koszul, levi, observed, ricci, tensorial
 from .extension import SCALARS, dot
 from .jets import beta_args, signature
@@ -18,15 +18,22 @@ from .transport import GAMMA, NEARBY, RATE, advance, first_order
 TABLE = arr(J, CONNECTION)
 
 
-def column(s, table, b, r, j):
-    value = extension.extension(s, app(table, "dir"))
-    return lam("dir", J, app(value, b, r, j))
+def column(family, b, r, j):
+    return lam("dir", J, app(family, "dir", b, r, j))
+
+
+def combine(s, family):
+    values = dot(s, "a", column(family, "b", "r", "out"))
+    return lam("a", V, lam("b", V, lam("r", V, lam("out", J, values))))
+
+
+def rows(s, table):
+    return lam("p", J, extension.extension(s, app(table, "p")))
 
 
 def rates(s, table):
-    """Extend the connection derivative table by one linear direction."""
-    values = dot(s, "a", column(s, table, "b", "r", "out"))
-    return lam("a", V, lam("b", V, lam("r", V, lam("out", J, values))))
+    """Contract a family of bilinear maps against a direction."""
+    return combine(s, rows(s, table))
 
 
 def nearby(G, P):
@@ -35,12 +42,15 @@ def nearby(G, P):
 
 
 def prove_rates(b):
-    s, table, a, r, n, j = "s", "dC", "a", "r", "n", "j"
+    s, table, a, r, n, j = "s", "dC", "a", "r", "axis", "j"
     x, k, y = "x", "k", "y"
-    P, law = rates(s, table), linear(s)
+    F = "family"
+    P = combine(s, F)
+    laws = linear(s), forall([(n, J)], multilinear(app(F, n), 2))
+    law, maps = assumptions(laws)
     z = combination(x, k, y)
     parts = []
-    scope = ((s, SUM), (table, TABLE))
+    scope = ((s, SUM), (F, arr(J, GAMMA)))
     for slot in range(3):
         def args(t):
             return (a, r)[:slot] + (t,) + (a, r)[slot:]
@@ -49,15 +59,15 @@ def prove_rates(b):
             return beta_args(P, *args(t), j)
 
         def col(t):
-            return column(s, table, *args(t)[1:], j)
+            return column(F, *args(t)[1:], j)
 
         def at(t):
             return app(P, *args(t))
 
         if slot == 0:
-            middle = b["dot_left"].at(s).apply(hyp(0, law)).at(col(x), x, k, y)
+            middle = b["dot_left"].at(s).apply(law).at(col(x), x, k, y)
         else:
-            known = b["extension_bilinear"].at(s, app(table, n)).apply(hyp(0, law))
+            known = maps.at(n)
             pos = slot-1
             step = part(known, pos).at(r, x, k, y).under(lambda t: app(t, j))
             point = beta(col(z), n).then(step, beta(step.goal[2][1], j),
@@ -65,15 +75,22 @@ def prove_rates(b):
                       beta(col(y), n).symm()),
                 beta(combination(col(x), k, col(y)), n).symm())
             middle = ext(n, point).under(lambda v: dot(s, a, v)).then(
-                b["dot_right"].at(s).apply(hyp(0, law)).at(a, col(x), k, col(y)))
+                b["dot_right"].at(s).apply(law).at(a, col(x), k, col(y)))
         value = evaluate(z).then(middle,
             congr(lambda u, v: add(u, mul(k, v)), evaluate(x).symm(), evaluate(y).symm()),
             beta(combination(at(x), k, at(y)), j).symm())
         proof = ext(j, value).generalize(*vector_vars(a, r), *SCALARS)
-        item = b.add(f"rates_slot_{slot}", proof.intro(law).generalize(*scope))
-        parts.append(item.at(s, table).apply(hyp(0, law)))
+        item = b.add(f"rates_slot_{slot}", proof.intro(*laws).generalize(*scope))
+        parts.append(item.at(s, F).apply(law, maps))
     tensor = parts[0].both(parts[1].both(parts[2]))
-    b.add("rates_trilinear", tensor.intro(law).generalize(*scope))
+    combine_law = b.add("combine_trilinear", tensor.intro(*laws).generalize(*scope))
+
+    total = hyp(0, linear(s))
+    family = rows(s, table)
+    one = b["extension_bilinear"].at(s, app(table, n)).apply(total)
+    bil = beta(family, n).symm().transport(lambda g: multilinear(g, 2), one)
+    result = combine_law.at(s, family).apply(total, bil.generalize((n, J)))
+    b.add("rates_trilinear", result.intro(linear(s)).generalize((s, SUM), (table, TABLE)))
 
 
 def prove_nearby(b):

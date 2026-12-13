@@ -33,6 +33,8 @@ theorem rates_apply (D : Hom X Table) (u v w : Hom X V) (a : K) (x : X.space.obj
   rw [beta]
   simp only [apply_eval, head_eval, tail_eval]
   rw [beta]
+  simp only [apply_eval, head_eval, tail_eval]
+  rw [beta]
   rfl
 
 theorem curve_apply (G : Hom X ΓSpace) (P : Hom X Rate)
