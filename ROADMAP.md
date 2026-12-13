@@ -1,4 +1,6 @@
-# What would count as GR in SDG?
+# GR in SDG · historical assessment
+
+**12 December 2026 · 64.4/100 · 6 of 10 GR milestones.** This page preserves the assessment of the Lean study at `672a5a1`. The [ToposProof milestones](MILESTONES.md) start with a separate baseline. [Browse the Lean results](docs/gr-results.md).
 
 [Overview](README.md) · 12 December 2026 · **M1, M2, M3, M4, M5 and M10 meet their stated criteria here.**
 
@@ -12,7 +14,7 @@ A separate AI agent proposed the rubric independently of the code inventory. The
 | 75 | Formal result with a general SDG comparison still missing |
 | 100 | Internal SDG proof or a proved bridge covering the intended result |
 
-Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 100) / 400 = 12 points. The total is 64.416… out of 100. The percentages in the overview round to whole numbers. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
+Average the criterion levels within each milestone and multiply by its weight divided by 100. Sum before rounding. For example, M5 contributes 12 × (100 + 100 + 100 + 100) / 400 = 12 points. The total is 64.416… out of 100. A milestone closes only when every criterion reaches 100 with a reproducible audit. Scores measure neither effort nor probability of success.
 
 ## M1
 
