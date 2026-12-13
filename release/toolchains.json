@@ -1,0 +1,13 @@
+{
+  "snapshot": "0.1.0",
+  "formats": ["ToposProof/1", "ToposProof/Theory-1", "TPW/1"],
+  "CPython": "3.13.5",
+  "Lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "Agda": "Agda version 2.9.0",
+  "Rocq": "The Rocq Prover, version 9.2",
+  "RocqOCaml": "compiled with OCaml 5.5.2",
+  "inputs": {
+    "image.tpw": "5bc01a746579a67ac5d92a41a9bc7e3709d6fdb7c8d5ed1aef6d3ffa4801d978",
+    "kl.tpw": "406a2e5804523057e56ac36e8590228b618ae2f4a58ace56c3757a19e6a41ab1"
+  }
+}
