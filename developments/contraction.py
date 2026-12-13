@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, beta, eq, exists, forall, hyp, imp, lam, witness
+from prooflib import Book, app, beta, binder, eq, exists, forall, hyp, imp, lam, witness
 from . import trace as tr
 from .jets import beta_args
 from .koszul import GRAM, J, V, ext, mutual, signature, slots
@@ -16,7 +16,8 @@ DUAL = (("s", SUM), ("e", BASIS), ("q", COORDS))
 
 
 def ricci_operator(C, v, w):
-    return lam("u", V, app(C, "u", w, v))
+    u = binder("u", C, v, w)
+    return lam(u, V, app(C, u, w, v))
 
 
 def ricci(s, e, q, C):
@@ -33,7 +34,8 @@ def admits_ricci(C):
 
 
 def covector(e, T, w):
-    return lam("k", J, app(T, app(e, "k"), w))
+    k = binder("k", e, T, w)
+    return lam(k, J, app(T, app(e, k), w))
 
 
 def raise_map(e, sharp, T):

@@ -60,6 +60,11 @@ def free(t):
     return set().union(*(free(u) for u in t[1:]))
 
 
+def binder(preferred, *parameters):
+    """Choose a binder that does not shadow a parameter of a term constructor."""
+    return fresh(*parameters) if any(preferred in free(p) for p in parameters) else preferred
+
+
 def subst(t, x, v):
     """Simple named substitution for writing source terms, with alpha-renaming."""
     if type(t) is str:

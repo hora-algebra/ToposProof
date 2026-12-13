@@ -65,7 +65,10 @@ def plan(theory, book, targets=()):
                         lambda k, n: ["hyp", n + positions[k]])
         packet = wire.Packet(theory.ctx, [formulas[k] for k in refs], row["goal"], proof)
         # encode validates the whole sequent, including the proof against these inputs.
-        data = wire.encode(packet, theory.sorts)
+        try:
+            data = wire.encode(packet, theory.sorts)
+        except ValueError as error:
+            raise ValueError(f"{name}: {error}") from error
         if name in needed:
             steps.append(Step(name, tuple(refs), data))
         formulas[name] = row["goal"]

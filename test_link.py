@@ -54,7 +54,8 @@ class Linking(unittest.TestCase):
     def test_bad_unused_row(self):
         book = sdg.book()
         book["theorems"][-1]["proof"] = ["truth"]
-        with self.assertRaises(ValueError):
+        lemma = book["theorems"][-1]["name"]
+        with self.assertRaisesRegex(ValueError, f"^{lemma}: "):
             link.plan(th.Theory(sdg.sdg()), book, ["mul_zero"])
 
     def test_finite_fan(self):
