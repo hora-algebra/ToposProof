@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import connection, contraction, differential, directions, jets, partial, trace, transport
+from developments import connection, contraction, differential, directions, jets, observed, partial, tensorial, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -17,6 +17,16 @@ import theory as th
 from verify_lean import verify
 
 BOOKS = {
+    "Observed": (
+        observed,
+        ("transport_tensor", "chart_curvature"),
+        "639cd9f2426e74cfb51c4cc905d896965e1e9b8e534a5a79850480036ad46d7a",
+    ),
+    "Tensor": (
+        tensorial,
+        ("computed_tensor",),
+        "e3b6fc0f7fd8d6148ae12eaf3aed4a322decc729ef35ba87fda5d6496bea1ca2",
+    ),
     "Connection": (
         connection,
         ("field_based", "field_bilinear", "field_joint", "base_bilinear", "rate_trilinear"),

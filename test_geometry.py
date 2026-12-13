@@ -323,3 +323,33 @@ class ConnectionJet(unittest.TestCase):
         for v in ("u", "v", "r", "F"):
             self.assertIn(v, free(c.df.extends("o", v)))
         self.assertLessEqual(free(rows["field_joint"]), set(theory.ops))
+
+
+class MeasuredTensor(unittest.TestCase):
+    def test_trilinear_and_observed(self):
+        from developments import connection, observed as ob, tensorial
+        from prooflib import app, eq, exists, forall, imp
+        self.assertEqual(set(checked("Tensor").axioms),
+                         {"add_assoc", "add_comm", "add_neg", "add_zero", "dist"})
+        p = checked("Observed")
+        self.assertEqual(len(p.steps), 83)
+        need = {s.name for s in p.steps}
+        self.assertLessEqual({"unique_rate", "square_transport", "observation_unique",
+                              "rate_trilinear", "linear_differential", "field_joint",
+                              "computed_tensor", "curvature_trilinear"}, need)
+        self.assertFalse({"two_halves", "monic"} & set(p.axioms))
+        F, x, T, C = "F", "x", "T", "C"
+        def observation(t):
+            return ob.measures(app(F, x), connection.along(F, x), t)
+        only = forall([(T, ob.RATE)], imp(observation(T), eq(T, C)))
+        clause = exists(C, ob.RATE, ["conj", ["conj", ob.multilinear(C, 3),
+                                                observation(C)], only])
+        expected = forall([(F, connection.FIELD), (x, koszul.V)],
+                          imp(connection.field_bilinear(F), clause))
+        rows = {r["name"]: r["goal"] for r in ob.book()["theorems"]}
+        ops = th.Theory(ob.signature()).ops
+        self.assertEqual(tp.elaborate(rows["chart_curvature"], ops), tp.elaborate(expected, ops))
+        args = list(tensorial.DATA)
+        direct = forall(args, imp(ob.multilinear("G", 2), imp(ob.multilinear("P", 3),
+            imp(ob.formula("G", "P", C), ob.multilinear(C, 3)))))
+        self.assertEqual(tp.elaborate(rows["curvature_trilinear"], ops), tp.elaborate(direct, ops))
