@@ -82,3 +82,62 @@ class Geometry(unittest.TestCase):
         proposition = tp.elaborate(frame, ("q", *metric.FRAME, *self.theory.ops))
         ctx = [metric.PAIR] + [koszul.V] * 4 + self.theory.ctx
         self.assertEqual(tp.infer(proposition, ctx), tp.PROP)
+
+
+class Squares(unittest.TestCase):
+    def test_transport(self):
+        from developments import transport as tr
+        from prooflib import app, eq, forall, imp
+        theory = th.Theory(tr.signature())
+        src = tr.book()
+        rows = [th.compiled_row(theory, r) for r in src["theorems"]]
+        deps, _ = th.examine(theory, rows)
+        self.assertEqual(deps["observation_unique"], ["KL", "mul_assoc"])
+        self.assertNotIn("KL", deps["square_transport"])
+        self.assertIn("square_zero", deps["square_transport"])
+        self.assertNotIn("two_halves", deps["unique_curvature"])
+        self.assertIn("KL", deps["unique_curvature"])
+        b = checked("Transport")
+        self.assertEqual(len(b.steps), 41)
+        self.assertEqual(sum(len(x.data) for x in b.steps), 90032)
+
+        # The two orders pass through the same mixed displacement c.
+        # Check the curvature sign and absence of c on the right independently.
+        G, P, K, a, v, c, r, j, d, e = "G", "P", "K", "a", "b", "c", "r", "j", "d", "e"
+        f = tr.route(G, K, a, v, c, r, d, e, j)
+        g = tr.route(G, K, v, a, c, r, e, d, j)
+        du = app(P, a, v, r, j)
+        dv = app(P, v, a, r, j)
+        uv = app(G, a, app(G, v, r), j)
+        vu = app(G, v, app(G, a, r), j)
+        mixed = tr.mul(tr.mul(tr.i(d), tr.i(e)), tr.add(tr.sub(du, dv), tr.sub(uv, vu)))
+        want = forall([*metric.vector_vars(a, v, c, r), (j, koszul.J), (d, tr.D), (e, tr.D)],
+                      eq(tr.sub(g, f), mixed))
+        for premise in reversed(tr.assumptions()):
+            want = imp(premise, want)
+        want = forall(tr.SECTION, want)
+        row = next(x for x in src["theorems"] if x["name"] == "square_transport")
+        self.assertEqual(row["goal"], want)
+
+        # Changing the sign by interchanging the two paths must break this proof.
+        conclusion = want
+        while conclusion[0] in ("all", "imp"):
+            conclusion = conclusion[3 if conclusion[0] == "all" else 2]
+        self.assertEqual(conclusion, eq(tr.sub(g, f), mixed))
+        conclusion[1] = tr.sub(f, g)
+        row["goal"] = want
+        with self.assertRaises(ValueError):
+            link.plan(theory, src, ["square_transport"])
+
+    def test_joint_and_successive_infinitesimals(self):
+        from developments import transport
+        spec = transport.signature()
+        del spec["axioms"]["square_zero"]
+        with self.assertRaisesRegex(ValueError, "square_zero"):
+            link.plan(th.Theory(spec), transport.book(), ["square_transport"])
+        from developments.sdg import sdg
+        # Even with the frame sort, the scalar assumptions of the route calculation
+        # are exactly the eight displayed dependencies from the SDG theory without KL.
+        p = link.plan(th.Theory(transport.signature()), transport.book(), ["square_transport"])
+        self.assertEqual(len(p.axioms), 8)
+        self.assertLessEqual(set(p.axioms), sdg(False)["axioms"].keys())
