@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from developments import complement, linear
+from developments import complement, linear, line
 from metatheory.check import build
 from test_wire import pure_wires
 import theory as th
@@ -18,6 +18,8 @@ import typed
 import wire
 
 BOOKS = {
+    "ScalarLine": (line.field, line.book, "line_iff_em",
+                   "103d1416cf3b2cb09e8c2b2a01d34e1baa67d607adc5302db2f624d96392d825"),
     "Decomposition": (linear.space, linear.book, "decomposition",
                       "e743d346181645b55959ce0f14abcbd0cb2aed454adbad86fad42761884f7067"),
     "Complement": (complement.theory, complement.book, "retract_iff_complement",
