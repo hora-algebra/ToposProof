@@ -29,7 +29,7 @@ def prepare(host, extension, dest):
 def agda(dest):
     prepare("agda", "agda", dest)
     subprocess.run(["agda", "--version"], cwd=dest, check=True)
-    for source in ("Examples.agda", "Topos/Existence.agda"):
+    for source in ("Examples.agda", "Topos/Local.agda"):
         subprocess.run(["agda", "--safe", "--without-K", "--no-libraries", "-W", "error",
                         "-i", ".", source], cwd=dest, check=True)
 
