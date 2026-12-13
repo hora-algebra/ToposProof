@@ -47,3 +47,18 @@ class Vacuum(unittest.TestCase):
             return wire.decode(raw).goal[1]
         self.assertEqual(goal, check(imp(observer(pairing(s, g), v), result)))
         self.assertNotEqual(goal, check(result))
+
+    def test_comparison(self):
+        from dataclasses import replace
+        from gravity import flat_replay
+        p = plan()
+        text = flat_replay.application(p)
+        self.assertIn("FlatFamilyBook.goal_observed_vacuum = Flat.goal := rfl", text)
+        self.assertIn("FlatFamilyReplay.coordinate_system I", text)
+        self.assertIn("FlatFamilyReplay.observed_vacuum I", text)
+        self.assertIn("firstCoeff (spatial z) = 1 ∧ firstCoeff (spatial w) = 0", text)
+        self.assertIn("tensor z ≠ tensor w ∧ z ≠ w", text)
+        with self.assertRaises(ValueError):
+            flat_replay.application(replace(p, targets=("coordinate_system", "flat_spacetime")))
+        with self.assertRaises(ValueError):
+            flat_replay.application(replace(p, axioms=(*p.axioms, "KL")))
