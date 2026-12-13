@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import connection, contraction, differential, directions, extension, jets, observed, partial, ricci, tensorial, trace, transport
+from developments import connection, contraction, differential, directions, extension, jets, levi, observed, partial, ricci, tensorial, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -17,6 +17,11 @@ import theory as th
 from verify_lean import verify
 
 BOOKS = {
+    "Levi": (
+        levi,
+        ("lc_from_paths", "lc_torsion_free"),
+        "8b507e41376e300f542793d425b2ecf2315b38c74f532d101ed4ff5a62e5e93d",
+    ),
     "Extension": (
         extension,
         ("unique_extension", "bilinear_determined"),

@@ -396,3 +396,23 @@ class BilinearExtension(unittest.TestCase):
         self.assertIn("bilinear_determined", {s.name for s in p.steps})
         self.assertEqual(ex.standard(s, e)[1], ex.kronecker(s, e))
         self.assertEqual(ex.standard(s, e)[2], ex.frame(s, e, ex.projections()))
+
+    def test_unique_bilinear_lc(self):
+        from developments import levi as l
+        from prooflib import eq, forall, imp
+        p = checked("Levi")
+        self.assertLessEqual({"levi_civita_from_paths", "bilinear_determined", "lc_from_paths",
+                              "lc_torsion_free", "torsion_on_vectors"}, {s.name for s in p.steps})
+        self.assertEqual(len(p.steps), 53)
+        s, e, g, family, o, G = "s", "e", "g", "family", "o", "G"
+        rows = {r["name"]: r["goal"] for r in l.book()["theorems"]}
+        expected = l.measured_unique(s, e, g, family)
+        for h in reversed([l.linear(s), l.standard(s, e), eq(l.i(o), l.O),
+                           l.through(g, family, o), l.perfect(s, g), l.symmetric_variation(family)]):
+            expected = imp(h, expected)
+        self.assertEqual(rows["lc_from_paths"], forall([(o, l.D), *l.LOCAL], expected))
+        from developments.directions import torsion_free
+        t = forall([*l.LOCAL, (G, l.GAMMA)], imp(l.standard(s, e),
+                   imp(l.measured(s, e, g, family, G), torsion_free(G))))
+        ops = th.Theory(l.signature()).ops
+        self.assertEqual(tp.elaborate(rows["lc_torsion_free"], ops), tp.elaborate(t, ops))
