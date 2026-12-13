@@ -71,3 +71,18 @@ python3 -I -S -B backend/check.py
 ```
 
 All six Python tests passed. The clean Lean run with the [pinned toolchain](smooth-model.md#reproduction) audited 28 modules and 1,580 declarations. The two audit fixtures failed as required. `Series` links the proofs of truth and reflexivity into a proof of the conjunction in a third module. `leanchecker` replayed each of the three modules. Replacing the reference to the first proof with the second (`CrossLink`) and changing one byte in the middle file (`CrossByte`) both failed in Lean. The 18 rule cases, eleven calculus packets and six earlier corruption tests passed as before. The host reports used only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Sharing witnesses across books
+
+A single run of [the geometry checker](../gravity/geometry.py) with `--packed --share` keeps a dictionary from the full TPW/1 bytes to a previously checked module and packet number. The first matching book wins. Each source book is still checked independently, including every row outside the requested dependency closure. The output includes the number of reused packets and their original byte counts. This option affects Lean generation only. No persistent cache or additional trusted certificate format is involved.
+
+For example, a second book can import a witness named `Past.packet8` for a step named `packet3`. It writes its own statement and byte literal, then checks `Past.packet8` at type `Witness stmt3 bytes3`. It separately builds `packet3.link` with the local premises and earlier results in the second book. Neither the other book's theorem name nor its full axiom context is evidence for the step.
+
+At [38d83f9](https://github.com/hora-algebra/ToposProof/tree/38d83f9f4c2c0bdf770480396e3573f69411093e), run
+
+```sh
+/usr/bin/python3 -B -m unittest -q test_link test_graph
+/usr/bin/python3 -I -S -B backend/check.py
+```
+
+Eleven Python tests passed. The fresh Lean build audited 28 modules, 1,580 declarations and 458 public theorems. `leanchecker` replayed the three imported witnesses and a fresh use of conjunction elimination. Changing a byte in the second book, substituting a different packet or changing a local input all failed after generation (`SharedByte`, `SharedPacket` and `SharedEdge`). The first run of the negative test matched the wrong capitalization in Lean's type error. The revised test checks the diagnostic from imported witnesses. The previous positive and negative tests also passed. The host axiom reports remained within `propext`, `Classical.choice` and `Quot.sound`.
