@@ -42,10 +42,11 @@ def rocq(dest):
     prepare("rocq", "v", dest)
     subprocess.run(["rocq", "--version"], cwd=dest, check=True)
     for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "WireSplit",
-                "Examples", "ToposCategory", "ToposArrows", "ToposLogic", "ToposExistence"):
+                "Examples", "ToposCategory", "ToposArrows", "ToposLogic", "ToposExistence",
+                "ToposSyntax", "ToposEvaluation", "ToposSoundness"):
         print(f"Checking {mod}.v", flush=True)
         subprocess.run(["rocq", "compile", "-q", mod + ".v"], cwd=dest, check=True)
-    rocq_audit(dest, ["Examples", "ToposExistence"])
+    rocq_audit(dest, ["Examples", "ToposSoundness"])
 
 
 def rocq_audit(dest, modules):
