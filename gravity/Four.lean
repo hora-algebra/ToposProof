@@ -102,8 +102,12 @@ theorem valid : Koszul.Law I finite := by
       Morph.ext (fun _ x => basis_entry x 3 2),
       Morph.ext (fun _ x => basis_entry x 3 3)⟩
 
-theorem system (h : Koszul.Law I (.bin .imp finite hasSystem)) : Koszul.Law I hasSystem :=
+theorem realize {p : Form Koszul.ctx} (h : Koszul.Law I (.bin .imp finite p)) :
+    Koszul.Law I p :=
   imply_mp h valid
+
+theorem system (h : Koszul.Law I (.bin .imp finite hasSystem)) : Koszul.Law I hasSystem :=
+  realize h
 
 #print axioms valid
 #print axioms system

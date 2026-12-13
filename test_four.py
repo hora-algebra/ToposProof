@@ -55,3 +55,38 @@ class Coordinates(unittest.TestCase):
         self.assertTrue(all(e[i][j] == (i == j) for i in range(4) for j in range(4)))
         projection = [sum(v[i] * e[i][j] for i in range(4)) for j in range(5)]
         self.assertNotEqual(v, projection)
+
+
+class LorentzMetric(unittest.TestCase):
+    def test_minkowski_metric(self):
+        from developments import lorentz as l
+        from gravity.readout import SPECS
+        from developments.metric import frame_law
+        p = checked("Lorentz")
+        self.assertEqual(len(p.steps), 66)
+        self.assertEqual(set(p.axioms), {"add_assoc", "add_comm", "add_neg", "add_zero",
+                                         "dist", "mul_assoc", "mul_comm", "mul_one"})
+        self.assertTrue({"reflection_involutive", "time_component", "signed_reconstruction",
+                         "basis_symmetric", "lorentz_standard_frame", "gram_row"}
+                        <= {r.name for r in p.steps})
+        self.assertEqual((ROOT / "gravity/LorentzSyntax.lean").read_text(), SPECS["Lorentz"]())
+        t, src = th.Theory(l.signature()), l.book()
+        rows = {r["name"]: r for r in src["theorems"]}
+        e, B = "e", "B"
+        es = tuple(app(e, a) for a in l.LABELS)
+        expected = forall(l.FORMS, imp(f.coordinates(e), imp(
+            l.signed_rows(e, B), frame_law(B, es))))
+        self.assertEqual(tp.elaborate(rows["lorentz_standard_frame"]["goal"], t.ops),
+                         tp.elaborate(expected, t.ops))
+        self.assertEqual(tp.elaborate(rows["lorentz_from_four"]["goal"], t.ops),
+                         tp.elaborate(imp(f.finite(), l.spacetimes()), t.ops))
+        # Removing the minus sign from the time entry changes the certificate.
+        outer = expected
+        for _ in l.FORMS:
+            outer = outer[3]
+        top_left = outer[2][2][1][1]
+        self.assertEqual(top_left[2], l.neg(l.I))
+        top_left[2] = l.I
+        rows["lorentz_standard_frame"]["goal"] = expected
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["lorentz_from_four"])

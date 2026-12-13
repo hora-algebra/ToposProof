@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Lorentz": (
+        lorentz,
+        ("reflection_lower", "reflection_involutive", "reflection_perfect", "lorentz_standard_frame", "minkowski_metric", "lorentz_from_four"),
+        "9bb6aca96dd3dc68e06fe2cf45c2ab51f614dccf521c2754a8563d11d9e0e35f",
+    ),
     "Four": (
         four,
         ("four_kronecker", "four_reconstruction", "four_standard", "coordinate_system", "standard_basis", "frame_from_four"),
@@ -203,6 +208,8 @@ BOOKS = {
 
 # Extra readouts consume the exact implication exported by a book.
 SPECIALIZATIONS = {
+    "Lorentz": ("LorentzSyntax", "lorentz_metric", "Four.hasLorentz",
+                "Four.realize (lorentz_from_four Four.I)"),
     "Four": ("Four", "standard_frame", "Four.hasSystem",
              "Four.system (frame_from_four Four.I)"),
 }
