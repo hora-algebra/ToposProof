@@ -77,3 +77,40 @@ class AllFields(unittest.TestCase):
         # The linear hypotheses belong to the generated proof of a section.
         self.assertTrue(any(x.name == "scalar_functional" for x in p.steps))
         self.assertEqual(bridge("Realization", p).count("(description_valid "), 2)
+
+
+class MetricSource(unittest.TestCase):
+    def test_field_law_from_coordinates(self):
+        from developments import metric_source as m, realization as r
+        from developments import conservation as c
+        from developments.trace import linear
+        p = checked("MetricSource")
+        self.assertEqual(len(p.steps), 389)
+        self.assertTrue({"metric_dual_basis", "fields_from_metric", "lc_intrinsic",
+                         "covariant_pair_exists", "linear_scalar_jet", "constant_source",
+                         "conservation_of_regular", "variable_source", "source_rate"}
+                        <= {r.name for r in p.steps})
+        total, e, g, B, F, C, A, z, x, l, k, S = m.NAMES
+        laws = [r.system(total, e), r.perfect_field(total, g), r.represents(total, g, B),
+                m.lc(total, e, g, F), r.curvature_field(F, C), r.ricci_field(total, C, A),
+                r.scalar_field(total, B, A, z), c.field(B, A, z, l, k, S)]
+        f, W, u = "f", "W", "u"
+        basis = m.dual_basis(B, x)
+        rate = m.unique(W, m.PAIR_RATE, "W2", lambda t: c.pair_jet(F, S, x, t))
+
+        def expected(conditions, answer):
+            data = exists(W, m.PAIR_RATE, ["conj", rate[3], answer])
+            goal = exists(f, m.BASIS, ["conj", basis[3], data])
+            for h in reversed(conditions):
+                goal = imp(h, goal)
+            return forall(m.COUPLED, goal)
+
+        t, src = th.Theory(m.signature()), m.book()
+        rows = {r["name"]: tp.elaborate(r["goal"], t.ops)
+                for r in src["theorems"] if r["name"] in ("lc_response", "lc_conservation")}
+        change = c.variable_law(total, e, f, l, x, k, S, W, u)
+        response = exists(u, m.COV, ["conj", ["conj", c.scalar_jet(k, x, u), linear(u)], change])
+        self.assertEqual(rows["lc_response"], tp.elaborate(expected(laws, response), t.ops))
+        fixed = [*laws, c.stationary(k, x), c.stationary(l, x), c.regular(app(k, x))]
+        target = expected(fixed, c.vanishes(total, e, f, W))
+        self.assertEqual(rows["lc_conservation"], tp.elaborate(target, t.ops))
