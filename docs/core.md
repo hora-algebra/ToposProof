@@ -53,7 +53,7 @@ carry their types. The theorem `substitution` states that successive simultaneou
 substitutions agree with pointwise composition. `weakening` commutes lifted
 substitution with weakening. `capture` reduces λy.λz.x after substituting the
 free y for x to a body at index 2. This proves syntactic facts for the typed
-calculus. Connecting the Python implementation to Lean remains open.
+calculus. The [binary bridge](wire.md) rechecks individual derivations in Lean. The Python implementation itself has no correctness proof.
 
 ## Checking a derivation
 
@@ -101,8 +101,8 @@ types and checks every proof against its expected goal on replay.
 
 The trusted executable includes CPython, JSON decoding, typing, substitution
 and proof checking. Elaboration is unnecessary for replay. The checker has
-no resource isolation for adversarially large inputs. No general semantic
-soundness claim is made yet.
+no resource isolation for adversarially large inputs. The [soundness theorem](semantics.md)
+covers the formal calculus and its Lean decoder.
 
 ## Optional extensions outside v1
 

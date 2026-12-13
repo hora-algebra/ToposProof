@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 5 of 12 milestones accepted. Core 46/50, gravitation 3/25, representation theory 0/25.
+**13 December 2026** — 6 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -70,8 +70,10 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **Reproducible release · 4 points** — P2–P3
 
-- [ ] **2** Publish versioned specifications, compatibility rules, trust boundaries, a dependency and license register and distinct audits of host and object-language assumptions.
-- [ ] **2** Replay the published positive and negative examples from a clean environment, with pinned toolchains and a transcript.
+[0.1.0 replay, assumptions and compatibility](docs/release.md)
+
+- [x] **2** Publish versioned specifications, compatibility rules, trust boundaries, a dependency and license register and distinct audits of host and object-language assumptions.
+- [x] **2** Replay the published positive and negative examples from a clean environment, with pinned toolchains and a transcript.
 
 ## General relativity
 

@@ -56,13 +56,13 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 
 | Track | Score | Check |
 |---|---:|---|
-| [P1–P6 · Language and verification](MILESTONES.md#platform) | 46 / 50 | Recheck a certificate independently and reject a tampered derivation. |
+| [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 0 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
-The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P5 passed the project tests. See the [host comparison](docs/portable.md) for the scope of each backend.
+The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P6 passed the project tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
 
 ## Where this work fits
 
@@ -88,11 +88,11 @@ lake exe cache get
 python3 check.py --jobs 3
 ```
 
-[check.py](check.py) checks pinned revisions, compiles the GR modules in an empty directory and runs [Audit.lean](Audit.lean). The [recorded check](verification.txt) used Lean 4.37.0-rc1 and covered 333 GR source files plus the umbrella module, with 5,815 declarations including 2,356 public theorem declarations. Counts include generated declarations. The audit permits `propext`, `Classical.choice` and `Quot.sound` in the host. It relies on Lean and compiled dependencies. The proposed ToposProof checker will track internal assumptions separately.
+[check.py](check.py) checks pinned revisions, compiles the GR modules in an empty directory and runs [Audit.lean](Audit.lean). The [recorded check](verification.txt) used Lean 4.37.0-rc1 and covered 333 GR source files plus the umbrella module, with 5,815 declarations including 2,356 public theorem declarations. Counts include generated declarations. The audit permits `propext`, `Classical.choice` and `Quot.sound` in the host. It relies on Lean and compiled dependencies. ToposProof tracks [internal assumptions](release/object-audit.txt) separately.
 
 ## 日本語
 
-ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ二つの証明書](docs/portable.md)を検査しています。
+ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ二つの証明書](docs/portable.md)を検査しています。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

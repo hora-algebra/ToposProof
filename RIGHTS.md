@@ -11,6 +11,12 @@ The repository contains project sources and a [dependency manifest](lake-manifes
 - [Lean 4](https://github.com/leanprover/lean4/tree/v4.37.0-rc1) core and [mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) use Apache-2.0.
 - Qq, aesop, batteries, LeanSearchClient, importGraph, plausible and proofwidgets have Apache-2.0 license files. Cli has an MIT license file.
 
+For the [0.1.0 replay](docs/release.md), the additional tools are external executables. No third-party compiler, library implementation or documentation is bundled.
+
+- [CPython 3.13.5](https://github.com/python/cpython/blob/v3.13.5/LICENSE) and its standard library use the PSF license with additional notices for incorporated software.
+- [Agda 2.9.0](https://github.com/agda/agda/blob/v2.9.0/LICENSE) uses the MIT license.
+- [Rocq 9.2.0](https://github.com/rocq-prover/rocq/blob/V9.2.0/LICENSE) ships LGPL 2.1 terms. The [OCaml 5.5.2 core](https://github.com/ocaml/ocaml/blob/5.5.2/LICENSE) includes a linking exception to LGPL 2.1. Check the relevant package copyright files for component-specific terms.
+
 ## Mathematical context
 
 - Anders Kock, *Synthetic Differential Geometry*, 2nd ed., I.1, for the Kock–Lawvere axiom.
