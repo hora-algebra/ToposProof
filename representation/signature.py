@@ -6,6 +6,9 @@ if __name__ == "__main__":
 from developments.linear import space
 import theory as th
 import wire
+from developments import complement
+import toposproof as tp
+from prooflib import eq, exists, forall, imp
 
 
 def generate():
@@ -23,5 +26,47 @@ def generate():
     return "\n".join(out)
 
 
+def application():
+    t = th.Theory(complement.theory())
+    c = th.compile_book(t, complement.book(), "retract_iff_complement")
+    pkt, meta = wire.from_theory(t, c)
+    p, f, q = "p", "f", "q"
+    cl = complement.closed(p)
+    ret = complement.retract(p, f)
+    retracts = exists(f, complement.END, ret)
+    direct = exists(q, complement.PRED, complement.direct(p, q))
+    expected = forall([(p, complement.PRED)], imp(cl, eq(retracts, direct)))
+    if pkt.goal != tp.elaborate(expected, t.ops):
+        raise ValueError("complement target")
+    if meta["premises"] != ["v_zero", "v_sub", "v_neg", "v_comm",
+                              "v_assoc", "scale_sum", "describe"]:
+        raise ValueError("complement premises")
+
+    def show(term, names, types):
+        term = tp.elaborate(term, names + t.ops)
+        raw = wire.Packet(types + t.ctx, [], ["eq", term, term], ["refl"])
+        decoded = wire.decode(wire.encode(raw, t.sorts))
+        return wire.lean_term(decoded.goal[1])
+
+    out = ["import representation.Signature", "import metatheory.Description", "",
+           "-- Subformulas of the checked complement sequent.",
+           "namespace ToposProof.VectorSyntax", "",
+           "abbrev predTy := Ty.arr (.atom 1) .prop",
+           "abbrev endTy := Ty.arr (.atom 1) (.atom 1)", "",
+           "def subspace : Form (predTy :: ctx) :=",
+           "  " + show(cl, (p,), [complement.PRED]), "",
+           "def retract : Form (endTy :: predTy :: ctx) :=",
+           "  " + show(ret, (f, p), [complement.END, complement.PRED]), "",
+           "def retracts : Form (predTy :: ctx) := .bind .ex retract", "",
+           "def complements : Form (predTy :: ctx) :=",
+           "  " + show(direct, (p,), [complement.PRED]), "",
+           "def criterion : Form ctx :=",
+           "  .bind .all (.bin .imp subspace (.bin .eq retracts complements))", "",
+           "def required : Hyps ctx := [law_v_zero, law_v_sub, law_v_neg, law_v_comm,",
+           "  law_v_assoc, law_scale_sum, description (.atom 1) (.atom 1)]", "",
+           "end ToposProof.VectorSyntax", ""]
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
-    print(generate(), end="")
+    print((application if sys.argv[1:] == ["application"] else generate)(), end="")

@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 
 from developments.linear import space
-from representation.signature import generate
+from representation.signature import application, generate
 
 
 class VectorSignature(unittest.TestCase):
@@ -13,6 +13,10 @@ class VectorSignature(unittest.TestCase):
         self.assertEqual(len(space()["axioms"]), 19)
         for name in space()["axioms"]:
             self.assertIn(f"def law_{name} : Form ctx", text)
+
+    def test_complement_statement(self):
+        root = Path(__file__).resolve().parent
+        self.assertEqual((root / "representation/Criterion.lean").read_text(), application())
 
     def test_line_packet(self):
         import wire
