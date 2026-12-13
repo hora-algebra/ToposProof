@@ -1,11 +1,12 @@
 """Generate Lean input from the exact operations and formulas of an SDG theory."""
+import argparse
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
-from developments import sdg
+from developments import sdg, tangent
 import theory as th
 import wire
 
@@ -26,4 +27,8 @@ def generate(spec, name):
 
 
 if __name__ == "__main__":
-    print(generate(sdg.sdg(), "Scalar"), end="")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("theory", choices=("Scalar", "Tangent"), nargs="?", default="Scalar")
+    args = parser.parse_args()
+    spec = sdg.sdg() if args.theory == "Scalar" else tangent.tangent()
+    print(generate(spec, args.theory), end="")

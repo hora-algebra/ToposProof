@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from developments import sdg
+from developments import sdg, tangent
 from gravity.signature import generate
 import theory as th
 import wire
@@ -46,3 +46,12 @@ class ScalarModel(unittest.TestCase):
         for name, src, _ in selected(SCALAR):
             with self.subTest(target=name):
                 self.assertLessEqual(set(IMPORT.findall(src)), graph.keys())
+
+
+class TangentModel(unittest.TestCase):
+    def test_signature(self):
+        spec = tangent.tangent()
+        self.assertEqual(len(spec["operations"]), 27)
+        self.assertEqual(len(spec["axioms"]), 58)
+        self.assertEqual((ROOT / "gravity/TangentSyntax.lean").read_text(),
+                         generate(spec, "Tangent"))
