@@ -9,14 +9,20 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import connection, contraction, differential, directions, extension, jets, levi, observed, partial, ricci, tensorial, trace, transport
+from developments import chart, connection, contraction, differential, directions, extension, jets, levi, observed, partial, ricci, tensorial, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
 import theory as th
+import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Chart": (
+        chart,
+        ("levi_civita_field", "field_linearity", "field_torsion"),
+        "be46d53a7caaa49aabf981967f7738f3570f9a2f9af00fd7ce6a00596548e81f",
+    ),
     "Levi": (
         levi,
         ("lc_from_paths", "lc_torsion_free"),
@@ -100,6 +106,14 @@ def bridge(name, bundle):
     def input_proof(key):
         if key in ("describe", "two_halves"):
             return f"({key}_valid I)"
+        if key.startswith("describe_"):
+            row = next(step for step in bundle.steps if key in step.inputs)
+            premise = wire.decode(row.data).premises[row.inputs.index(key)]
+            hints = wire.matching_descriptions([premise])
+            if len(hints) != 1:
+                raise ValueError("not a unique-description instance " + key)
+            x, y = hints[0]
+            return f"(description_valid {wire.lean_ty(x)} {wire.lean_ty(y)} (ops I))"
         return "Scalar." + NAMES.get(key, key) + "_valid"
 
     laws = "\n".join(f"    refine Satisfies.cons ?_ {input_proof(k)}" for k in bundle.axioms)

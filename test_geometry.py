@@ -416,3 +416,34 @@ class BilinearExtension(unittest.TestCase):
                    imp(l.measured(s, e, g, family, G), torsion_free(G))))
         ops = th.Theory(l.signature()).ops
         self.assertEqual(tp.elaborate(rows["lc_torsion_free"], ops), tp.elaborate(t, ops))
+
+
+class LeviCivitaField(unittest.TestCase):
+    def test_section(self):
+        from developments import chart, connection
+        from prooflib import app, forall, imp
+        from developments.directions import torsion_free
+        bundle = checked("Chart")
+        self.assertEqual(len(bundle.steps), 65)
+        self.assertIn("describe_connection", bundle.axioms)
+        self.assertIn("description_valid (.arr (.atom 1) (.atom 2))", bridge("Chart", bundle))
+        theory, src = th.Theory(chart.signature()), chart.book()
+        rows = {r["name"]: r["goal"] for r in src["theorems"]}
+        s, e, g, F, x = "s", "e", "g", "F", "x"
+        frame = chart.standard(s, e)
+        perfect = chart.perfect_field(s, g)
+        # No chosen inverse field, derivative or connection enters the statement.
+        expected = forall(chart.CHART, imp(chart.linear(s), imp(frame,
+            imp(perfect, chart.unique_field(s, e, g)))))
+        self.assertEqual(rows["levi_civita_field"], expected)
+        scope = [*chart.CHART, (F, chart.FIELD)]
+        lc = chart.lc(s, e, g, F)
+        linear = forall(scope, imp(lc, connection.field_bilinear(F)))
+        torsion = forall(scope, imp(frame, imp(lc, forall([(x, chart.V)],
+            torsion_free(app(F, x))))))
+        for key, goal in (("field_linearity", linear), ("field_torsion", torsion)):
+            self.assertEqual(tp.elaborate(rows[key], theory.ops), tp.elaborate(goal, theory.ops))
+        drop = chart.signature()
+        del drop["axioms"]["describe_connection"]
+        with self.assertRaisesRegex(ValueError, "describe_connection"):
+            link.plan(th.Theory(drop), src, ["levi_civita_field"])
