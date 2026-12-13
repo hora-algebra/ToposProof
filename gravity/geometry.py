@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, observed, parallel, partial, ricci, second, tensorial, trace, transport, variation
+from developments import adjoint, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,21 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "TraceField": (
+        trace_field,
+        ("ricci_jet_exists", "ricci_jet_is_trace", "differentiate_scalar", "scalar_from_divergence"),
+        "e81775fa2ab0cce71b21c6c5fb9eca3a9b3632108cd61a472a99b2b17eae858e",
+    ),
+    "Rates": (
+        rates,
+        ("ricci_variation", "scalar_dual_frame", "scalar_variation"),
+        "31698d0a42625c17555791cd566e02defe489a8f4448b4ea6f610b2aa2b4dc1c",
+    ),
+    "Moving": (
+        moving,
+        ("frame_transport", "dual_transport", "edge_change", "edge_lift", "trace_variation"),
+        "a2d639daa4d182c21c67086d17820ffdaa995f739b9f212bd63cedc79d62028b",
+    ),
     "Contracted": (
         contracted,
         ("contracted_bianchi", "contracted_pair", "count_twice"),

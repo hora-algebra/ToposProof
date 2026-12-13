@@ -76,3 +76,45 @@ class Contraction(unittest.TestCase):
 
         self.assertEqual(check(lambda v: (-v[1], v[0]), (1, 0)), (-1, -2))
         self.assertEqual(check(lambda v: v, (0, 1)), (1, 0))
+
+
+class Traces(unittest.TestCase):
+    def test_frame_and_trace(self):
+        from developments import moving as m, rates as r
+        moving, rates = checked("Moving"), checked("Rates")
+        self.assertEqual((len(moving.steps), len(rates.steps)), (30, 9))
+        self.assertEqual(rates.axioms, ())
+        self.assertNotIn("KL", moving.axioms)
+        self.assertIn("square_zero", moving.axioms)
+        # Matching contracts for independently checked books.
+        s, e, q, f, B, H = "s", "e", "q", "f", "B", "H"
+        P, Q, d, A, A1, U, z, z1 = "P", "Q", "d", "A", "A1", "U", "z", "z1"
+        terms = [r.linear(s), r.frame(s, e, q), r.dual(B, f, q), m.change(P, Q),
+                 r.preserves(B, H, P), r.pair_step(P, d, A, A1, U),
+                 r.scalar(s, B, A, z), r.scalar(s, H, A1, z1)]
+        goal = statements(r.STEP, terms, c.eq(z1, r.affine(z, r.pair_trace(s, e, f, U), d)))
+        t = th.Theory(r.signature())
+        src = r.book()
+        self.assertEqual(tp.elaborate(src["theorems"][-1]["goal"], t.ops), tp.elaborate(goal, t.ops))
+
+    def test_trace_names_and_field(self):
+        from developments import trace_field as tf
+        from developments.trace import trace_law
+        from prooflib import free
+        # The trace quantifies over a basis and its coframe. Neither may
+        # capture the chart point or a free parameter of the value.
+        self.assertEqual(free(trace_law("s", app("L", "x"), app("z", "p"))),
+                         {"s", "L", "x", "z", "p", "mul", "add"})
+        p = checked("TraceField")
+        self.assertEqual(len(p.steps), 45)
+        self.assertTrue({"edge_lift", "scalar_variation", "trace_variation",
+                         "pair_jet_unique"} <= {r.name for r in p.steps})
+        s, e, f, q, B, F, A, z, x, U = args = [k for k, _ in tf.SCALAR]
+        w, d = "w", "d"
+        div = c.divergence(s, e, f, U, w)
+        conclusion = forall([(w, c.V), (d, tf.D)], c.eq(app(z, tf.advance(x, d, w)),
+            tf.affine(app(z, x), c.add(div, div), d)))
+        context = [*tf.scalar_inputs(*args), c.identity(s, e, f, U)]
+        goal = statements(tf.SCALAR, context, conclusion)
+        src, t = tf.book(), th.Theory(tf.signature())
+        self.assertEqual(tp.elaborate(src["theorems"][-1]["goal"], t.ops), tp.elaborate(goal, t.ops))
