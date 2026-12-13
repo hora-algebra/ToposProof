@@ -91,6 +91,8 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **B · A smooth model · 7 points** — G1, P4 and one P5 host
 
+[Smooth sheaf semantics, the mixed coefficient test and calculus replay](docs/smooth-model.md) · Model evidence available while the G1 prerequisite is open.
+
 - [ ] **3** Exhibit a nondegenerate smooth sheaf model, identify its line and square-zero subobject and verify the canonical KL map is invertible with arbitrary parameters.
 - [ ] **4** Verify the remaining G1 hypotheses for the chosen spaces and interpret the G1 certificates, including the mixed coefficient test below. [Earlier site](docs/sheaf.md).
 
