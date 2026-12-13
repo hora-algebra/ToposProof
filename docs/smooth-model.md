@@ -63,7 +63,7 @@ The last command includes a fresh [dependency build and audit](../verify_lean.py
 
 At that revision 53 Python tests passed under CPython 3.13.5. The clean audit reported 158 project modules, 4,701 declarations, 1,560 public theorems and eight compiler tag readers. The first clean replay exposed a missing dependency on the erasure theorem. The replay now includes the metatheory in its build and a test checks that the generated imports are present.
 
-This verifies the line and KL test in [G2](../MILESTONES.md#g2). The remaining tests concern infinitesimal gluing, [geometry](geometry.md) and [field balance](bianchi.md). Comparison with classical Einstein solutions belongs to G3.
+This verifies the line and KL test in [G2](../MILESTONES.md#g2). The [four-dimensional replay](smooth-chart.md) covers the frame, geometry and field balance. The next section proves infinitesimal gluing. Comparison with classical Einstein solutions belongs to G3.
 
 ## Finite fans on smooth manifolds
 

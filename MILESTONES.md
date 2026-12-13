@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 10 of 12 milestones accepted. Core 50/50, gravitation 13/25, representation theory 25/25. **Total 88/100.**
+**13 December 2026** — 11 of 12 milestones accepted. Core 50/50, gravitation 17/25, representation theory 25/25. **Total 92/100.**
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -91,10 +91,10 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **B · A smooth model · 7 points** — G1, P4 and one P5 host
 
-[Smooth sheaf semantics, the mixed coefficient test and calculus replay](docs/smooth-model.md)
+[Smooth sheaf semantics, the mixed coefficient test and calculus replay](docs/smooth-model.md) · [Four-dimensional geometry, vacuum and source balance](docs/smooth-chart.md)
 
 - [x] **3** Exhibit a nondegenerate smooth sheaf model, identify its line and square-zero subobject and verify the canonical KL map is invertible with arbitrary parameters.
-- [ ] **4** Verify the remaining G1 hypotheses for the chosen spaces and interpret the G1 certificates, including the mixed coefficient test below. [Earlier site](docs/sheaf.md).
+- [x] **4** Verify the remaining G1 hypotheses for the chosen spaces and interpret the G1 certificates, including the mixed coefficient test below. [Earlier site](docs/sheaf.md).
 
 ### G3
 

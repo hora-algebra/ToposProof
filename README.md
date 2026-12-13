@@ -54,6 +54,8 @@ A proof may use a new axiom without first building a model. Applying that proof 
 | **B · Where do the axioms hold?** | Verify the line, square-zero infinitesimals and microlinearity assumptions in a smooth sheaf model. | Interpret a constant field and its vector spaces in sets, group actions and quiver presheaves. |
 | **C · What does the interpretation recover?** | Compare with smooth Lorentzian geometry and Einstein solutions under changes of coordinates. | Recover ordinary representations, their morphisms and concrete finite and infinite families of indecomposables. |
 
+In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metric on the coordinate space determines the connection, curvature and traces. For fields satisfying Einstein's equation the proof gives the source balance, including the term for variable coupling. A separate construction supplies a flat Lorentzian vacuum solution.
+
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
 The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? Finding a [condition in the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) that explains this is an open research goal.
@@ -63,10 +65,10 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
-| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 13 / 25 | [Derive the source balance](docs/bianchi.md) and [verify KL on smooth sheaves](docs/smooth-model.md). |
+| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 17 / 25 | [Derive the source balance](docs/bianchi.md), [verify KL](docs/smooth-model.md) and [interpret the geometry in smooth sheaves](docs/smooth-chart.md). |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 25 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
-**88/100 across 10 completed milestones and one partial milestone.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
+**92/100 across 11 completed milestones.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
 The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P6 passed the project tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
 
@@ -104,7 +106,9 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 一般相対論の基礎として、[滑らかな層モデル](docs/smooth-model.md)でKL消去、微分係数の存在と一意性、積の微分則の4件の証明書を検査しました。無限小をもう一つ加えて初めて見える混合項を使い、一つの段階だけで全称量化を判定すると誤る例も証明しました。
 
-[局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。[計量を保つ接続の一意性](docs/levi-civita.md)と[ビアンキ恒等式から場の方程式の収支式を導く証明](docs/bianchi.md)も検査しました。結合が変化すると、その微分に比例する項が残ります。座標変換を通じてこれらを貼り合わせる問題は、別に扱います。
+[局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。[計量を保つ接続の一意性](docs/levi-civita.md)と[ビアンキ恒等式から場の方程式の収支式を導く証明](docs/bianchi.md)も検査しました。結合が変化すると、その微分に比例する項が残ります。
+
+[滑らかな層モデルでの解釈](docs/smooth-chart.md)では、4次元の座標空間上で、逆行列をもつ対称な計量から接続・曲率・縮約を順に構成しました。平坦なローレンツ計量については、物質源と宇宙項をゼロにした真空解も検証しました。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
