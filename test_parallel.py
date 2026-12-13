@@ -46,3 +46,48 @@ class Isometry(unittest.TestCase):
         e, f = (1, 0), (0, 1)
         self.assertEqual(inner(gamma(e, e), f) + inner(e, gamma(e, f)), 1)
         self.assertEqual(inner(curvature(e, f, e), f) + inner(e, curvature(e, f, f)), -1)
+
+
+class ParallelVariation(unittest.TestCase):
+    def test_sides(self):
+        from developments import parallel as p
+        q = checked("Parallel")
+        self.assertEqual(len(q.steps), 24)
+        self.assertNotIn("KL", q.axioms)
+        self.assertIn("square_zero", q.axioms)
+        t, src = th.Theory(p.signature()), p.book()
+        rows = {r["name"]: r["goal"] for r in src["theorems"]}
+        P, Q = p.outward("L", "d"), p.inward("L", "d")
+        for name, target in (("outward_inward", p.inverse(P, Q)), ("inward_outward", p.inverse(Q, P)),
+                             ("outward_linear", p.linear(P, True)), ("inward_linear", p.linear(Q, True))):
+            goal = forall(p.EDGE, imp(p.linear("L", True), target))
+            self.assertEqual(tp.elaborate(rows[name], t.ops), tp.elaborate(goal, t.ops))
+        missing = p.signature()
+        del missing["axioms"]["square_zero"]
+        with self.assertRaises(ValueError):
+            link.plan(th.Theory(missing), src, ["outward_inward"])
+
+    def test_curvature_correction(self):
+        from developments import carried as c
+        from developments import second as s
+        from prooflib import subst
+        plan = checked("Carried")
+        self.assertEqual(len(plan.steps), 25)
+        self.assertTrue({"carried_input_0", "carried_input_1", "carried_input_2",
+                         "moving_argument"} <= {p.name for p in plan.steps})
+        F, k, C, N, d, T, Y = "F", "k", "C", "N", "d", "T", "Y"
+        # The fixed-direction reduction must preserve all four terms.
+        given = s.covariant(F, C, Y, T)
+        self.assertEqual(subst(given[3], given[1], k), c.corrected(
+            app(F, k), C, app(Y, k), app(T, k)))
+        t, src = th.Theory(c.signature()), c.book()
+        law = c.corrected("L", C, Y, T)
+        row = src["theorems"][-1]
+        def goal(P):
+            return forall(c.FULL, imp(c.multilinear(N, 3), imp(c.expansion(C, N, Y, d),
+                imp(law, c.variation(P, d, C, N, T)))))
+        self.assertEqual(tp.elaborate(row["goal"], t.ops),
+                         tp.elaborate(goal(c.outward("L", d)), t.ops))
+        row["goal"] = goal(c.pa.inward("L", d))
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["carried_curvature"])
