@@ -379,3 +379,20 @@ class MeasuredTensor(unittest.TestCase):
         self.assertEqual(f[2][:3], ["all", "T", ri.PAIR])
         self.assertEqual(f[2][3][:2], ["imp", c.ricci_law("s", "C", "T")])
         self.assertEqual(f[2][3][2][:3], ["ex", "r", ri.R])
+
+
+class BilinearExtension(unittest.TestCase):
+    def test_uniqueness(self):
+        from developments import extension as ex
+        from prooflib import eq, exists, forall, imp
+        p = checked("Extension")
+        self.assertEqual(set(p.axioms), {"mul_comm", "mul_assoc", "dist"})
+        s, e, C, G, B = "s", "e", "C", "G", "B"
+        statement = exists(B, ex.GAMMA, ["conj", ex.represents(e, C, B),
+            forall([(G, ex.GAMMA)], imp(ex.represents(e, C, G), eq(G, B)))])
+        expected = forall([(s, ex.SUM), (e, ex.BASIS), (C, ex.CONNECTION)],
+                          imp(ex.linear(s), imp(ex.standard(s, e), statement)))
+        self.assertEqual(ex.book()["theorems"][-1]["goal"], expected)
+        self.assertIn("bilinear_determined", {s.name for s in p.steps})
+        self.assertEqual(ex.standard(s, e)[1], ex.kronecker(s, e))
+        self.assertEqual(ex.standard(s, e)[2], ex.frame(s, e, ex.projections()))
