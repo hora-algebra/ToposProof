@@ -113,3 +113,36 @@ class Coordinates(unittest.TestCase):
         params = (("B", m.PAIR),)
         self.assertEqual(c.typed(t, params, terms["lorentz"]), c.typed(t, params, expected))
         self.assertEqual(terms["signature"][2], m.lorentz(m.pairing("s", "g")))
+
+
+class Observer(unittest.TestCase):
+    def test_linked_time_laws(self):
+        from comparison import time_laws
+        p = time_laws.plan()
+        self.assertEqual(len(p.steps), 9)
+        self.assertEqual(sum(len(r.data) for r in p.steps), 6756)
+        self.assertEqual(set(p.axioms), {"mul_assoc", "mul_one", "mul_comm",
+                                         "add_assoc", "add_neg", "add_comm", "add_zero"})
+        root = Path(__file__).resolve().parent
+        self.assertEqual(time_laws.render(), (root / "comparison/TimeLaws.lean").read_text())
+
+    def test_timelike_sign_and_scope(self):
+        from developments import observer as obs
+        from developments.ring import I, R, neg
+        from prooflib import exists
+        t = theory.Theory(obs.signature())
+        src = obs.book()
+        row = src["theorems"][-1]
+        self.assertEqual(row["name"], "local_observer")
+        def expected(modify):
+            q = modify(app("B", "v", "v"))
+            sign = exists("t", R, eq(mul(mul("t", "t"), q), I))
+            return forall([("B", obs.PAIR)], imp(obs.lorentz("B"), exists("v", obs.V, sign)))
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(expected(neg), t.ops))
+        # Reversing the sign would certify the opposite convention.
+        row["goal"] = expected(lambda v: v)
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["local_observer"])
+        # Substitution into a sign test must leave this parameter free.
+        self.assertNotEqual(obs.negative("t")[1], "t")
+        self.assertNotEqual(obs.unit_square("a")[1], "a")
