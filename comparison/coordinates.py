@@ -7,7 +7,8 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from developments import contraction, einstein, extension, four, koszul, metric, tensorial
-from developments.koszul import CONNECTION, DUALITY, GRAM, JET, slots
+from developments.koszul import CONNECTION, DUALITY, GRAM, J, JET, V, slots
+from prooflib import app, arr, lam
 from developments.metric import PAIR, SUM
 from developments.ring import vars_r
 from developments.summation import LABELS
@@ -18,6 +19,14 @@ import toposproof as tp
 import wire
 
 
+def rates(s, table):
+    """Extend the connection derivative table by one linear direction."""
+    v = extension.extension(s, app(table, "dir"))
+    entries = lam("dir", J, app(v, "b", "r", "out"))
+    values = extension.dot(s, "a", entries)
+    return lam("a", V, lam("b", V, lam("r", V, lam("out", J, values))))
+
+
 def operations():
     s, e = ("s", SUM), ("e", BASIS)
     q = contraction.projections()
@@ -26,6 +35,7 @@ def operations():
     yield "pair", (s, ("g", GRAM)), metric.pairing("s", "g")
     yield "gamma", (("h", DUALITY), ("dg", JET)), koszul.christoffel("h", "dg")
     yield "extend", (s, ("C", CONNECTION)), extension.extension("s", "C")
+    yield "rates", (s, ("dC", arr(J, CONNECTION))), rates("s", "dC")
     yield "curve", (("G", GAMMA), ("P", RATE)), tensorial.computed("G", "P")
     yield "ric", (s, e, ("C", RATE)), contraction.ricci("s", "e", q, "C")
     yield "scalar", (s, e, ("h", DUALITY), ("T", PAIR)), contraction.scalar("s", "e", q, "h", "T")
