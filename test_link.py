@@ -1,0 +1,75 @@
+from dataclasses import replace
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+from developments import sdg, tangent
+import link
+import theory as th
+import wire
+
+ROOT = Path(__file__).resolve().parent
+
+
+class Linking(unittest.TestCase):
+    def test_closed_and_linked(self):
+        theory = th.Theory(sdg.sdg())
+        book = sdg.book()
+        goals = ("product_rule", "KL_cancel")
+        plan = link.plan(theory, book, goals)
+        self.assertEqual(plan.digest(),
+                         "eb8e7aa2fb7cf7113463bdb7fbf12cb23215e553054c9110f5bf70f6da13f53c")
+        available = {}
+        seen = {}
+        for step in plan.steps:
+            packet = wire.decode(step.data)
+            for name, premise in zip(step.inputs, packet.premises, strict=True):
+                if name in plan.axioms:
+                    self.assertEqual(seen.setdefault(name, premise), premise)
+                else:
+                    self.assertEqual(available[name], premise)
+            available[step.name] = packet.goal
+        self.assertEqual(set(seen), set(plan.axioms))
+        for name in goals:
+            monolithic, meta = wire.from_theory(theory, th.compile_book(theory, book, name))
+            data = wire.encode(monolithic, meta["sorts"])
+            self.assertEqual(wire.decode(data).goal, available[name])
+        self.assertEqual(len(plan.steps), 11)
+        self.assertIn("proof_KL_cancel.in_model F", link.render(plan))
+
+    def test_mismatched_predecessor(self):
+        plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["KL_cancel"])
+        last = plan.steps[-1]
+        self.assertEqual(last.inputs, ("mul_zero", "slope_unique"))
+        for keys in (last.inputs[::-1], ("KL_cancel", "slope_unique"), ("mul_zero",)):
+            bad = replace(last, inputs=keys)
+            with self.assertRaises(ValueError):
+                link.render(replace(plan, steps=(*plan.steps[:-1], bad)))
+        with self.assertRaises(ValueError):
+            link.render(plan, "Bad.Name")
+        with self.assertRaises(ValueError):
+            link.plan(th.Theory(sdg.sdg(False)), sdg.book(), ["KL_cancel"])
+
+    def test_bad_unused_row(self):
+        book = sdg.book()
+        book["theorems"][-1]["proof"] = ["truth"]
+        with self.assertRaises(ValueError):
+            link.plan(th.Theory(sdg.sdg()), book, ["mul_zero"])
+
+    def test_finite_fan(self):
+        plan = link.plan(th.Theory(tangent.tangent()), tangent.book(), ["sum_assoc"])
+        self.assertEqual(plan.digest(),
+                         "8801b52980656601980050887bca775c5076e9de24f7525a6e9d6a2ad9303279")
+        self.assertIn("glue3", plan.axioms)
+        self.assertNotIn("glue2", plan.axioms)
+        self.assertIn("separate2", plan.axioms)
+        self.assertIn("theorem valid_sum_assoc", link.render(plan))
+
+    def test_cli(self):
+        folder = ROOT / "examples/theories"
+        args = [sys.executable, "-I", "-S", ROOT / "link.py", folder / "idempotent.json",
+                folder / "image.json", "image_fixed"]
+        for options, expected in (([], '"sha256"'), (["--lean"], "proof_image_fixed")):
+            self.assertIn(expected, subprocess.check_output([*args, *options], text=True))
+        self.assertNotEqual(subprocess.run([*args, "bad"], capture_output=True).returncode, 0)

@@ -1,0 +1,168 @@
+"""Check a theory book one TPW/1 packet at a time and link typed proofs in Lean."""
+import argparse
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+
+if __name__ == "__main__" and sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import theory as th
+import toposproof as tp
+import typed
+import wire
+
+
+@dataclass(frozen=True)
+class Step:
+    name: str
+    inputs: tuple
+    data: bytes
+
+
+@dataclass(frozen=True)
+class Plan:
+    sorts: tuple
+    operations: tuple
+    axioms: tuple
+    steps: tuple
+    targets: tuple
+
+    def report(self):
+        return dict(sorts=self.sorts, operations=self.operations, axioms=self.axioms,
+                    targets=self.targets, steps=[dict(name=s.name, inputs=s.inputs,
+                    bytes=len(s.data), sha256=sha256(s.data).hexdigest()) for s in self.steps])
+
+    def digest(self):
+        # Include the correspondence with source names as well as the wire hashes.
+        text = json.dumps(self.report(), sort_keys=True, separators=(",", ":"))
+        return sha256(text.encode("ascii")).hexdigest()
+
+
+def plan(theory, book, targets=()):
+    """Check every source declaration, retaining only the requested proof closure."""
+    th.fields(book, ("theorems",), "book")
+    tp.require(type(book["theorems"]) is list and book["theorems"], "empty theorem list")
+    rows = [th.compiled_row(theory, src) for src in book["theorems"]]
+    deps, edges = th.examine(theory, rows)
+    targets = tuple(targets or [rows[-1]["name"]])
+    tp.require(len(targets) == len(set(targets)) and set(targets) <= deps.keys(),
+               "invalid targets")
+    needed = set(targets)
+    for row in reversed(rows):
+        if row["name"] in needed:
+            needed.update(edges[row["name"]])
+    formulas = theory.axioms.copy()
+    steps = []
+    for row in rows:
+        name = row["name"]
+        refs = edges[name]
+        positions = {k: i for i, k in enumerate(refs)}
+        proof = th.walk(row["proof"], lambda t, *_: t,
+                        lambda k, n: ["hyp", n + positions[k]])
+        packet = wire.Packet(theory.ctx, [formulas[k] for k in refs], row["goal"], proof)
+        # encode validates the whole sequent, including the proof against these inputs.
+        data = wire.encode(packet, theory.sorts)
+        if name in needed:
+            steps.append(Step(name, tuple(refs), data))
+        formulas[name] = row["goal"]
+    return Plan(tuple(theory.sorts), theory.ops, tuple(sorted(needed & theory.axioms.keys())),
+                tuple(steps), targets)
+
+
+def render(bundle, namespace="LinkedBook"):
+    """Emit explicit sequents, byte strings, typed witnesses and a proof of each cut."""
+    tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
+    writer = typed.Writer()
+    packets = [wire.decode(s.data) for s in bundle.steps]
+    context = packets[0].context
+    ctx = writer.ctx(context)
+    premises = {}
+    goals = {}
+    for step, p in zip(bundle.steps, packets):
+        tp.require(p.context == context and len(step.inputs) == len(p.premises),
+                   "step context or arity mismatch")
+        tp.require(step.name not in goals and step.name not in bundle.axioms, "duplicate step")
+        for k, f in zip(step.inputs, p.premises):
+            if k in bundle.axioms:
+                tp.require(premises.setdefault(k, f) == f, "changed axiom")
+            else:
+                tp.require(goals.get(k) == f, "missing or mismatched input")
+        goals[step.name] = p.goal
+    tp.require(premises.keys() == set(bundle.axioms), "unused axiom")
+    tp.require(set(bundle.targets) <= goals.keys(), "missing target")
+    laws = ", ".join(writer.term(premises[k], context) for k in bundle.axioms)
+    writer.lines.append(f"def laws : Hyps {ctx} := [{laws}]")
+    derivations = {}
+    for i, k in enumerate(bundle.axioms):
+        prop = writer.term(premises[k], context)
+        writer.lines.append(f"def input_{k} : Deriv laws {prop} := .hyp {i} rfl")
+        derivations[k] = "input_" + k
+    for i, (step, packet) in enumerate(zip(bundle.steps, packets)):
+        hyps = ", ".join(writer.term(p, context) for p in packet.premises)
+        h = writer.name("h", f"Hyps {ctx}", f"[{hyps}]")
+        goal = writer.term(packet.goal, context)
+        proof = writer.proof(packet.proof, packet.goal, context, h)
+        args = ".nil"
+        for k in reversed(step.inputs):
+            args = f"(.cons {derivations[k]} {args})"
+        lemma = "proof_" + step.name
+        writer.lines.extend([
+            f"def stmt{i} : Statement := ⟨{ctx}, {h}, {goal}⟩",
+            f"def bytes{i} : Bytes := {list(step.data)}",
+            f"def packet{i} : Witness stmt{i} bytes{i} := ⟨{proof}, by rfl⟩",
+            f"def {lemma} : Deriv laws {goal} := packet{i}.link {args}",
+        ])
+        derivations[step.name] = lemma
+    for target in bundle.targets:
+        goal = writer.term(goals[target], context)
+        writer.lines.append(f"""
+def goal_{target} : Form {ctx} := {goal}
+theorem valid_{target} {{E : Base}} [Topos E] (M : Model E) :
+    Included (M.premises laws) (M.denote goal_{target}) :=
+  proof_{target}.inclusion M
+
+theorem interpreted_{target} {{E : Base}} [Topos E] {{M : Model E}} (F : M.TheoryModel laws) :
+    Holds (Model.eval goal_{target} F.ops) :=
+  proof_{target}.in_model F
+
+#print axioms valid_{target}
+#print axioms interpreted_{target}""")
+    defs = "\n".join(writer.lines)
+    return f"""import metatheory.Link
+
+noncomputable section
+namespace {namespace}
+open ToposProof ToposProof.Base ToposProof.Wire
+set_option maxRecDepth 300000
+set_option maxHeartbeats 8000000
+
+{defs}
+end {namespace}
+end
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("signature", type=Path)
+    parser.add_argument("book", type=Path)
+    parser.add_argument("targets", nargs="*")
+    parser.add_argument("--lean", action="store_true", help="emit a Lean proof instead of a report")
+    parser.add_argument("--namespace", default="LinkedBook")
+    args = parser.parse_args()
+    try:
+        result = plan(th.Theory(tp.load(args.signature)), tp.load(args.book), args.targets)
+        if args.lean:
+            sys.stdout.write(render(result, args.namespace))
+        else:
+            print(json.dumps(dict(sha256=result.digest(), **result.report()), indent=2))
+    except (ValueError, RecursionError, OSError) as e:
+        sys.exit(f"rejected: {e}")
+
+
+if __name__ == "__main__":
+    main()
