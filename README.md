@@ -44,7 +44,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 0 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 0 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
-[Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/gr-in-sdg/milestones)
+[Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
 The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. No certificate has yet earned credit.
 
