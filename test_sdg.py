@@ -80,3 +80,40 @@ class SDG(unittest.TestCase):
             self.assertIn("reference KL", rejection.read_text())
             core = cli("core", cmd + ["core", full, kl])
             cli("replay", ["-I", "-S", "toposproof.py", "check", core])
+
+
+class DifferentialCalculus(unittest.TestCase):
+    def test_exact_conclusions(self):
+        from developments.sdg import END, derivative
+        from developments.ring import add, vars_r
+        from prooflib import app, exists, lam
+        f, g, x, u, v = "f", "g", "x", "u", "v"
+        fg = lam("t", R, mul(app(f, "t"), app(g, "t")))
+        slope = add(mul(u, app(g, x)), mul(app(f, x), v))
+        expected = {
+            "derivative_exists": forall([(f, END), (x, R)], exists(u, R, derivative(f, x, u))),
+            "derivative_unique": forall([(f, END), *vars_r(x, u, v)],
+                                        imp(derivative(f, x, u),
+                                            imp(derivative(f, x, v), eq(u, v)))),
+            "product_rule": forall([(f, END), (g, END), *vars_r(x, u, v)],
+                                   imp(derivative(f, x, u),
+                                       imp(derivative(g, x, v), derivative(fg, x, slope)))),
+        }
+        t = th.Theory(sdg())
+        for k, goal in expected.items():
+            report, _ = th.verify(t, th.compile_book(t, book(), k))
+            self.assertEqual(report["goal"], tp.elaborate(goal, t.ops))
+            self.assertEqual("KL" in report["dependencies"][k], k != "product_rule")
+
+    def test_existence_versus_conditional_product_rule(self):
+        t = th.Theory(sdg())
+        product = th.compile_book(t, book(), "product_rule")
+        existence = th.compile_book(t, book(), "derivative_exists")
+        th.verify(th.Theory(sdg(False)), product)
+        with self.assertRaisesRegex(ValueError, "reference KL"):
+            th.verify(th.Theory(sdg(False)), existence)
+        no_square = sdg()
+        del no_square["axioms"]["square_zero"]
+        with self.assertRaisesRegex(ValueError, "reference square_zero"):
+            th.verify(th.Theory(no_square), product)
+        th.verify(th.Theory(no_square), existence)

@@ -55,3 +55,18 @@ def prove_ring(b):
     )
     rz = b.add("mul_zero", zero_eq.symm().generalize((x, R)))
     b.add("zero_mul", b["mul_comm"].at(O, x).then(rz.at(x)).generalize((x, R)))
+
+
+def prove_arithmetic(b):
+    x, y, z = "x", "y", "z"
+    comm, assoc = b["mul_comm"], b["mul_assoc"]
+    b.add("add_zero_right",
+          b["add_comm"].at(x, O).then(b["add_zero"].at(x)).generalize((x, R)))
+    b.add("swap_factor", assoc.at(x, y, z).symm().then(
+        comm.at(x, y).under(lambda w: mul(w, z)), assoc.at(y, x, z)
+    ).generalize(*vars_r(x, y, z)))
+    b.add("dist_right", comm.at(add(x, y), z).then(
+        b["dist"].at(z, x, y),
+        comm.at(z, x).under(lambda w: add(w, mul(z, y))),
+        comm.at(z, y).under(lambda w: add(mul(x, z), w))
+    ).generalize(*vars_r(x, y, z)))
