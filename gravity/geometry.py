@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, patch, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Patch": (
+        patch,
+        ("coordinate_system", "patch_symbols", "patch_extension", "patch_curvature", "patch_ricci", "patch_scalar"),
+        "f3546aaf645c381ed674b4841b49c9f6685795836aa837b89fbc3eac5e07940a",
+    ),
     "Spacetime": (
         spacetime,
         ("every_perfect_metric", "chart_from_four"),
