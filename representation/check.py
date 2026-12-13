@@ -1,4 +1,5 @@
 """Recheck the representation examples against the pinned local mathlib build."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -10,10 +11,13 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from metatheory.check import build
-from representation.signature import generate
+from metatheory.replay import packet, run
+from representation.signature import application, generate
+import typed
 
 MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "ScalarLine",
-           "LineFailure", "Parallel", "Shear", "ShearExistence", "ShearExact")
+           "LineFailure", "Parallel", "Shear", "ShearExistence", "ShearExact",
+           "Criterion", "ShearInternal", "ShearGlobal")
 
 
 def dependencies():
@@ -30,10 +34,28 @@ def dependencies():
     return paths
 
 
-def check(tmp):
+def bridge(tmp, paths):
+    proof = typed.Writer().render(packet("Complement"), "Complement")
+    source = "import representation.ShearInternal\n" + proof + """
+namespace ToposProof.Representations.Shear
+open Model Base
+theorem verifiedComplement : Holds (eval VectorSyntax.complements params) :=
+  fromCriterion Complement.checkedProof.proof
+#print axioms verifiedComplement
+end ToposProof.Representations.Shear
+"""
+    rows = run(tmp, "ShearReplay", source, paths)
+    if "ToposProof.Representations.Shear.verifiedComplement" not in rows:
+        raise SystemExit("missing complement audit")
+    print("PASS shear replay", flush=True)
+
+
+def check(tmp, *, with_bridge=False):
     paths = dependencies()
     if (ROOT / "representation/Signature.lean").read_text() != generate():
         raise SystemExit("signature differs from the ToposProof vector-space theory")
+    if (ROOT / "representation/Criterion.lean").read_text() != application():
+        raise SystemExit("incorrect complement sequent")
     build(tmp)
     env = {**os.environ, "LEAN_PATH": os.pathsep.join(str(p) for p in [tmp, *paths])}
     (tmp / "representation").mkdir()
@@ -52,9 +74,15 @@ def check(tmp):
         for name, axioms in rows:
             if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
                 raise SystemExit(f"unexpected assumptions in {name}")
+    if with_bridge:
+        bridge(tmp, paths)
     print("PASS representation", len(MODULES), "modules", flush=True)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bridge", action="store_true",
+                        help="also replay the full R1 complement proof in the shear model")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        check(Path(work))
+        check(Path(work), with_bridge=args.bridge)

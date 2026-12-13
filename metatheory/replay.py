@@ -52,21 +52,23 @@ example : putHeader statement (putProof checkedProof.proof []) ≠
     return proofs[0] + "".join(s.split("\n", 1)[1] for s in proofs[1:])
 
 
-def run(tmp, name, proof):
+def run(tmp, name, proof, extra_paths=()):
     path = tmp / (name + ".lean")
     path.write_text(proof)
+    search = os.pathsep.join(str(p) for p in [tmp, *extra_paths])
     output = subprocess.run(["lean", "-j2", "-s524288", "-DwarningAsError=true", path.name],
-                            cwd=tmp, env={**os.environ, "LEAN_PATH": str(tmp)}, text=True,
+                            cwd=tmp, env={**os.environ, "LEAN_PATH": search}, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     print(output.stdout, end="", flush=True)
     output.check_returncode()
-    rows = re.findall(r"'([^.]+\.(?:valid|reduced))' depends on axioms: \[([^\]]+)\]",
+    rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]",
                       output.stdout)
     if not rows or "sorryAx" in output.stdout:
         raise ValueError("missing audit or admission")
     for decl, axioms in rows:
         if not set(axioms.split(", ")) <= {"propext", "Quot.sound", "Classical.choice"}:
             raise ValueError(f"unexpected assumption in {decl}")
+    return dict(rows)
 
 
 def main():
