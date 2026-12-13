@@ -29,3 +29,30 @@ python3 -I -S -B metatheory/check_links.py
 ```
 
 The clean [replay](../metatheory/check_links.py) built 28 Lean modules and audited 1,580 declarations, including 458 public theorems. The host allows `propext`, `Classical.choice` and `Quot.sound`. The 60 Python tests include comparisons of decoded target formulas with the single-packet version. The product rule and KL cancellation use eleven packets with digest `eb8e7aa2fb7cf7113463bdb7fbf12cb23215e553054c9110f5bf70f6da13f53c` and the union of their [scalar hypotheses](smooth-model.md#reproduction). Both semantic theorems were accepted. On a separate three-step example, Lean rejected a wrong predecessor and a changed byte after generation. The new path currently targets Lean. Existing Agda and Rocq examples retain their published scope.
+
+## Shared constructor graphs
+
+For larger books, `--packed` on `link.py` selects a second Lean spelling of the **same TPW/1 packets**. Run from the repository root in a temporary build directory with the usual Lean modules available.
+
+```sh
+build=$(mktemp -d)
+export LEAN_PATH="$build"
+python3 -B -c 'import sys, pathlib, metatheory.check as m, backend.graph as g
+p = pathlib.Path(sys.argv[1])
+m.build(p)
+g.build(p)' "$build"
+python3 -I -S -B link.py examples/theories/idempotent.json examples/theories/image.json \
+  image_fixed --packed > "$build/ImageGraph.lean"
+(cd "$build" && lean -DwarningAsError=true -o ImageGraph.olean ImageGraph.lean && leanchecker -v ImageGraph)
+```
+
+The [Python generator](../backend/graph.py) supplies the implicit arguments of `Tm` and `Deriv` explicitly and numbers repeated subterms once per packet. The [elaborator](../backend/Graph.lean) turns backward references and an allowlist of constructors into applications. It also accepts a separate list of decimal bytes. The surrounding Lean definitions still specify the context, premises and goal in ordinary syntax. The kernel must accept the proof at that sequent and reflexivity at the equation between the full erasure and the supplied bytes. This introduces no evaluation oracle, proof rule or new wire opcode. The general `link.py --lean` route works without the graph elaborator.
+
+At [83adf6d](https://github.com/hora-algebra/ToposProof/tree/83adf6d1bdc9fcc79d6b5b49ce7374173dddf11c), run
+
+```sh
+python3 -B -m unittest -q
+python3 -I -S -B backend/check.py
+```
+
+The 70 Python tests include agreement of each packet with the decimal list. The [Lean checks](../backend/check.py) cover 18 examples containing all 23 proof rules and the same eleven-packet calculus example above. `leanchecker` replays the emitted declarations in the kernel after elaboration. It uses Lean's kernel again and trusts the imported environment. Six post-generation changes must fail. They change the magic octet, replace a proof of truth from truth by another well-typed proof, introduce an out-of-range byte, use an unknown constructor, refer to a nonexistent earlier node or supply a rule of the wrong type. The two truth derivations have the same conclusion and different TPW/1 encodings.
