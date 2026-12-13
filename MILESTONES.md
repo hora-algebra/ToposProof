@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 3 of 12 milestones accepted. Core 22/50, gravitation 0/25, representation theory 0/25.
+**13 December 2026** — 3 of 12 milestones accepted. Core 22/50, gravitation 3/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -73,7 +73,9 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **A · Axiomatic SDG and gravity · 10 points** — P3
 
-- [ ] **3** Derive KL cancellation and the product rule. Build tangent paths and fibre operations under explicit microlinearity hypotheses.
+[Derivations and replay for calculus and tangent fibres](docs/axiomatic-sdg.md)
+
+- [x] **3** Derive KL cancellation and the product rule. Build tangent paths and fibre operations under explicit microlinearity hypotheses.
 - [ ] **4** Specify perfect metrics and Lorentz frames. Derive the Levi-Civita law under stated hypotheses, curvature on infinitesimal squares and both traces.
 - [ ] **3** Derive the Bianchi identities and contracted conservation law. State Einstein's equation as a field law and prove the resulting source balance under explicit conditions on the couplings.
 

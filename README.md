@@ -20,6 +20,8 @@ The [proof](examples/idempotent.json) shows that the image of an idempotent map 
 
 Two [worked examples](docs/p3.md) use the new theory layer. Translate the image proof along a retraction, or [derive Kock–Lawvere cancellation](developments/sdg.py) and check exactly what breaks when the axiom is removed.
 
+[Synthetic calculus](docs/axiomatic-sdg.md) now includes the product rule and the module laws for tangent fibres, with explicit hypotheses on infinitesimal gluing.
+
 ## What would one proof buy us?
 
 Take a linear map $e:V\to V$ with $e^2=e$. Every vector has a canonical decomposition
@@ -53,7 +55,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 22 / 50 | Recheck a certificate independently and reject a tampered derivation. |
-| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 0 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
+| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 0 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
