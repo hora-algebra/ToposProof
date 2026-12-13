@@ -60,7 +60,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
-| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 17 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
+| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 21 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
