@@ -37,7 +37,7 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 **User-defined theories · 8 points** — P1–P2
 
-[Interpretation and KL deletion evidence](docs/p3.md) · [Theory format](docs/theory.md)
+[Interpretation and KL deletion evidence](docs/p3.md) · [Theory format](docs/theory.md) · [Linking proofs](docs/link.md)
 
 - [x] **4** Support fresh sorts, operations, axioms and theory interpretations. Check that operations have the declared types and that an interpretation validates the source axioms.
 - [x] **4** Report transitive dependencies. Remove Kock–Lawvere (KL) from a theory and reject its dependent certificate while accepting a ring identity independent of KL.
