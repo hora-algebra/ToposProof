@@ -27,7 +27,7 @@ class Replay(unittest.TestCase):
     def test_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             cert = Path(tmp) / "cert.json"
-            for example in ("capture", "existence", "symmetry"):
+            for example in ("capture", "existence", "symmetry", "idempotent"):
                 path = ROOT / "examples" / (example + ".json")
                 cert.write_text(self.cli("compile", path))
                 goal = json.loads(cert.read_text())["goal"]

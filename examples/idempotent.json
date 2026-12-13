@@ -1,0 +1,17 @@
+{
+  "goal": ["all","e",["arr",["atom","V"],["atom","V"]],
+    ["imp",["all","u",["atom","V"],["eq",["app","e",["app","e","u"]],["app","e","u"]]],
+      ["all","y",["atom","V"],["eq",
+        ["ex","x",["atom","V"],["eq",["app","e","x"],"y"]],
+        ["eq",["app","e","y"],"y"]]]]],
+  "proof": ["gen",["e",["intro",["gen",["y",["iff",
+    ["intro",["unpack",
+      ["ex","x",["atom","V"],["eq",["app","e","x"],"y"]],
+      ["hyp",0],
+      ["x",["rewrite",["app","e","x"],"y",["z",["eq",["app","e","z"],"z"]],
+        ["hyp",0],
+        ["inst",["all","u",["atom","V"],["eq",["app","e",["app","e","u"]],["app","e","u"]]],
+          "x",["hyp",2]]]]]],
+    ["intro",["witness","y",["hyp",0]]]
+  ]]]]]]
+}
