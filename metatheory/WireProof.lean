@@ -8,73 +8,75 @@ def target {g : Ctx} {H : Hyps g} {p : Form g} (q : Form g) (d : Deriv H p) :
     Read (Deriv H q) :=
   if h : p = q then pure (h ▸ d) else failure
 
-def readProof : Nat → {g : Ctx} → (H : Hyps g) → (p : Form g) → Read (Deriv H p)
-  | 0, _, _, _ => failure
-  | n+1, g, H, p => do
-    match ← octet with
+abbrev ProofReader := ∀ {g : Ctx} (H : Hyps g) (p : Form g), Read (Deriv H p)
+
+/-- Separate the recursion on fuel from the dependent matches on the goal. -/
+def proofStep (next : Read Nat) (n : Nat) (recur : ProofReader)
+    {g : Ctx} (H : Hyps g) (p : Form g) (tag : Nat) : Read (Deriv H p) := do
+    match tag with
     | 0 =>
-      let i ← octet
+      let i ← next
       if h : lookup H i = some p then return .hyp i h else failure
     | 1 => target p (.truth (H := H))
-    | 2 => return .absurd (← readProof n H (.lit .bot))
+    | 2 => return .absurd (← recur H (.lit .bot))
     | 3 =>
       match p with
-      | .bin .imp x y => target p (.intro (← readProof n (x :: H) y))
+      | .bin .imp x y => target p (.intro (← recur (x :: H) y))
       | _ => failure
     | 4 =>
-      let x ← formula n g
-      return .mp (← readProof n H (.bin .imp x p)) (← readProof n H x)
+      let x ← formulaWith next n g
+      return .mp (← recur H (.bin .imp x p)) (← recur H x)
     | 5 =>
       match p with
-      | .bin .conj x y => target p (.both (← readProof n H x) (← readProof n H y))
+      | .bin .conj x y => target p (.both (← recur H x) (← recur H y))
       | _ => failure
     | 6 =>
-      let y ← formula n g
-      return .first (← readProof n H (.bin .conj p y))
+      let y ← formulaWith next n g
+      return .first (← recur H (.bin .conj p y))
     | 7 =>
-      let x ← formula n g
-      return .second (← readProof n H (.bin .conj x p))
+      let x ← formulaWith next n g
+      return .second (← recur H (.bin .conj x p))
     | 8 =>
       match p with
-      | .bin .disj x y => target p (.left (q := y) (← readProof n H x))
+      | .bin .disj x y => target p (.left (q := y) (← recur H x))
       | _ => failure
     | 9 =>
       match p with
-      | .bin .disj x y => target p (.right (p := x) (← readProof n H y))
+      | .bin .disj x y => target p (.right (p := x) (← recur H y))
       | _ => failure
     | 10 =>
-      let .bin .disj x y ← formula n g | failure
-      return .cases (← readProof n H (.bin .disj x y))
-        (← readProof n (x :: H) p) (← readProof n (y :: H) p)
+      let .bin .disj x y ← formulaWith next n g | failure
+      return .cases (← recur H (.bin .disj x y))
+        (← recur (x :: H) p) (← recur (y :: H) p)
     | 11 =>
       match p with
-      | .bind .all x => target p (.gen (← readProof n (shift _ H) x))
+      | .bind .all x => target p (.gen (← recur (shift _ H) x))
       | _ => failure
     | 12 =>
-      let .bind (.all (a := a)) x ← formula n g | failure
-      let t ← expect a (← readTerm n g)
-      let d ← readProof n H (.bind .all x)
+      let .bind (.all (a := a)) x ← formulaWith next n g | failure
+      let t ← expect a (← readTermWith next n g)
+      let d ← recur H (.bind .all x)
       target p (.inst t d)
     | 13 =>
       match p with
       | .bind (.ex (a := a)) x =>
-        let t ← expect a (← readTerm n g)
-        target p (.witness (p := x) t (← readProof n H (sub (single t) x)))
+        let t ← expect a (← readTermWith next n g)
+        target p (.witness (p := x) t (← recur H (sub (single t) x)))
       | _ => failure
     | 14 =>
-      let .bind .ex x ← formula n g | failure
-      return .unpack (← readProof n H (.bind .ex x))
-        (← readProof n (x :: shift _ H) (wk p))
+      let .bind .ex x ← formulaWith next n g | failure
+      return .unpack (← recur H (.bind .ex x))
+        (← recur (x :: shift _ H) (wk p))
     | 15 =>
       match p with
       | .bin .eq x _ => target p (.refl (x := x))
       | _ => failure
     | 16 =>
-      let ⟨a, x⟩ ← readTerm n g
-      let y ← expect a (← readTerm n g)
-      let q ← formula n (a :: g)
-      let d ← readProof n H (.bin .eq x y)
-      let e ← readProof n H (sub (single x) q)
+      let ⟨a, x⟩ ← readTermWith next n g
+      let y ← expect a (← readTermWith next n g)
+      let q ← formulaWith next n (a :: g)
+      let d ← recur H (.bin .eq x y)
+      let e ← recur H (sub (single x) q)
       target p (.rewrite q d e)
     | 17 =>
       match p with
@@ -100,13 +102,19 @@ def readProof : Nat → {g : Ctx} → (H : Hyps g) → (p : Form g) → Read (De
     | 21 =>
       match p with
       | .bin (.eq (a := .arr _ _)) x y =>
-        target p (.ext (f := x) (k := y) (← readProof n (shift _ H) (.bin .eq (atVar x) (atVar y))))
+        target p (.ext (f := x) (k := y) (← recur (shift _ H) (.bin .eq (atVar x) (atVar y))))
       | _ => failure
     | 22 =>
       match p with
       | .bin (.eq (a := .prop)) x y =>
-        target p (.iff (← readProof n H (.bin .imp x y)) (← readProof n H (.bin .imp y x)))
+        target p (.iff (← recur H (.bin .imp x y)) (← recur H (.bin .imp y x)))
       | _ => failure
     | _ => failure
+
+def readProofWith (next : Read Nat) : Nat → ProofReader
+  | 0 => fun _ _ => failure
+  | n+1 => fun H p => next >>= proofStep next n (readProofWith next n) H p
+
+abbrev readProof := readProofWith octet
 
 end ToposProof.Wire

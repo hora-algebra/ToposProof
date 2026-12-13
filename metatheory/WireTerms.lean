@@ -19,15 +19,21 @@ def octet : Read Nat
   | [] => none
   | n :: ns => if n < 256 then some (n, ns) else none
 
-def readTy : Nat → Read Ty
+/-- The extended byte format verifies its input before passing natural
+numbers to the same typed parser as TPW/1. -/
+def word : Read Nat
+  | [] => none
+  | n :: ns => some (n, ns)
+
+def readTyWith (next : Read Nat) : Nat → Read Ty
   | 0 => failure
   | n + 1 => do
-    match ← octet with
-    | 0 => return .atom (← octet)
+    match ← next with
+    | 0 => return .atom (← next)
     | 1 => return .one
     | 2 => return .prop
-    | 3 => return .prod (← readTy n) (← readTy n)
-    | 4 => return .arr (← readTy n) (← readTy n)
+    | 3 => return .prod (← readTyWith next n) (← readTyWith next n)
+    | 4 => return .arr (← readTyWith next n) (← readTyWith next n)
     | _ => failure
 
 def readVar : (g : Ctx) → Nat → Option (Σ a, Var g a)
@@ -42,62 +48,62 @@ abbrev Term (g : Ctx) := Σ a, Tm g a
 def expect {g : Ctx} (a : Ty) (x : Term g) : Read (Tm g a) :=
   if e : x.1 = a then pure (e ▸ x.2) else failure
 
-def readTerm : (n : Nat) → (g : Ctx) → Read (Term g)
+def readTermWith (next : Read Nat) : (n : Nat) → (g : Ctx) → Read (Term g)
   | 0, _ => failure
   | n+1, g => do
-    match ← octet with
+    match ← next with
     | 0 =>
-      let some ⟨a, j⟩ := readVar g (← octet) | failure
+      let some ⟨a, j⟩ := readVar g (← next) | failure
       return ⟨a, .var j⟩
     | 1 => return ⟨_, .lit .unit⟩
     | 2 => return ⟨_, .lit .top⟩
     | 3 => return ⟨_, .lit .bot⟩
     | 4 =>
-      let ⟨.prod _ _, x⟩ ← readTerm n g | failure
+      let ⟨.prod _ _, x⟩ ← readTermWith next n g | failure
       return ⟨_, .un .fst x⟩
     | 5 =>
-      let ⟨.prod _ _, x⟩ ← readTerm n g | failure
+      let ⟨.prod _ _, x⟩ ← readTermWith next n g | failure
       return ⟨_, .un .snd x⟩
     | 6 =>
-      let ⟨_, x⟩ ← readTerm n g
-      let ⟨_, y⟩ ← readTerm n g
+      let ⟨_, x⟩ ← readTermWith next n g
+      let ⟨_, y⟩ ← readTermWith next n g
       return ⟨_, .bin .pair x y⟩
     | 7 =>
-      let ⟨.arr a _, f⟩ ← readTerm n g | failure
-      let x ← expect a (← readTerm n g)
+      let ⟨.arr a _, f⟩ ← readTermWith next n g | failure
+      let x ← expect a (← readTermWith next n g)
       return ⟨_, .bin .app f x⟩
     | 8 =>
-      let ⟨a, x⟩ ← readTerm n g
-      let y ← expect a (← readTerm n g)
+      let ⟨a, x⟩ ← readTermWith next n g
+      let y ← expect a (← readTermWith next n g)
       return ⟨_, .bin .eq x y⟩
     | 9 =>
-      let x ← expect .prop (← readTerm n g)
-      let y ← expect .prop (← readTerm n g)
+      let x ← expect .prop (← readTermWith next n g)
+      let y ← expect .prop (← readTermWith next n g)
       return ⟨_, .bin .conj x y⟩
     | 10 =>
-      let x ← expect .prop (← readTerm n g)
-      let y ← expect .prop (← readTerm n g)
+      let x ← expect .prop (← readTermWith next n g)
+      let y ← expect .prop (← readTermWith next n g)
       return ⟨_, .bin .disj x y⟩
     | 11 =>
-      let x ← expect .prop (← readTerm n g)
-      let y ← expect .prop (← readTerm n g)
+      let x ← expect .prop (← readTermWith next n g)
+      let y ← expect .prop (← readTermWith next n g)
       return ⟨_, .bin .imp x y⟩
     | 12 =>
-      let a ← readTy n
-      let ⟨_, x⟩ ← readTerm n (a :: g)
+      let a ← readTyWith next n
+      let ⟨_, x⟩ ← readTermWith next n (a :: g)
       return ⟨_, .bind .lam x⟩
     | 13 =>
-      let a ← readTy n
-      let x ← expect .prop (← readTerm n (a :: g))
+      let a ← readTyWith next n
+      let x ← expect .prop (← readTermWith next n (a :: g))
       return ⟨_, .bind .all x⟩
     | 14 =>
-      let a ← readTy n
-      let x ← expect .prop (← readTerm n (a :: g))
+      let a ← readTyWith next n
+      let x ← expect .prop (← readTermWith next n (a :: g))
       return ⟨_, .bind .ex x⟩
     | _ => failure
 
-def formula (n : Nat) (g : Ctx) : Read (Form g) := do
-  expect .prop (← readTerm n g)
+def formulaWith (next : Read Nat) (n : Nat) (g : Ctx) : Read (Form g) := do
+  expect .prop (← readTermWith next n g)
 
 def many (r : Read α) : Nat → Read (List α)
   | 0 => pure []
@@ -109,14 +115,19 @@ structure Statement where
   goal : Form context
   deriving DecidableEq
 
-def header (n : Nat) : Read Statement := do
-  if (← octet) != 84 then failure
-  if (← octet) != 80 then failure
-  if (← octet) != 1 then failure
-  let g ← many (readTy n) (← octet)
-  let H ← many (formula n g) (← octet)
-  let p ← formula n g
+def headerWith (next : Read Nat) (version : Nat) (n : Nat) : Read Statement := do
+  if (← next) != 84 then failure
+  if (← next) != 80 then failure
+  if (← next) != version then failure
+  let g ← many (readTyWith next n) (← next)
+  let H ← many (formulaWith next n g) (← next)
+  let p ← formulaWith next n g
   return ⟨g, H, p⟩
+
+abbrev readTy := readTyWith octet
+abbrev readTerm := readTermWith octet
+abbrev formula := formulaWith octet
+abbrev header := headerWith octet 1
 
 end Wire
 end ToposProof

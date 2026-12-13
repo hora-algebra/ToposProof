@@ -6,12 +6,14 @@ universe u v
 
 /-- The caller pins the intended sequent. An accepted parse yields evidence
 of that very sequent, including all declared assumptions. -/
-def decode (s : Statement) (bs : Bytes) : Option (Deriv s.premises s.goal) := do
-  let (actual, rest) ← (header bs.length).run bs
+def decodeWith (next : Read Nat) (version : Nat) (s : Statement) (bs : Bytes) : Option (Deriv s.premises s.goal) := do
+  let (actual, rest) ← (headerWith next version bs.length).run bs
   if actual = s then
-    let (d, []) ← (readProof bs.length s.premises s.goal).run rest | none
+    let (d, []) ← (readProofWith next bs.length s.premises s.goal).run rest | none
     return d
   else none
+
+def decode := decodeWith octet 1
 
 def accepts (s : Statement) (bs : Bytes) : Bool := (decode s bs).isSome
 
