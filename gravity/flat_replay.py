@@ -14,7 +14,7 @@ from metatheory.replay import run
 from verify_lean import verify
 
 
-RESULTS = ("chart_law", "flat_law", "family", "vacua")
+RESULTS = ("chart_law", "flat_law", "family", "vacua", "isometric_vacua")
 RING = ("add_assoc", "add_comm", "add_neg", "add_zero",
         "dist", "mul_assoc", "mul_comm", "mul_one")
 
@@ -23,7 +23,7 @@ def application(plan):
     if (plan.targets != ("coordinate_system", "observed_vacuum") or
             tuple(plan.axioms) != RING):
         raise ValueError("unexpected flat solution plan")
-    return ("import comparison.DualVacuum\n" + geometry.bridge("FlatFamily", plan) + """
+    return ("import comparison.DilationGauge\n" + geometry.bridge("FlatFamily", plan) + """
 namespace ToposProof.Gravity.Dilation.Applied
 open Base Model Koszul Four
 noncomputable section
@@ -54,6 +54,14 @@ theorem vacua :
   obtain ⟨z,h,_⟩ := family (E.ident delta)
   obtain ⟨w,k,_⟩ := family (origin delta)
   exact ⟨z, w, h, k, monic h, constant_solution k, same_points h k, separate h k⟩
+
+theorem isometric_vacua :
+    ∃ z w : Hom delta SpaceOfSolutions,
+      Realizes (E.ident delta) z ∧ Realizes (origin delta) w ∧
+      Isometry w z (stretch (E.ident delta)) (grow (E.ident delta)) ∧
+      tensor z ≠ tensor w := by
+  obtain ⟨z,w,h,k,_,_,_,_,_,ne,_⟩ := vacua
+  exact ⟨z, w, h, k, isometric _ k h, ne⟩
 
 """ + "\n".join(f"#print axioms {k}" for k in RESULTS) + """
 end

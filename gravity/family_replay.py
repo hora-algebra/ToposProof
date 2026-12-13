@@ -113,12 +113,18 @@ def apply_checked(tmp, paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--with-flat", action="store_true",
+                        help="Also replay the two vacuum families and their explicit isometry.")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="toposproof-families-") as dest:
         tmp = Path(dest)
         verify([*geometry.TRACKS, "comparison"], tmp, args.jobs)
         paths = dependency_paths(ROOT / ".lake/packages")
-        geometry.replay(tmp, paths, ["Families"], packed=True, budget=32000)
+        names = ["FlatFamily", "Families"] if args.with_flat else ["Families"]
+        geometry.replay(tmp, paths, names, packed=True, budget=32000, share=args.with_flat)
+        if args.with_flat:
+            from gravity import flat_replay
+            flat_replay.apply_checked(tmp, paths)
         apply_checked(tmp, paths)
 
 

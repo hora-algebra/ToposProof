@@ -58,6 +58,7 @@ class Vacuum(unittest.TestCase):
         self.assertIn("FlatFamilyReplay.observed_vacuum I", text)
         self.assertIn("firstCoeff (spatial z) = 1 ∧ firstCoeff (spatial w) = 0", text)
         self.assertIn("tensor z ≠ tensor w ∧ z ≠ w", text)
+        self.assertIn("Isometry w z (stretch (E.ident delta)) (grow (E.ident delta))", text)
         with self.assertRaises(ValueError):
             flat_replay.application(replace(p, targets=("coordinate_system", "flat_spacetime")))
         with self.assertRaises(ValueError):
