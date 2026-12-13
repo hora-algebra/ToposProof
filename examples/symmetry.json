@@ -1,0 +1,6 @@
+{
+  "goal": ["all","x",["atom","A"],["all","y",["atom","A"],
+    ["imp",["eq","x","y"],["eq","y","x"]]]],
+  "proof": ["gen",["x",["gen",["y",["intro",
+    ["rewrite","x","y",["z",["eq","z","x"]],["hyp",0],["refl"]]]]]]]
+}

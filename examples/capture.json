@@ -1,0 +1,6 @@
+{
+  "goal": ["all","y",["atom","A"],["eq",
+    ["app",["lam","x",["atom","A"],["lam","y",["atom","A"],["lam","z",["atom","A"],"x"]]],"y"],
+    ["lam","a",["atom","A"],["lam","b",["atom","A"],"y"]]]],
+  "proof": ["gen",["y",["beta"]]]
+}

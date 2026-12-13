@@ -1,0 +1,8 @@
+{
+  "goal": ["all","P",["arr",["atom","A"],"Prop"],
+    ["imp",["ex","x",["atom","A"],["app","P","x"]],
+           ["ex","y",["atom","A"],["app","P","y"]]]],
+  "proof": ["gen",["P",["intro",
+    ["unpack",["ex","x",["atom","A"],["app","P","x"]],
+      ["hyp",0],["z",["witness","z",["hyp",0]]]]]]]
+}
