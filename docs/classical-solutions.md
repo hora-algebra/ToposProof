@@ -29,6 +29,8 @@ On an arbitrary open $U\subseteq\mathbb R^4$, [display](../comparison/Derivative
 
 [Solutions](../comparison/Solutions.lean) checks both round trips and the induced equivalence after identifying observers with the same time orientation at fixed metric. [Naturality](../comparison/Naturality.lean) and [Covariance](../comparison/Covariance.lean) compare the pullback of actual metric and observer data with the ordinary transfer. `Jet.diffeomorphism` specializes the commuting square to a smooth diffeomorphism.
 
+The [subsequent causal comparison](causal-conditions.md) recovers both signature and the observer test from the internal language.
+
 ## Scope of the result
 
 In the pinned comparison, ToposProof supplies typed internal formulas and proofs for the chart laws and the residual. Lean supplies the smooth model, the atlas, comparison of charts, global gluing and the equivalences of solution types. `Jet.Solutions` uses `Formal.Lorentz` and `Formal.Observer` from the plot model. Global quantification over atlases and this solution equivalence are host constructions. In particular, the equivalence alone does not exhibit an internal object representing families of solutions over arbitrary parameters. It also makes no assertion that the solution type is inhabited for a given source.

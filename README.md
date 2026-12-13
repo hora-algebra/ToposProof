@@ -56,7 +56,7 @@ A proof may use a new axiom without first building a model. Applying that proof 
 
 In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metric on the coordinate space determines the connection, curvature and traces. For fields satisfying Einstein's equation the proof gives the source balance, including the term for variable coupling. A separate construction supplies a flat Lorentzian vacuum solution.
 
-[The smooth comparison](docs/classical-solutions.md) identifies the curvature read from the two orders of transport with the ordinary Riemann tensor. Chart solutions with a chosen observer correspond in both directions to smooth solutions, naturally under diffeomorphisms. Lean handles the comparison of atlases, gluing and global solution types. [Representing families of solutions internally](MILESTONES.md#beyond-the-first-release) remains a further goal.
+[The smooth comparison](docs/classical-solutions.md) identifies the curvature read from the two orders of transport with the ordinary Riemann tensor. Chart solutions with a chosen observer correspond in both directions to smooth solutions, naturally under diffeomorphisms. Lean handles the comparison of atlases, gluing and global solution types. [The causal conditions](docs/causal-conditions.md) now use the internal frame and sign formulas, including in the comparison of time orientations. [G4–G6](NEXT.md#general-relativity) track the extension to families.
 
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
@@ -116,7 +116,7 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 [滑らかな層モデルでの解釈](docs/smooth-chart.md)では、4次元の座標空間上で、逆行列をもつ対称な計量から接続・曲率・縮約を順に構成しました。平坦なローレンツ計量については、物質源と宇宙項をゼロにした真空解も検証しました。
 
-[滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。
+[滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。[計量の符号数と観測者の時間的条件](docs/causal-conditions.md)も内部言語で表し、時間の向きだけを残したときの対応まで検証しました。
 
 [第2期の10項目](NEXT.md)は、実用言語と検証系、パラメータ付きの時空の解、表現の局所同型と有限表現型を別々に追跡します。初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
 

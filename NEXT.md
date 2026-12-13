@@ -9,9 +9,9 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 | Track | Milestones | Accepted |
 |---|---|---:|
 | Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 0 / 34 |
-| General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 0 / 33 |
+| General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 6 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 0 of 10 milestones | 0 / 100 |
+| Total | 0 of 10 milestones | 6 / 100 |
 
 ## Platform
 
@@ -54,7 +54,9 @@ The smooth solution comparison in [G3](docs/classical-solutions.md) concerns glo
 
 **A · Internal solution object · 11 points**
 
-- [ ] **3** Express signature by local frames and timelikeness by a ring formula in the internal language. Derive the frame or normalization consequences used by the solution predicate, recording any extra axioms.
+[Evidence for the causal conditions](docs/causal-conditions.md#a--the-internal-argument)
+
+- [x] **3** Express signature by local frames and timelikeness by a ring formula in the internal language. Derive the frame or normalization consequences used by the solution predicate, recording any extra axioms.
 - [ ] **4** Construct the object of solutions over the object of prescribed fields. Allow the metric, observer, source, cosmological term and coupling to vary. Prove its universal property and stability under substitution in an arbitrary model of the stated assumptions.
 - [ ] **4** Prove that auxiliary fields are determined and that the residual used in this construction is independent of coordinates. Specify which local data and compatibility laws are assumed.
 
@@ -62,7 +64,9 @@ The smooth solution comparison in [G3](docs/classical-solutions.md) concerns glo
 
 **B · Smooth families · 11 points**
 
-- [ ] **3** Interpret the two causal predicates in smooth sheaves. Identify the signature with ordinary smooth Lorentz signature and the observer test with strict negativity. Check their place in the global solution correspondence.
+[Evidence for the causal conditions](docs/causal-conditions.md#b--the-smooth-model)
+
+- [x] **3** Interpret the two causal predicates in smooth sheaves. Identify the signature with ordinary smooth Lorentz signature and the observer test with strict negativity. Check their place in the global solution correspondence.
 - [ ] **5** For every sheaf $U$ and $d:U\to\mathrm{Data}$ identify arrows over $d$ into the solution object with relative solutions on $U\times M\to U$. Prove naturality in $U$ and gluing over covers. Differentiate only along spacetime.
 - [ ] **3** Verify a nonconstant family over the dual numbers. Detect two metrics agreeing on all ordinary points but separated by their first coefficients. Check the field equation and observer.
 
