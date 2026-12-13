@@ -18,7 +18,7 @@ private def isTagReader (env : Environment) (info : ConstantInfo) : Bool := Id.r
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  let roots := #[`GR, `metatheory, `representation, `gravity]
+  let roots := #[`GR, `metatheory, `representation, `gravity, `comparison]
   let mut mods : Nat := 0
   let mut n : Nat := 0
   let mut thms : Nat := 0

@@ -22,9 +22,13 @@ class Residual(unittest.TestCase):
         root = Path(__file__).resolve().parent
         self.assertEqual(packet.render(), (root / "comparison/Packet.lean").read_text())
         modules, graph = verify_lean.sources(["comparison"])
-        self.assertIn("comparison.Solutions", modules)
+        audit = (root / "TrackAudit.lean").read_text()
+        for module in verify_lean.LOCAL:
+            self.assertIn("`" + module, audit)
+        self.assertTrue({"comparison.Naturality", "comparison.Solutions"} <= set(modules))
         self.assertTrue({"GR.SheafCorrespondence", "metatheory.Link", "gravity.Koszul",
-                         "comparison.Field", "comparison.Packet"} <= graph.keys())
+                         "comparison.Field", "comparison.Packet", "comparison.Pullback",
+                         "GR.SheafNaturality"} <= graph.keys())
 
     def test_sign_and_quantifiers(self):
         t, src = theory.Theory(f.signature()), f.book()
