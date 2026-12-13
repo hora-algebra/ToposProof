@@ -91,3 +91,26 @@ class ParallelVariation(unittest.TestCase):
         row["goal"] = goal(c.pa.inward("L", d))
         with self.assertRaises(ValueError):
             link.plan(t, src, ["carried_curvature"])
+
+
+class MetricCompatibility(unittest.TestCase):
+    def test_edge_characterization(self):
+        from developments import compatibility as c
+        tree = checked("Compatibility")
+        self.assertEqual(len(tree.steps), 23)
+        self.assertTrue({"freeze_metric_term", "pull_pairing", "bilinear_change"} <= {
+            p.name for p in tree.steps})
+        t, src = th.Theory(c.signature()), c.book()
+        B, F = "B", "F"
+        x, k, d, v, w = "x", "k", "d", "v", "w"
+        y = c.advance(x, d, k)
+        expansion = forall(c.ARGS, eq(app(B, y, v, w), c.affine(app(B, x, v, w), c.add(
+            app(B, x, app(F, x, k, v), w), app(B, x, v, app(F, x, k, w))), d)))
+        iso = h.parallel(B, F)
+        for row, a, z in zip(src["theorems"][-2:], [expansion, iso], [iso, expansion]):
+            goal = forall(c.DATA, imp(c.bilinear(B), imp(a, z)))
+            self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(goal, t.ops))
+        # The reverse implication does not give metricity for arbitrary F.
+        row["goal"] = forall(c.DATA, imp(c.bilinear(B), expansion))
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["parallel_compatible"])
