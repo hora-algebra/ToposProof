@@ -1,0 +1,17 @@
+module Ring
+
+sort R
+op add : R → R → R
+op mul : R → R → R
+op neg : R → R
+op zero : R
+op one : R
+
+axiom add_zero : ∀ a, add(zero, a) = a
+axiom add_neg : ∀ a, add(neg(a), a) = zero
+axiom add_comm : ∀ a b, add(a, b) = add(b, a)
+axiom add_assoc : ∀ a b c, add(add(a, b), c) = add(a, add(b, c))
+axiom mul_one : ∀ a, mul(a, one) = a
+axiom mul_comm : ∀ a b, mul(a, b) = mul(b, a)
+axiom mul_assoc : ∀ a b c, mul(mul(a, b), c) = mul(a, mul(b, c))
+axiom dist : ∀ a b c, mul(a, add(b, c)) = add(mul(a, b), mul(a, c))

@@ -1,0 +1,11 @@
+module Local
+
+sort A
+axiom cover : ∃ a : A, ⊤
+
+-- The witness only lives under the existential eliminator.
+theorem diagonal : ∃ x y : A, x = y
+by
+  obtain a h from cover
+  exact witness(a, witness(a, refl))
+end

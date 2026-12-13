@@ -67,9 +67,7 @@ def define(ctx, decl):
     ctx.definitions[ctx.scope.local[name.text].key] = (value, ty, len(params))
 
 
-def compile_module(entry, target=None):
-    scopes = load(entry)
-    root = next(reversed(scopes.values()))
+def prepare(scopes):
     labels, sorts, operations = {}, {}, {}
     spec = {"sorts": [], "operations": operations, "axioms": {}}
     for scope in scopes.values():
@@ -87,7 +85,13 @@ def compile_module(entry, target=None):
             elif decl.kind == "op":
                 operations[key] = ctx.ty(decl.args[1])
 
-    signature = th.Theory(spec)
+    return labels, sorts, spec, th.Theory(spec)
+
+
+def compile_module(entry, target=None):
+    scopes = load(entry)
+    root = next(reversed(scopes.values()))
+    labels, sorts, spec, signature = prepare(scopes)
     facts, definitions, rows, targets = {}, {}, [], {}
     for scope in scopes.values():
         ctx = Context(scope, sorts, signature.ops, tuple(signature.ctx), facts, definitions)

@@ -100,7 +100,7 @@ class Parser:
             result.append(self.ident())
         return tuple(result)
 
-    def parse(self):
+    def parse(self, *, expectations=False):
         self.take("module")
         name = self.ident()
         imports, opened, declarations = [], [], []
@@ -109,10 +109,22 @@ class Parser:
         while self.t.text != "<eof>":
             keyword = self.take()
             kind = keyword.text
-            if kind not in ("sort", "type", "op", "def", "axiom", "lemma", "theorem"):
+            permitted = ("expect",) if expectations else ("lemma", "theorem")
+            if kind not in ("sort", "type", "op", "def", "axiom", *permitted):
                 keyword.fail(f"expected a declaration, found '{kind}'")
             args = [self.ident()]
-            if kind == "def":
+            if kind == "expect":
+                self.take("using")
+                self.take("[")
+                refs = []
+                if not self.eat("]"):
+                    refs.append(self.reference())
+                    while self.eat(","):
+                        refs.append(self.reference())
+                    self.take("]")
+                self.take(":")
+                args.extend((tuple(refs), self.term()))
+            elif kind == "def":
                 params = []
                 while self.eat("("):
                     params.extend(self.parameters())

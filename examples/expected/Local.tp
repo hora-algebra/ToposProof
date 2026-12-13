@@ -1,0 +1,4 @@
+module Local
+sort A
+axiom cover : ∃ t : A, ⊤
+expect diagonal using [cover] : ∃ u : A, ∃ v : A, u = v

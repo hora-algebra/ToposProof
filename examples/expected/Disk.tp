@@ -1,0 +1,18 @@
+module Disk
+import Ring
+open Ring
+
+sort D
+op inc : D → R
+
+axiom monic : ∀ d t, inc(d) = inc(t) ⇒ d = t
+axiom square_zero : ∀ t, mul(inc(t), inc(t)) = zero
+axiom covers : ∀ r, mul(r, r) = zero ⇒ ∃ t, inc(t) = r
+axiom KL :
+  (∀ f : D → R, ∃ a b, ∀ t, f(t) = add(a, mul(inc(t), b))) ∧
+  (∀ a b c e, (∀ t, add(a, mul(inc(t), b)) = add(c, mul(inc(t), e))) ⇒ a = c ∧ b = e)
+
+-- The full ambient theory is fixed above. Only these five axioms may
+-- appear on the hypothesis stack, in the order fixed by the kernel.
+expect KL_cancel using [KL, Ring.add_zero, Ring.add_assoc, Ring.add_neg, Ring.dist] :
+  ∀ r : R, (∀ t : D, mul(inc(t), r) = zero) ⇒ r = zero

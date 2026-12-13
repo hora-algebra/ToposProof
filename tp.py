@@ -22,10 +22,30 @@ def main():
         if name == "check":
             cmd.add_argument("--show", action="store_true", help="print the elaborated statement")
         else:
-            cmd.add_argument("--emit", choices=("core", "theory", "certificate", "wire", "lean"),
+            cmd.add_argument("--emit", choices=("core", "theory", "certificate", "wire", "wire2", "lean"),
                              default="core")
             cmd.add_argument("--namespace", help="Lean output namespace, e.g. SourceDisk")
+    replay = actions.add_parser("verify", help="check TPW/2 against a proof-free declaration")
+    replay.add_argument("input", type=Path, help="TPW/2 binary certificate")
+    replay.add_argument("--expect", required=True, type=Path, help="independent .tp statement")
+    replay.add_argument("--lean", action="store_true", help="emit an exact Lean replay")
+    replay.add_argument("--namespace", help="Lean namespace for --lean")
     args = parser.parse_args()
+    if args.action == "verify":
+        import wire2
+        from frontend.expectation import read
+        if not args.lean and args.namespace is not None:
+            parser.error("--namespace requires --lean")
+        expected, labels = read(args.expect)
+        data = args.input.read_bytes()
+        if args.lean:
+            name = args.namespace if args.namespace is not None else "ExpectedProof"
+            print(wire2.lean(data, expected, name), end="")
+        else:
+            wire2.verify(data, expected)
+            print("accepted", labels[expected.target])
+            print("axioms", ", ".join(labels[k] for k in expected.used) or "none")
+        return
     if args.action == "build" and args.namespace is not None and args.emit != "lean":
         parser.error("--namespace requires --emit lean")
     result = compile_module(args.file, args.target)
@@ -35,6 +55,9 @@ def main():
         if args.show:
             ctx = Context(None, {}, result.theory.ops, tuple(result.theory.ctx), {})
             print(render(result.report["goal"], ctx))
+    elif args.emit == "wire2":
+        import wire2
+        sys.stdout.buffer.write(wire2.build(result))
     elif args.emit == "wire":
         sys.stdout.buffer.write(result.binary())
     elif args.emit == "lean":

@@ -69,8 +69,13 @@ def from_core(core):
 
 
 def encode(packet, sorts):
+    return MAGIC + bytes(body_tokens(packet, sorts))
+
+
+def body_tokens(packet, sorts):
+    """Common typed body. Each wire version frames the numbers separately."""
     packet.validate()
-    out = bytearray(MAGIC)
+    out = []
 
     def ty(a):
         if a == "One":
@@ -115,23 +120,29 @@ def encode(packet, sorts):
         term(p)
     term(packet.goal)
     proof(packet.proof)
-    return bytes(out)
+    return out
 
 
 def decode(data):
     tp.require(type(data) is bytes and data.startswith(MAGIC), "TPW/1 header")
-    it = iter(data[len(MAGIC):])
+    return read_body(data[len(MAGIC):])
+
+
+def read_body(tokens, sorts=None):
+    it = iter(tokens)
 
     def byte():
         b = next(it, None)
         tp.require(b is not None, "truncated packet")
+        tp.require(type(b) is int and b >= 0, "invalid token")
         return b
 
     def ty():
         tag = byte()
         tp.require(tag < 5, "type opcode")
         if tag == 0:
-            return ["atom", "s" + str(byte())]
+            i = byte()
+            return ["atom", "s" + str(i) if sorts is None else tp.index(i, sorts)]
         if tag < 3:
             return "One" if tag == 1 else tp.PROP
         return ["prod" if tag == 3 else "arr", ty(), ty()]

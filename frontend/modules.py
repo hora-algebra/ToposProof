@@ -69,7 +69,7 @@ class Scope:
         return symbol
 
 
-def load(entry):
+def load(entry, *, expectations=False):
     """Read files only. No Python module import or execution is performed."""
     entry = Path(entry).absolute()
     root = entry.parent.resolve()
@@ -87,7 +87,7 @@ def load(entry):
             text = path.read_text(encoding="utf8")
         except (OSError, UnicodeError) as error:
             via.fail(f"could not read '{path.name}' ({error})")
-        module = Parser(path, text).parse()
+        module = Parser(path, text).parse(expectations=expectations)
         if module.name.text != key:
             module.name.fail(f"expected module '{key}' to match the file name")
         active.append(key)
