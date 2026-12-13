@@ -70,7 +70,7 @@ end ToposProof.Gravity.Dilation.Applied
 
 
 def apply_checked(tmp, paths):
-    audit = run(tmp, "FlatApplied", application(geometry.checked("FlatFamily")), paths)
+    audit = run(tmp, "FlatApplied", application(geometry.checked("FlatFamily")), paths, save=True)
     for name in RESULTS:
         if "ToposProof.Gravity.Dilation.Applied." + name not in audit:
             raise ValueError("missing result " + name)

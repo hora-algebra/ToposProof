@@ -103,7 +103,7 @@ end ToposProof.Gravity.ChartProblem.Applied
 
 def apply_checked(tmp, paths):
     p = geometry.checked("Families")
-    audit = run(tmp, "FamiliesApplied", application(p), paths)
+    audit = run(tmp, "FamiliesApplied", application(p), paths, save=True)
     for name in RESULTS:
         if "ToposProof.Gravity.ChartProblem.Applied." + name not in audit:
             raise ValueError("missing result " + name)
@@ -117,13 +117,15 @@ def main():
                         help="Also replay the two vacuum families and their explicit isometry.")
     parser.add_argument("--with-overlap", action="store_true",
                         help="Also check the residual transformation on compatible charts.")
+    parser.add_argument("--with-relative", action="store_true",
+                        help="Also check the family comparison, including the flat application.")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="toposproof-families-") as dest:
         tmp = Path(dest)
         verify([*geometry.TRACKS, "comparison"], tmp, args.jobs)
         paths = dependency_paths(ROOT / ".lake/packages")
         consumers = {}
-        if args.with_flat:
+        if args.with_flat or args.with_relative:
             from gravity import flat_replay
             consumers["FlatFamily"] = flat_replay.apply_checked
         if args.with_overlap:
@@ -132,6 +134,9 @@ def main():
         consumers["Families"] = apply_checked
         geometry.replay(tmp, paths, list(consumers), packed=True, budget=32000,
                         share=len(consumers) > 1, consumers=consumers)
+        if args.with_relative:
+            from comparison import relative_replay
+            relative_replay.apply_checked(tmp, paths)
 
 
 if __name__ == "__main__":
