@@ -275,3 +275,31 @@ class Differential(unittest.TestCase):
         p[2][2] = p[2][2][2]
         with self.assertRaises(ValueError):
             link.plan(theory, src, ["linear_differential"])
+
+
+class CommutingDerivatives(unittest.TestCase):
+    def test_second_order(self):
+        from developments import partial as p
+        from prooflib import app, eq, forall, imp
+        theory, src = th.Theory(p.signature()), p.book()
+        rows = [th.compiled_row(theory, r) for r in src["theorems"]]
+        deps, edges = th.examine(theory, rows)
+        self.assertIn("describe", deps["coordinate_operator"])
+        self.assertNotIn("describe", deps["partial_commutes"])
+        self.assertNotIn("square_zero", deps["partial_commutes"])
+        self.assertIn("square_zero", deps["partial_product"])
+        self.assertEqual(set(edges["partial_commutes"]),
+                         {"advance_commutes", "cell_unique", "partial_cell"})
+        self.assertEqual(len(checked("Partial").steps), 46)
+        result = next(x for x in src["theorems"] if x["name"] == "partial_commutes")
+        L, f, u, v = "L", "f", "u", "v"
+        lhs = app(L, u, app(L, v, f))
+        rhs = app(L, v, app(L, u, f))
+        self.assertEqual(result["goal"], forall([(L, p.DIFF)], imp(p.expansion(L),
+            forall([(f, p.COV), *p.vector_vars(u, v)], eq(lhs, rhs)))))
+        # The same proof cannot compare a mixed derivative with a repeated one.
+        rhs[2] = app(L, v, f)
+        result["goal"] = forall([(L, p.DIFF)], imp(p.expansion(L),
+            forall([(f, p.COV), *p.vector_vars(u, v)], eq(lhs, rhs))))
+        with self.assertRaises(ValueError):
+            link.plan(theory, src, ["partial_commutes"])
