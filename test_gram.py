@@ -98,3 +98,38 @@ class IsometryFromComponents(unittest.TestCase):
         row["goal"] = forall(p.GEOMETRY, law)
         with self.assertRaises(ValueError):
             link.plan(t, rows, ["coordinate_parallel"])
+
+
+class IntrinsicConnection(unittest.TestCase):
+    def test_intrinsic_characterization(self):
+        from developments import metric_field as m
+        from developments.bianchi import torsion_field
+        from developments.connection import field_bilinear
+        from developments.holonomy import parallel
+        from wire import matching_descriptions, decode
+        plan = checked("MetricField")
+        self.assertEqual(len(plan.steps), 129)
+        names = {p.name for p in plan.steps}
+        self.assertTrue({"levi_civita_field", "lc_parallel", "parallel_lc",
+                         "metric_coefficients", "field_torsion", "coordinate_parallel",
+                         "recover_variation", "recover_lowered"} <= names)
+        # Description is for two functional relations. Neither premise asserts metricity.
+        schemas = {key: decode(p.data).premises[p.inputs.index(key)]
+                   for p in plan.steps for key in p.inputs if key.startswith("describe")}
+        self.assertEqual(set(schemas), {"describe", "describe_connection"})
+        self.assertEqual(len(matching_descriptions(list(schemas.values()))), 2)
+        t, src = th.Theory(m.signature()), m.book()
+        s, e, a, F, K = "s", "e", "g", "F", "K"
+        B = m.metric(s, a)
+        def intrinsic(G):
+            return ["conj", field_bilinear(G), ["conj", torsion_field(G), parallel(B, G)]]
+        only = forall([(K, m.FIELD)], imp(intrinsic(K), eq(K, F)))
+        unique = exists(F, m.FIELD, ["conj", intrinsic(F), only])
+        goal = forall(m.CHART, imp(g.linear(s), imp(g.standard(s, e),
+            imp(m.perfect_field(s, a), unique))))
+        row = src["theorems"][-1]
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(goal, t.ops))
+        # A merely symmetric, degenerate matrix cannot force a unique field.
+        row["goal"] = forall(m.CHART, imp(g.linear(s), imp(g.standard(s, e), unique)))
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["metric_levi_civita"])
