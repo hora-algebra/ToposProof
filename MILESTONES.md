@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 4 of 12 milestones accepted. Core 38/50, gravitation 3/25, representation theory 0/25.
+**13 December 2026** — 5 of 12 milestones accepted. Core 46/50, gravitation 3/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -60,11 +60,11 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 Test the path from the same serialized certificate to the interpreted theorem. Each host must validate decoding, the derivation and the link to its semantic conclusion. Include one extended theory, a bad encoding and an interpretation missing an axiom. A host may use its own verified semantics. P4 earns no points here by itself.
 
-[Lean replay record](docs/wire.md#replay-record-for-p4-and-the-lean-part-of-p5)
+[Three-host replay and scope](docs/portable.md) · [Lean replay record](docs/wire.md#replay-record-for-p4-and-the-lean-part-of-p5)
 
 - [x] **4** Lean replay and rejection tests.
-- [ ] **4** Agda replay and rejection tests.
-- [ ] **4** Rocq replay and rejection tests.
+- [x] **4** Agda replay and rejection tests.
+- [x] **4** Rocq replay and rejection tests.
 
 ### P6
 
