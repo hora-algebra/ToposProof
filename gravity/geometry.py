@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, families, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, patch, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, families, flat_family, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, patch, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "FlatFamily": (
+        flat_family,
+        ("coordinate_system", "observed_vacuum"),
+        "ba7a4f4221c7e8e6f0ba1a9ecf9f16cb3307885a4785bb5444a2bb14cad1acd8",
+    ),
     "Families": (
         families,
         ("determined_auxiliary",),

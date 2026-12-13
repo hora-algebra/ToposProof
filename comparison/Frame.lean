@@ -18,8 +18,8 @@ theorem sum_four (v : Hom X V) (x : X.space.obj A) :
   rw [← four_eq_sum]
   exact plusFour_apply _ _
 
-theorem standard_frame (laws : Certified) (X : Sheaf) : standard X := by
-  apply CoordinateSystem.applyTo (fixed X 0) (fixed X 1) (fixed X 2) (fixed X 3) _ _ laws.coordinate_system
+theorem standard_from (law : Law I CoordinateSystem.goal) (X : Sheaf) : standard X := by
+  apply CoordinateSystem.applyTo (fixed X 0) (fixed X 1) (fixed X 2) (fixed X 3) _ _ law
   · unfold Axes.valid Axes.term
     rw [and_eval]
     constructor
@@ -51,6 +51,10 @@ theorem standard_frame (laws : Certified) (X : Sheaf) : standard X := by
     intro A x
     exact sum_four v x
 
+theorem standard_frame (laws : Certified) (X : Sheaf) : standard X :=
+  standard_from laws.coordinate_system X
+
+#print axioms standard_from
 #print axioms standard_frame
 end
 end ToposProof.Gravity.Jet

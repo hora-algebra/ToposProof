@@ -45,8 +45,13 @@ def chart_laws(s, e, g, aux):
 def full(s, e, data, state, aux):
     cosmological, coupling, source = unpack(data, 3)
     metric, velocity = unpack(state, 2)
-    pairing, _, _, ricci, scalar = unpack(aux, len(STAGES))
-    laws = conjunction(chart_laws(s, e, metric, aux))
+    return expanded(s, e, cosmological, coupling, source, metric, velocity,
+                    *unpack(aux, len(STAGES)))
+
+
+def expanded(s, e, cosmological, coupling, source, metric, velocity,
+             pairing, connection, curvature, ricci, scalar):
+    laws = conjunction(stage.geometry(s, e, metric, pairing, connection, curvature, ricci, scalar))
     causal = forall([("x", V)], ["conj", lorentz(app(pairing, "x")),
                                   observer(app(pairing, "x"), app(velocity, "x"))])
     equation = field(pairing, ricci, scalar, cosmological, coupling, source)
