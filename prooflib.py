@@ -113,6 +113,24 @@ class Fact:
             f = Fact(imp(h, f.goal), ["intro", f.proof])
         return f
 
+    def first(self):
+        if self.goal[0] != "conj":
+            raise ValueError("not a conjunction")
+        return Fact(self.goal[1], ["first", self.goal[2], self.proof])
+
+    def second(self):
+        if self.goal[0] != "conj":
+            raise ValueError("not a conjunction")
+        return Fact(self.goal[2], ["second", self.goal[1], self.proof])
+
+    def both(self, other):
+        return Fact(["conj", self.goal, other.goal], ["both", self.proof, other.proof])
+
+    def unpack(self, var, conclusion):
+        if self.goal[0] != "ex":
+            raise ValueError("not an existential")
+        return Fact(conclusion.goal, ["unpack", self.goal, self.proof, [var, conclusion.proof]])
+
     def transport(self, body, fact):
         if self.goal[0] != "eq":
             raise ValueError("transport needs an equality")
@@ -151,3 +169,27 @@ def use(name, goal):
 
 def hyp(i, goal):
     return Fact(goal, ["hyp", i])
+
+def witness(goal, x, fact):
+    return Fact(goal, ["witness", x, fact.proof])
+
+
+class Book:
+    """Keep derived statements distinct from the explicitly supplied axioms."""
+    def __init__(self, axioms):
+        self.refs = {k: use(k, goal) for k, goal in axioms.items()}
+        self.rows = []
+
+    def add(self, name, fact):
+        if name in self.refs:
+            raise ValueError("duplicate name")
+        self.rows.append(fact.row(name))
+        ref = use(name, fact.goal)
+        self.refs[name] = ref
+        return ref
+
+    def __getitem__(self, key):
+        return self.refs[key]
+
+    def source(self):
+        return {"theorems": self.rows}
