@@ -6,7 +6,7 @@
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
-**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/1](docs/wire.md) carries checked proofs into Lean. [Agda and Rocq](docs/portable.md) check the same two binaries for a predicative fragment.
+**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/1](docs/wire.md) carries checked proofs into Lean. [Agda and Rocq](docs/portable.md) check the same three binaries for a predicative fragment.
 
 ## Run a proof
 
@@ -24,7 +24,7 @@ Two [worked examples](docs/p3.md) use the new theory layer. Translate the image 
 
 To check the Lean backend, run `python3 -B metatheory/check.py` with Lean 4.37.0-rc1. It reconstructs derivations from octets and derives [two categorical theorems](metatheory/Readback.lean), including KL cancellation with arbitrary changes of stage.
 
-## What would one proof buy us?
+## One proof in several models
 
 Take a linear map $e:V\to V$ with $e^2=e$. Every vector has a canonical decomposition
 
@@ -32,7 +32,7 @@ $$
 v=(v-ev)+ev,\qquad V\cong\ker e\oplus\operatorname{im}e.
 $$
 
-In sets this splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. The proof never chooses a basis. The [first experiments](MILESTONES.md#first-experiments) also test what goes wrong when a proof silently assumes that a local choice can be made globally.
+In sets this splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. [The internal proof](docs/linear.md) never chooses a basis. All three hosts recheck its additive inverse laws. The [first experiments](MILESTONES.md#first-experiments) also test what goes wrong when a proof silently assumes that a local choice can be made globally.
 
 ## How a proof should travel
 
@@ -58,7 +58,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
-| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 0 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
+| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 4 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
@@ -92,7 +92,7 @@ python3 check.py --jobs 3
 
 ## 日本語
 
-ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ二つの証明書](docs/portable.md)を検査しています。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
+ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

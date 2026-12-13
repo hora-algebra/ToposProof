@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 6 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 0/25.
+**13 December 2026** — 6 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 4/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -107,7 +107,9 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **A · Internal linear algebra · 10 points** — P3
 
-- [ ] **4** Declare the field axioms precisely, build vector spaces, kernels and images, and prove the idempotent splitting below without choosing a basis.
+[Internal splitting proof and replay](docs/linear.md)
+
+- [x] **4** Declare the field axioms precisely, build vector spaces, kernels and images, and prove the idempotent splitting below without choosing a basis.
 - [ ] **3** Prove the equivalence between a retraction of a subspace inclusion and a direct complement, internally and in context.
 - [ ] **3** Audit the principles used in a basis or complete reducibility argument with explicit finiteness hypotheses. Identify a step that fails under weaker assumptions and supply a formal countermodel or reverse implication.
 
