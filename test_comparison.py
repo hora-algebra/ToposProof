@@ -45,3 +45,26 @@ class Residual(unittest.TestCase):
         row["goal"] = statement(add(ricci, mul(add(cosmological, mul(HALF, scalar)), metric)))
         with self.assertRaises(ValueError):
             link.plan(t, src, ["residual_iff"])
+
+
+class Coordinates(unittest.TestCase):
+    def test_generated_terms(self):
+        from comparison import coordinates as c
+        root = Path(__file__).resolve().parent
+        self.assertEqual(c.render(), (root / "comparison/CoordinateSyntax.lean").read_text())
+        specs = {name: (p, s) for name, p, s in c.operations()}
+        self.assertEqual(set(specs), {"addFour", "matrix", "pair", "gamma", "extend",
+                                     "curve", "ric", "scalar", "value"})
+        t = theory.Theory(c.koszul.signature())
+        params, _ = specs["matrix"]
+        # The matrix acts on a column. Keep both directions of each index
+        # independent so the test detects an accidental transpose.
+        i, j, v = "i", "j", "v"
+        body = lam(v, c.koszul.V, lam(i, c.koszul.J, app("s",
+            lam(j, c.koszul.J, mul(app("g", i, j), app(v, j))))))
+        self.assertEqual(c.typed(t, params, body), c.typed(t, *specs["matrix"]))
+        with self.assertRaises(ValueError):
+            c.typed(t, params[1:], body)
+        wrong = lam(v, c.koszul.V, lam(i, c.koszul.J, app("s",
+            lam(j, c.koszul.J, mul(app("g", j, i), app(v, j))))))
+        self.assertNotEqual(c.typed(t, params, wrong), c.typed(t, *specs["matrix"]))
