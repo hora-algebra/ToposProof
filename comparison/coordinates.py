@@ -8,7 +8,7 @@ if __name__ == "__main__":
 
 from developments import contraction, einstein, extension, four, koszul, metric, tensorial
 from developments.koszul import CONNECTION, DUALITY, GRAM, JET, slots
-from developments.patch import TABLE, rates
+from developments.patch import TABLE, nearby, rates
 from developments.metric import PAIR, SUM
 from developments.ring import vars_r
 from developments.summation import LABELS
@@ -28,6 +28,7 @@ def operations():
     yield "gamma", (("h", DUALITY), ("dg", JET)), koszul.christoffel("h", "dg")
     yield "extend", (s, ("C", CONNECTION)), extension.extension("s", "C")
     yield "rates", (s, ("dC", TABLE)), rates("s", "dC")
+    yield "edge", (("G", GAMMA), ("P", RATE)), nearby("G", "P")
     yield "curve", (("G", GAMMA), ("P", RATE)), tensorial.computed("G", "P")
     yield "ric", (s, e, ("C", RATE)), contraction.ricci("s", "e", q, "C")
     yield "scalar", (s, e, ("h", DUALITY), ("T", PAIR)), contraction.scalar("s", "e", q, "h", "T")

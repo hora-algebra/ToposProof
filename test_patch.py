@@ -1,7 +1,9 @@
 """Keep the jet calculations tied to the checked transport law."""
 from functools import lru_cache
+from pathlib import Path
 import unittest
 
+from comparison import jet
 from developments import patch as p
 from gravity.geometry import checked
 from prooflib import eq
@@ -24,6 +26,10 @@ class JetProof(unittest.TestCase):
         self.assertTrue({"christoffel_unique", "extension_law", "rates_trilinear",
             "square_transport", "mixed_unique", "observation_unique", "frame_transpose",
             "ricci_forced", "scalar_forced"} <= {r.name for r in bundle.steps})
+
+    def test_open_formulas(self):
+        root = Path(__file__).resolve().parent
+        self.assertEqual(jet.render(patch_plan()), (root / "comparison/JetSyntax.lean").read_text())
 
     def test_conclusions(self):
         t = theory.Theory(p.signature())

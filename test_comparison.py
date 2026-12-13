@@ -57,7 +57,7 @@ class Coordinates(unittest.TestCase):
         self.assertEqual(c.render(), (root / "comparison/CoordinateSyntax.lean").read_text())
         specs = {name: (p, s) for name, p, s in c.operations()}
         self.assertEqual(set(specs), {"addFour", "matrix", "pair", "gamma", "extend",
-                                     "rates", "curve", "ric", "scalar", "value"})
+                                     "rates", "edge", "curve", "ric", "scalar", "value"})
         t = theory.Theory(c.koszul.signature())
         params, _ = specs["matrix"]
         # The matrix acts on a column. Keep both directions of each index
