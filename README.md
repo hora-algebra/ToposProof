@@ -64,6 +64,10 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 
 ## Milestones
 
+**[Second programme](NEXT.md)** · [Open GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones) · [Completed first programme](MILESTONES.md)
+
+The next tests cover an editable proof language and cross-host verification (P7–P10), [families of spacetimes](NEXT.md#general-relativity) (G4–G6), and [finite representation type](NEXT.md#representation-theory) (R4–R6). The table below records the first programme.
+
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
@@ -114,7 +118,7 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 [滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。
 
-初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
+[第2期の10項目](NEXT.md)は、実用言語と検証系、パラメータ付きの時空の解、表現の局所同型と有限表現型を別々に追跡します。初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

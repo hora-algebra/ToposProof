@@ -1,6 +1,6 @@
 # ToposProof milestones
 
-[Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
+[Overview](README.md) · [Second programme](NEXT.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
 **13 December 2026** — 12 of 12 initial milestones accepted. Core 50/50, gravitation 25/25, representation theory 25/25. **Initial programme 100/100.** See [continuing work](#beyond-the-first-release) for the open research questions.
 
@@ -143,6 +143,8 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 4. **The quiver test.** In vertexwise finite dimension, recover exactly three indecomposables for one arrow, represented by $k\to0$, $0\to k$ and $k\xrightarrow{1}k$. For two parallel arrows prove that $(1,\lambda)$ gives pairwise non-isomorphic indecomposables as $\lambda$ varies in $\mathbb C$.
 
 ## Beyond the first release
+
+[The second programme](NEXT.md) gives the next ten milestones and their independent acceptance tests.
 
 **GR.** Represent solution families in arbitrary contexts. Internalize variational calculus and matter, then pursue exact solutions, observables, weak fields, causal structure and the Einstein initial value problem. The [GR research map](ROADMAP.md) records the existing comparison results and outstanding physics.
 
