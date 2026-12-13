@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT))
 from metatheory.check import build
 from representation.signature import generate
 
-MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "ScalarLine")
+MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "ScalarLine",
+           "LineFailure", "Parallel")
 
 
 def dependencies():
