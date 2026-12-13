@@ -45,3 +45,45 @@ class AlgebraicBianchi(unittest.TestCase):
         e, f, g = (1, 0, 0), (0, 1, 0), (0, 0, 1)
         self.assertNotEqual(gamma(e, f), gamma(f, e))
         self.assertEqual(tuple(map(sum, zip(R(e, f, g), R(f, g, e), R(g, e, f)))), e)
+
+
+class DifferentialBianchi(unittest.TestCase):
+    def test_second_jet(self):
+        from developments import second as s
+        t, src = th.Theory(s.signature()), s.book()
+        p = checked("Second")
+        self.assertEqual(len(p.steps), 42)
+        self.assertEqual(set(p.axioms),
+                         {"add_assoc", "add_comm", "add_neg", "add_zero",
+                          "dist", "mul_comm", "mul_one"})
+        k, a, u, r, j = "k", "a", "b", "r", "j"
+        G, P, C, Z, Y, T = "G", "P", "C", "Z", "Y", "T"
+        val = lambda x, y, z: app(T, x, y, z, r, j)
+        cycle = forall(s.ARGS, eq(b.add(b.add(val(k, a, u), val(a, u, k)), val(u, k, a)), b.O))
+        conditions = [s.torsion_free(G), s.second_symmetric(Z), s.multilinear(G, 2),
+                      s.formula(G, P, C), s.derivative(G, P, Z, Y), s.covariant(G, C, Y, T)]
+
+        def target(assumptions):
+            result = cycle
+            for h in reversed(assumptions):
+                result = imp(h, result)
+            return forall(s.ALL, result)
+        row = src["theorems"][-1]
+        self.assertEqual(row["name"], "second_bianchi")
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(target(conditions), t.ops))
+        # Drop symmetry of second derivatives.
+        row["goal"] = target(conditions[:1] + conditions[2:])
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["second_bianchi"])
+
+    def test_noncommuting_formal_derivatives(self):
+        # G=P=0 at the origin, so ∇R is the alternation of Z. Although Z
+        # is symmetric in the two connection arguments, its first two
+        # arguments do not commute. The cyclic sum then need not vanish.
+        def z(k, a, b, r):
+            return k[0] * a[1] * b[2] * r[2]
+
+        def t(k, a, b, r):
+            return z(k, a, b, r) - z(k, b, a, r)
+        e, f, g = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+        self.assertEqual(t(e, f, g, g) + t(f, g, e, g) + t(g, e, f, g), 1)
