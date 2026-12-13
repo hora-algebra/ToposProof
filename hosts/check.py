@@ -10,8 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def prepare(host, extension, dest):
-    for source in sorted((ROOT / "hosts" / host).glob("*." + extension)):
-        shutil.copyfile(source, dest / source.name)
+    base = ROOT / "hosts" / host
+    for source in sorted(base.rglob("*." + extension)):
+        target = dest / source.relative_to(base)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
     for name in ("Image", "KL", "Split"):
         mod = "Wire" + name
         wire = ROOT / "certificates" / (name.lower() + ".tpw")
@@ -26,8 +29,9 @@ def prepare(host, extension, dest):
 def agda(dest):
     prepare("agda", "agda", dest)
     subprocess.run(["agda", "--version"], cwd=dest, check=True)
-    subprocess.run(["agda", "--safe", "--without-K", "--no-libraries", "-W", "error",
-                    "-i", ".", "Examples.agda"], cwd=dest, check=True)
+    for source in ("Examples.agda", "Topos/Existence.agda"):
+        subprocess.run(["agda", "--safe", "--without-K", "--no-libraries", "-W", "error",
+                        "-i", ".", source], cwd=dest, check=True)
 
 
 def rocq(dest):
