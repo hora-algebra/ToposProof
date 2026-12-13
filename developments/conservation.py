@@ -2,9 +2,9 @@
 import argparse
 import json
 
-from prooflib import Book, app, beta, eq, exists, forall, hyp, imp, lam, subst
+from prooflib import Book, app, assumptions, beta, eq, exists, forall, hyp, imp, lam, subst
 from . import einstein as en
-from .balance import assumptions, balance
+from .balance import balance
 from .contracted import BASIS_PAIR, PAIR_RATE, divergence, dual
 from .einstein import FIELD_DATA, einstein, value
 from .holonomy import PAIRING, parallel

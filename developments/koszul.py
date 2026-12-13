@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import (Book, Fact, app, arr, atom, beta, eq, exists, forall, hyp,
+from prooflib import (Book, Fact, app, arr, atom, beta, binder, eq, exists, forall, hyp,
                       lam, witness)
 from .ring import I, R, add, mul, neg, prove_arithmetic, prove_ring, vars_r
 from .sdg import D, affine, prove_kl, sdg
@@ -128,7 +128,8 @@ def christoffel(sharp, dg):
 
 def mutual(flat, sharp):
     def left_inverse(f, g):
-        return forall([("v", V)], eq(app(f, app(g, "v")), "v"))
+        v = binder("v", f, g)
+        return forall([(v, V)], eq(app(f, app(g, v)), v))
     return ["conj", left_inverse(flat, sharp), left_inverse(sharp, flat)]
 
 

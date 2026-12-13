@@ -2,9 +2,9 @@
 import argparse
 import json
 
-from prooflib import Book, app, exists, hyp, subst, witness
+from prooflib import Book, app, assumptions, exists, hyp, subst, witness
 from . import balance as geo, conservation as source
-from .balance import POINT, VALUES, assumptions, geometry
+from .balance import POINT, VALUES, geometry
 from .conservation import field, stationary, unit, vanishes
 from .contracted import PAIR_RATE
 from .holonomy import PAIRING

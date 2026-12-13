@@ -65,6 +65,14 @@ def binder(preferred, *parameters):
     return fresh(*parameters) if any(preferred in free(p) for p in parameters) else preferred
 
 
+def binders(names, *parameters):
+    """Allocate a list of distinct local names disjoint from free parameters."""
+    result = []
+    for name in names:
+        result.append(binder(name, *parameters, *result))
+    return tuple(result)
+
+
 def subst(t, x, v):
     """Simple named substitution for writing source terms, with alpha-renaming."""
     if type(t) is str:
@@ -174,6 +182,12 @@ def use(name, goal):
 
 def hyp(i, goal):
     return Fact(goal, ["hyp", i])
+
+
+def assumptions(laws, depth=0):
+    """Reference a sequence of local premises after extra binders in the proof."""
+    return [hyp(len(laws)-j-1+depth, h) for j, h in enumerate(laws)]
+
 
 def witness(goal, x, fact):
     return Fact(goal, ["witness", x, fact.proof])

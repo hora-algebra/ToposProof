@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, arr, eq, exists, forall, hyp, imp, lam
+from prooflib import Book, app, arr, binder, binders, eq, exists, forall, hyp, imp, lam
 from .fans import conjunction
 from .koszul import (GRAM, J, JET, V, VARIATION, develop as calculus,
                      ext, mutual, signature, slots, symmetric_variation,
@@ -20,23 +20,27 @@ def vector_vars(*ns):
 
 def matrix_product(total, g):
     # The same expression interprets lowering by g and raising by its inverse.
-    return lam("v", V, lam("a", J, app(total, lam("b", J, mul(
-        app(g, "a", "b"), app("v", "b"))))))
+    v, a, b = binders(("v", "a", "b"), total, g)
+    return lam(v, V, lam(a, J, app(total, lam(b, J, mul(
+        app(g, a, b), app(v, b))))))
 
 
 def symmetric(g):
-    return forall(slots("a", "b"), eq(app(g, "a", "b"), app(g, "b", "a")))
+    a, b = binders(("a", "b"), g)
+    return forall(slots(a, b), eq(app(g, a, b), app(g, b, a)))
 
 
 def perfect(total, g):
+    h = binder("h", total, g)
     flat = matrix_product(total, g)
-    inverse = ["conj", symmetric("h"), mutual(flat, matrix_product(total, "h"))]
-    return ["conj", symmetric(g), exists("h", GRAM, inverse)]
+    inverse = ["conj", symmetric(h), mutual(flat, matrix_product(total, h))]
+    return ["conj", symmetric(g), exists(h, GRAM, inverse)]
 
 
 def pairing(total, g):
-    return lam("x", V, lam("y", V, app(total, lam("a", J, mul(
-        app("x", "a"), app(matrix_product(total, g), "y", "a"))))))
+    x, y, a = binders(("x", "y", "a"), total, g)
+    return lam(x, V, lam(y, V, app(total, lam(a, J, mul(
+        app(x, a), app(matrix_product(total, g), y, a))))))
 
 
 def four(a, b, c, d):

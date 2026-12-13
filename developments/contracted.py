@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, arr, beta, eq, forall, hyp, lam
+from prooflib import Book, app, arr, beta, binders, eq, forall, hyp, lam
 from . import algebra, vectors
 from .contraction import ricci_operator
 from .holonomy import metric_skew
@@ -21,7 +21,7 @@ POINT = (*FRAME, ("B", PAIR), ("T", RATE2), ("Q", PAIR_RATE))
 
 
 def dual(B, f, q):
-    j, v = "j", "v"
+    j, v = binders(("j", "v"), B, f, q)
     return forall([(j, J), (v, V)], ["conj",
         eq(app(B, app(f, j), v), app(q, j, v)), eq(app(B, v, app(f, j)), app(q, j, v))])
 

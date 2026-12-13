@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import Book, app, eq, forall, hyp, subst
+from prooflib import Book, app, assumptions, eq, forall, hyp, subst
 from . import adjoint, contracted as ct, identities, observed, trace_field as tf
 from .adjoint import transported, trilinear
 from .bianchi import torsion_field
@@ -39,10 +39,6 @@ def balance(s, e, f, z, x, U):
     div = divergence(s, e, f, U, k)
     return forall([(k, V), (d, D)], eq(
         app(z, advance(x, d, k)), affine(app(z, x), add(div, div), d)))
-
-
-def assumptions(laws, depth=0):
-    return [hyp(len(laws)-j-1+depth, h) for j, h in enumerate(laws)]
 
 
 def prove_tensor(bk):
