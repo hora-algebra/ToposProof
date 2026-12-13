@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, sections, stress, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Sections": (
+        sections,
+        ("unique_ricci_field", "bilinear_ricci", "unique_scalar_value", "scalar_pointwise", "unique_scalar_field"),
+        "2b286d706144b6dd2ac0cd990b00f5809d21aeb1ac80bc5211e769d8d76035d8",
+    ),
     "Lorentz": (
         lorentz,
         ("reflection_lower", "reflection_involutive", "reflection_perfect", "lorentz_standard_frame", "minkowski_metric", "lorentz_from_four"),
