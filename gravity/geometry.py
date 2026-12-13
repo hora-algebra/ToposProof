@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, gram, holonomy, identities, jets, levi, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, metric_field, moving, observed, parallel, partial, preservation, rates, ricci, second, stress, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Four": (
+        four,
+        ("four_kronecker", "four_reconstruction", "four_standard", "coordinate_system", "standard_basis", "frame_from_four"),
+        "740b32069627015b047b033e0e42a4e97f439a475065c19449bdbda650ba8897",
+    ),
     "MetricField": (
         metric_field,
         ("lc_parallel", "lc_compatible", "parallel_lc", "intrinsic_levi_civita", "metric_levi_civita"),
@@ -196,6 +201,13 @@ BOOKS = {
 }
 
 
+# Extra readouts consume the exact implication exported by a book.
+SPECIALIZATIONS = {
+    "Four": ("Four", "standard_frame", "Four.hasSystem",
+             "Four.system (frame_from_four Four.I)"),
+}
+
+
 def checked(name):
     author, targets, digest = BOOKS[name]
     theory = th.Theory(author.signature())
@@ -227,8 +239,18 @@ theorem {k} : Koszul.Law I {module}.goal_{k} :=
   {module}.interpreted_{k} (inputs I)
 
 #print axioms {k}""" for k in bundle.targets)
+    header = ""
+    if name in SPECIALIZATIONS:
+        support, theorem, formula, proof = SPECIALIZATIONS[name]
+        header = f"import gravity.{support}\n"
+        goals += f"""
+theorem {theorem} : Koszul.Law Four.I {formula} :=
+  {proof}
+
+#print axioms {theorem}
+"""
     return f"""import gravity.Koszul
-import {module}
+{header}import {module}
 
 namespace ToposProof.Gravity.{name}Replay
 open Base Model Koszul
@@ -274,6 +296,11 @@ def replay(tmp, paths, names, *, packed=False, budget=48000, share=False):
                     f"ToposProof.Gravity.{name}Replay.{goal}" not in smooth):
                 raise ValueError("missing audit " + goal)
             print("PASS", goal, flush=True)
+        if name in SPECIALIZATIONS:
+            extra = SPECIALIZATIONS[name][1]
+            if f"ToposProof.Gravity.{name}Replay.{extra}" not in smooth:
+                raise ValueError("missing concrete audit " + extra)
+            print("PASS", extra, flush=True)
         if share:
             previous.append((module, bundle))
 
