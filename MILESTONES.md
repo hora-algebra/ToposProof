@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 7 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 13/25.
+**13 December 2026** — 8 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 17/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -117,10 +117,10 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **B · Models for representations · 7 points** — R1 core results, P4 and one P5 host
 
-[Models, naturality and the one-arrow counterexample](docs/representations.md)
+[Models, the one-arrow counterexample and the integer shear](docs/representations.md)
 
 - [x] **3** Interpret the same constructive splitting certificate in sets, group actions and presheaves on a quiver's path category. Check the constant field, restrictions and naturality of maps.
-- [ ] **4** Verify the integer-action example below. Distinguish an internal existential assertion, a chosen underlying complement and a global equivariant splitting.
+- [x] **4** Verify the integer-action example below. Distinguish an internal existential assertion, a chosen underlying complement and a global equivariant splitting.
 
 ### R3
 

@@ -89,3 +89,64 @@ sources into a fresh directory. It trusts the installed binaries and
 compiled mathlib dependencies. The printed Lean axiom reports use
 `propext`, `Classical.choice`, `Quot.sound`. This interpretation in
 Lean leaves the [object assumptions](linear.md) unchanged.
+
+## A projection that exists internally
+
+R2, second test · 4 points at [61b7993](https://github.com/hora-algebra/ToposProof/tree/61b7993b5e1bdb035ff1f5791c9f7e4a82d5df84).
+
+Let $n\in\mathbb Z$ act on $V=\mathbb C^2$ by
+$T_n(x,y)=(x+ny,y)$. Take $P$ to be the first axis. There are three
+different witness questions.
+
+| Question | Result | Lean evidence |
+|---|---|---|
+| Is there a complement as an ordinary complex vector space? | Yes. Take the second axis. | [underlying](../representation/ShearExact.lean) |
+| Does the internal formula asserting a linear projection onto $P$ hold? | Yes, and the R1 proof then supplies internal existence of a direct complement. | [local_retraction and fromCriterion](../representation/ShearInternal.lean) and the replay below |
+| Can we give a global point of that projection predicate, or an invariant complement? | Neither exists. | [internal_vs_global](../representation/ShearGlobal.lean) and [no_invariant](../representation/Shear.lean) |
+
+Every underlying complement is uniquely the graph $x=ay$ of some
+$a\in\mathbb C$. Its translate is $x=(a+n)y$. The
+[object of actual complementary submodules](../representation/ShearExistence.lean)
+therefore covers $1$, yet has no fixed point. Both a direct action topos
+and the presheaf presentation validate the existential over this object.
+
+To check the **original R1 formula**, use the regular action as a cover
+of $1$. The family $p_n(x,y)=(x-ny,0)$ satisfies
+$p_{m+n}(T_m v)=T_m(p_n v)$. Its transpose is a generalized element of
+$V^V$ on that cover. The proof evaluates additivity, scalar multiplication,
+landing in $P$ and fixing $P$ on this family. A global witness would
+have to commute with $T_1$ and send $(0,1)$ to a fixed vector. Applying
+additivity to $T_1(0,1)=(1,0)+(0,1)$ then gives $(1,0)=0$.
+
+The [application generator](../representation/signature.py) extracts
+the subformulas and checks the named premises. Lean matches the exact
+[sequent](../representation/Criterion.lean) against the typed derivation
+whose erasure is the pinned R1 certificate. The six additive and
+distributive hypotheses follow from the interpreted theory. Unique
+description is [valid in the topos](../metatheory/Description.lean).
+The theorem uses no internal choice principle. The explicit object of
+submodules and the existential formula are checked separately. We have
+not identified their classifying objects by a formal isomorphism.
+
+The associated short exact sequence has injection $x\mapsto(x,0)$ and
+quotient $(x,y)\mapsto y$, both with trivial one-dimensional endpoint
+representations. Lean checks injectivity, exactness and surjectivity,
+an underlying section and retraction, and impossibility of equivariant
+versions of either.
+
+### Full reproduction at 61b7993
+
+Use the versions and first cache command above, then run
+
+```sh
+lake exe cache get Mathlib.RepresentationTheory.Intertwining Mathlib.Algebra.Exact.Basic
+python3 -B -m unittest -q
+python3 -I -S -B representation/check.py --bridge
+```
+
+The Python suite passes 49 tests. The bridge prints the 31,151-byte
+certificate hash recorded in [R1](linear.md), audits
+`ToposProof.Representations.Shear.verifiedComplement` and reports
+`PASS shear replay`. The same host axiom whitelist and mathlib trust
+boundary apply as in the first test. Omitting the bridge flag checks the
+model and conditional specialization without replaying this large proof.
