@@ -1,0 +1,55 @@
+module Curvature
+import Ring
+import Disk
+open Ring
+open Disk
+
+sort Index
+type V := Index → R
+type Connection := V → V → V
+type Neighbour := V → D → Connection
+type Tensor := V → V → V → V
+
+def sub (x y : R) : R := add(x, neg(y))
+def mixed (d e : D) (x : R) : R := mul(mul(inc(d), inc(e)), x)
+
+lemma mixed_unique : ∀ x y, (∀ d e, mixed(d, e, x) = mixed(d, e, y)) ⇒ x = y
+by
+  intro x y same
+  apply separate[x, y]
+  intro e
+  apply separate[mul(inc(e), x), mul(inc(e), y)]
+  intro d
+  exact trans(symm(mul_assoc[inc(d), inc(e), x]),
+              same[d, e],
+              mul_assoc[inc(d), inc(e), y])
+end
+
+-- First move along a. On the displaced edge the b velocity has changed by d c.
+def route (G : Connection) (K : Neighbour) (a b c v : V) (d e : D) (j : Index) : R :=
+  sub(sub(v(j), mul(inc(d), G(a, v, j))),
+      mul(inc(e), K(a, d,
+                    fun n => add(b(n), mul(inc(d), c(n))),
+                    fun n => sub(v(n), mul(inc(d), G(a, v, n))),
+                    j)))
+
+def measures (G : Connection) (K : Neighbour) (C : Tensor) : Prop :=
+  ∀ (a b c v : V) (j : Index) (d e : D),
+    sub(route(G, K, b, a, c, v, e, d, j), route(G, K, a, b, c, v, d, e, j))
+      = mixed(d, e, C(a, b, v, j))
+
+-- No assumption of multilinearity on the competing function T.
+theorem tensor_forced :
+  ∀ (G : Connection) (K : Neighbour) (C : Tensor),
+    measures(G, K, C) ⇒ ∀ T, measures(G, K, T) ⇒ T = C
+by
+  intro G K C h T k
+  ext a
+  ext b
+  ext v
+  ext j
+  apply mixed_unique[T(a, b, v, j), C(a, b, v, j)]
+  intro d e
+  exact trans(symm(k[a, b, fun n => zero, v, j, d, e]),
+                   h[a, b, fun n => zero, v, j, d, e])
+end

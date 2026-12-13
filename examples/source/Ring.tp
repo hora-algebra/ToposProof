@@ -1,0 +1,36 @@
+module Ring
+
+sort R
+op zero : R
+op one : R
+op add : R → R → R
+op mul : R → R → R
+op neg : R → R
+
+axiom add_zero : ∀ x, add(zero, x) = x
+axiom add_neg : ∀ x, add(neg(x), x) = zero
+axiom add_comm : ∀ x y, add(x, y) = add(y, x)
+axiom add_assoc : ∀ x y z, add(add(x, y), z) = add(x, add(y, z))
+axiom mul_one : ∀ x, mul(x, one) = x
+axiom mul_comm : ∀ x y, mul(x, y) = mul(y, x)
+axiom mul_assoc : ∀ x y z, mul(mul(x, y), z) = mul(x, mul(y, z))
+axiom dist : ∀ x y z, mul(x, add(y, z)) = add(mul(x, y), mul(x, z))
+
+-- If z + z = z, add the additive inverse of z on the left.
+lemma absorb : ∀ z, z = add(z, z) ⇒ z = zero
+by
+  intro z twice
+  exact symm(trans(
+    symm(add_neg[z]),
+    congr(t => add(neg(z), t), twice),
+    symm(add_assoc[neg(z), z, z]),
+    congr(t => add(t, z), add_neg[z]),
+    add_zero[z]))
+end
+
+theorem mul_zero : ∀ x, mul(x, zero) = zero
+by
+  intro x
+  apply absorb[mul(x, zero)]
+  exact trans(congr(t => mul(x, t), symm(add_zero[zero])), dist[x, zero, zero])
+end

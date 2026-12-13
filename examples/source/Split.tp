@@ -1,0 +1,37 @@
+module Split
+
+sort V
+op vzero : V
+op plus : V → V → V
+op minus : V → V → V
+
+axiom v_zero : ∀ x, plus(vzero, x) = x
+axiom sub_self : ∀ x, minus(x, x) = vzero
+axiom sub_add : ∀ x y, plus(minus(x, y), y) = x
+axiom add_sub : ∀ x y, minus(plus(x, y), y) = x
+
+-- The inverse of (k,w) ↦ k + w on the kernel and the fixed subobject.
+theorem split :
+  ∀ e : V → V,
+  (∀ x y, e(plus(x, y)) = plus(e(x), e(y))) ⇒
+  (∀ x y, e(minus(x, y)) = minus(e(x), e(y))) ⇒
+  (∀ x, e(e(x)) = e(x)) ⇒
+  (∀ v, (e(minus(v, e(v))) = vzero ∧ e(e(v)) = e(v)) ∧
+        plus(minus(v, e(v)), e(v)) = v) ∧
+  (∀ k w, e(k) = vzero ⇒ e(w) = w ⇒
+          minus(plus(k, w), e(plus(k, w))) = k ∧ e(plus(k, w)) = w)
+by
+  intro e sums differences idem
+  exact both(
+    { intro v
+      have fixed := idem[v]
+      have ker := trans(differences[v, e(v)],
+                        congr(t => minus(e(v), t), fixed),
+                        sub_self[e(v)])
+      exact both(both(ker, fixed), sub_add[v, e(v)]) },
+    { intro k w ker fixed
+      have recover : e(plus(k, w)) = w :=
+        trans(sums[k, w], congr(t => plus(t, e(w)), ker), v_zero[e(w)], fixed)
+      exact both(trans(congr(t => minus(plus(k, w), t), recover), add_sub[k, w]),
+                 recover) })
+end

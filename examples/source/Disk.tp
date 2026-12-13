@@ -1,0 +1,41 @@
+module Disk
+import Ring
+open Ring
+
+sort D
+op inc : D → R
+
+axiom square_zero : ∀ d, mul(inc(d), inc(d)) = zero
+axiom monic : ∀ d e, inc(d) = inc(e) ⇒ d = e
+axiom covers : ∀ x, mul(x, x) = zero ⇒ ∃ d, inc(d) = x
+
+-- Every map on D has unique affine coefficients.
+axiom KL :
+  (∀ f : D → R, ∃ a b, ∀ d, f(d) = add(a, mul(inc(d), b))) ∧
+  (∀ a b x y,
+    (∀ d, add(a, mul(inc(d), b)) = add(x, mul(inc(d), y))) ⇒
+    a = x ∧ b = y)
+
+lemma slope_unique :
+  ∀ a b x y,
+    (∀ d, add(a, mul(inc(d), b)) = add(x, mul(inc(d), y))) ⇒ b = y
+by
+  intro a b x y same
+  exact second(second(KL)[a, b, x, y](same))
+end
+
+lemma separate : ∀ b c, (∀ d, mul(inc(d), b) = mul(inc(d), c)) ⇒ b = c
+by
+  intro b c h
+  apply slope_unique[zero, b, zero, c]
+  intro d
+  exact congr(t => add(zero, t), h[d])
+end
+
+theorem KL_cancel : ∀ u, (∀ d, mul(inc(d), u) = zero) ⇒ u = zero
+by
+  intro u annihilated
+  apply separate[u, zero]
+  intro d
+  exact trans(annihilated[d], symm(Ring.mul_zero[inc(d)]))
+end
