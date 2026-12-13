@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, moving, observed, parallel, partial, rates, ricci, second, tensorial, trace, trace_field, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Balance": (
+        balance,
+        ("trilinear_field", "unique_covariant_ricci", "contracted_field"),
+        "d9ded5f896f17ff5a73c11508d730ee0144cbb480134dc304fcc0c29fcf261ef",
+    ),
     "TraceField": (
         trace_field,
         ("ricci_jet_exists", "ricci_jet_is_trace", "differentiate_scalar", "scalar_from_divergence"),

@@ -118,3 +118,26 @@ class Traces(unittest.TestCase):
         goal = statements(tf.SCALAR, context, conclusion)
         src, t = tf.book(), th.Theory(tf.signature())
         self.assertEqual(tp.elaborate(src["theorems"][-1]["goal"], t.ops), tp.elaborate(goal, t.ops))
+
+
+class FieldBalance(unittest.TestCase):
+    def test_contracted_field(self):
+        from developments import balance as b
+        t, src = th.Theory(b.signature()), b.book()
+        p = checked("Balance")
+        self.assertEqual(len(p.steps), 218)
+        self.assertEqual(set(p.axioms), {"KL", "describe", "covers", "square_zero",
+                         "add_assoc", "add_comm", "add_neg", "add_zero", "dist",
+                         "mul_assoc", "mul_comm", "mul_one"})
+        stages = {"chart_second_bianchi", "trace_variation", "ricci_jet_is_trace",
+                  "derivative_skew_adjoint", "count_twice", "chart_curvature", "chart_expansion",
+                  "hessian_symmetric", "scalar_dual_frame", "transported_derivative"}
+        self.assertTrue(stages <= {r.name for r in p.steps})
+        s, e, f, q, B, F, C, A, z, x, U = [k for k, _ in b.SOURCE]
+        args = [b.linear(s), b.fubini(s), b.frame(s, e, q), c.dual(app(B, x), f, q),
+                b.bilinear(B), b.parallel(B, F), b.field_bilinear(F), b.torsion_field(F),
+                b.curvature_field(F, C), b.ricci_field(s, C, A), b.scalar_field(s, B, A, z),
+                b.pair_jet(F, A, x, U)]
+        goal = statements(b.SOURCE, args, b.balance(s, e, f, z, x, U))
+        target = next(r for r in src["theorems"] if r["name"] == "contracted_field")
+        self.assertEqual(tp.elaborate(target["goal"], t.ops), tp.elaborate(goal, t.ops))
