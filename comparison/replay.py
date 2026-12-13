@@ -15,7 +15,8 @@ from metatheory.replay import run
 from verify_lean import verify
 
 RESULTS = ("certificate", "local_geometry", "perfect", "smooth_comparison",
-           "global_equation", "solutions", "comparison_agrees", "covariance", "square_readout")
+           "global_equation", "solutions", "comparison_agrees", "covariance", "square_readout",
+           "observed_curvature", "square_iff")
 
 
 def application(bundle):
@@ -28,7 +29,7 @@ def application(bundle):
         rule = name.title().replace("_", "")
         tests.append(f"theorem same_{name} : PatchBook.goal_{name} = {rule}.goal := rfl")
         inputs.append(f"  {name} := (same_{name} ▸ PatchReplay.{name} Four.I)")
-    return ("import comparison.Covariance\nimport comparison.Observation\n" + geometry.bridge("Patch", bundle) + """
+    return ("import comparison.Covariance\nimport comparison.MixedRead\n" + geometry.bridge("Patch", bundle) + """
 namespace ToposProof.Gravity.Jet.Applied
 open GR.Synthetic GR.Synthetic.Formal GR.Synthetic.Spacetime Four Coordinates Chart
 open scoped ContDiff Manifold
@@ -56,6 +57,17 @@ theorem square_readout (g h : Array₂ U) {X : Sheaf}
     Measured.valid ((connection g h).comp p) ((neighbors g h).comp p) B ↔
       B = (riemann g h).comp p :=
   curvature_iff certificate g h (neighbors g h) (displaced_is_shift (symbols g h)) p B
+
+theorem observed_curvature (g h : Array₂ U) {X : Sheaf}
+    (p : Hom X (Region U)) (B : Hom X Rate) :
+    Observes (connection g h) p B ↔ B = (riemann g h).comp p :=
+  observed_iff certificate g h p B
+
+theorem square_iff (g h : Array₂ U) {X : Sheaf}
+    (p : Hom X (Region U)) (B : Hom X Rate) :
+    Measured.valid ((connection g h).comp p) ((neighbors g h).comp p) B ↔
+      Observes (connection g h) p B :=
+  (square_readout g h p B).trans (observed_curvature g h p B).symm
 end
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace (K → ℝ) M]
