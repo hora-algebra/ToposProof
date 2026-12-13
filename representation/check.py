@@ -13,7 +13,7 @@ from metatheory.check import build
 from representation.signature import generate
 
 MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "ScalarLine",
-           "LineFailure", "Parallel")
+           "LineFailure", "Parallel", "Shear", "ShearExistence", "ShearExact")
 
 
 def dependencies():
