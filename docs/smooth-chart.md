@@ -4,7 +4,7 @@
 
 The four-dimensional smooth model admits a frame in which every perfect metric field has a metric pairing, a Levi-Civita connection, a curvature tensor and both traces. The source balance holds for every solution in that frame. There is also an explicit flat Lorentzian solution. These statements have different quantifiers. In particular the existence of geometry for every perfect metric does **not** give a solution for every prescribed source.
 
-The object-language result here concerns a coordinate space $V=R^J$. It neither assumes a global frame on an arbitrary manifold nor constructs one. Comparisons on open patches and overlapping smooth charts belong to G3.
+The object-language result here concerns a coordinate space $V=R^J$. It neither assumes a global frame on an arbitrary manifold nor constructs one. [G3](classical-solutions.md) compares the geometry on open patches and overlapping smooth charts.
 
 ## How the interpretation works
 

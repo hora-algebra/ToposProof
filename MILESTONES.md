@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 11 of 12 milestones accepted. Core 50/50, gravitation 17/25, representation theory 25/25. **Total 92/100.**
+**13 December 2026** — 12 of 12 initial milestones accepted. Core 50/50, gravitation 25/25, representation theory 25/25. **Initial programme 100/100.** See [continuing work](#beyond-the-first-release) for the open research questions.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -100,8 +100,10 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **C · Classical spacetime comparison · 8 points** — G1–G2
 
-- [ ] **4** Compare the interpreted metric, connection, curvature, contractions and field law with smooth four-manifold data under explicit atlas and regularity assumptions.
-- [ ] **4** Prove both directions of the solution comparison and naturality under diffeomorphisms. State which parameters are fixed. Compare against the [existing Lean equivalence](GR/SheafCorrespondence.lean).
+- [x] **4** Compare the interpreted metric, connection, curvature, contractions and field law with smooth four-manifold data under explicit atlas and regularity assumptions.
+- [x] **4** Prove both directions of the solution comparison and naturality under diffeomorphisms. State which parameters are fixed. Compare against the [existing Lean equivalence](GR/SheafCorrespondence.lean).
+
+[Chart laws, solution equivalence, assumptions and replays](docs/classical-solutions.md)
 
 ## Representation theory
 

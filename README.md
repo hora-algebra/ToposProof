@@ -56,6 +56,8 @@ A proof may use a new axiom without first building a model. Applying that proof 
 
 In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metric on the coordinate space determines the connection, curvature and traces. For fields satisfying Einstein's equation the proof gives the source balance, including the term for variable coupling. A separate construction supplies a flat Lorentzian vacuum solution.
 
+[The smooth comparison](docs/classical-solutions.md) identifies the curvature read from the two orders of transport with the ordinary Riemann tensor. Chart solutions with a chosen observer correspond in both directions to smooth solutions, naturally under diffeomorphisms. Lean handles the comparison of atlases, gluing and global solution types. [Representing families of solutions internally](MILESTONES.md#beyond-the-first-release) remains a further goal.
+
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
 The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? Finding a [condition in the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) that explains this is an open research goal.
@@ -65,12 +67,12 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
-| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 17 / 25 | [Derive the source balance](docs/bianchi.md), [verify KL](docs/smooth-model.md) and [interpret the geometry in smooth sheaves](docs/smooth-chart.md). |
+| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 25 / 25 | [Derive the source balance](docs/bianchi.md), [verify KL](docs/smooth-model.md), [interpret the geometry in smooth sheaves](docs/smooth-chart.md) and [compare smooth solutions](docs/classical-solutions.md). |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 25 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
-**92/100 across 11 completed milestones.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
+**100/100 on the 12 initial milestones.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones?state=closed)
 
-The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P6 passed the project tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
+The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. The [research programme](MILESTONES.md#beyond-the-first-release) continues beyond these tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
 
 ## Where this work fits
 
@@ -109,6 +111,10 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 [局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。[計量を保つ接続の一意性](docs/levi-civita.md)と[ビアンキ恒等式から場の方程式の収支式を導く証明](docs/bianchi.md)も検査しました。結合が変化すると、その微分に比例する項が残ります。
 
 [滑らかな層モデルでの解釈](docs/smooth-chart.md)では、4次元の座標空間上で、逆行列をもつ対称な計量から接続・曲率・縮約を順に構成しました。平坦なローレンツ計量については、物質源と宇宙項をゼロにした真空解も検証しました。
+
+[滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。
+
+初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
