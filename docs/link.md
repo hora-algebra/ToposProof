@@ -56,3 +56,18 @@ python3 -I -S -B backend/check.py
 ```
 
 The 70 Python tests include agreement of each packet with the decimal list. The [Lean checks](../backend/check.py) cover 18 examples containing all 23 proof rules and the same eleven-packet calculus example above. `leanchecker` replays the emitted declarations in the kernel after elaboration. It uses Lean's kernel again and trusts the imported environment. Six post-generation changes must fail. They change the magic octet, replace a proof of truth from truth by another well-typed proof, introduce an out-of-range byte, use an unknown constructor, refer to a nonexistent earlier node or supply a rule of the wrong type. The two truth derivations have the same conclusion and different TPW/1 encodings.
+
+## Checking large proofs in several modules
+
+A long Lean elaboration may hold on to several large derivations at once. The `modules` function in [link.py](../link.py) uses the same declaration writer across files. It closes a file before the next whole packet would take it past a byte budget, measured on the uncompressed TPW/1 input. A single packet larger than that budget occupies its own file. Each file imports the preceding file and continues in the same namespace. The last file also exports the inclusion and model theorems. Lean checks every link across a boundary using the type of the earlier derivation. This budget does not bound resident memory.
+
+[Geometry replay](../gravity/geometry.py) defaults to `--module-bytes 48000`. Use `--module-bytes 0` for a single file. Both modes accept `--packed`. Splitting never changes the plan digest. The [unit test](../test_link.py) compares the emitted declarations in both encodings with several boundary choices including one packet per file.
+
+At [ac0b7cc](https://github.com/hora-algebra/ToposProof/tree/ac0b7ccd5957444b3452c8eabb805f3fedcee411), run
+
+```sh
+python3 -B -m unittest -q test_link
+python3 -I -S -B backend/check.py
+```
+
+All six Python tests passed. The clean Lean run with the [pinned toolchain](smooth-model.md#reproduction) audited 28 modules and 1,580 declarations. The two audit fixtures failed as required. `Series` links the proofs of truth and reflexivity into a proof of the conjunction in a third module. `leanchecker` replayed each of the three modules. Replacing the reference to the first proof with the second (`CrossLink`) and changing one byte in the middle file (`CrossByte`) both failed in Lean. The 18 rule cases, eleven calculus packets and six earlier corruption tests passed as before. The host reports used only `propext`, `Classical.choice` and `Quot.sound`.
