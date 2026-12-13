@@ -19,7 +19,7 @@ A packet begins with decimal octets 84, 80, 1, then
 Counts, indices and atom numbers occupy one octet each. Term and proof
 sizes have no octet-sized length limit. ToposProof/1 itself has no 255-slot
 limit. The TPW/1 exporter rejects counts and indices outside 0 through 255.
-A different version is needed for wider numbers.
+[TPW/2](wide.md) removes those width limits and supports a separate, named expectation.
 
 Each node begins with its opcode, followed by its arguments in order, recursively.
 An index is a single octet. In the type column, a and b denote types. In the

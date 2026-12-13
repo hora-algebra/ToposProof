@@ -1,6 +1,6 @@
 # Writing ToposProof proofs
 
-[First proofs](#three-mathematical-examples) · [Kernel rules](core.md) · [Theory certificates](theory.md) · [Reproduction](#reproduction)
+[First proofs](#three-mathematical-examples) · [Kernel rules](core.md) · [Theory certificates](theory.md) · [Independent verification](wide.md) · [Reproduction](#reproduction)
 
 A `.tp` file contains mathematical declarations and proof scripts. Checking a file and producing a closed certificate require Python 3.11+ and its standard library. The Lean translation is optional.
 
@@ -79,7 +79,7 @@ python3 -I -S tp.py build examples/source/Disk.tp --emit wire > disk.tpw
 python3 -I -S tp.py build examples/source/Disk.tp --emit lean --namespace DiskProof > DiskProof.lean
 ```
 
-The last command generates Lean source with a witness, a byte equality and a semantic theorem for models of the premises. The [replay command](../frontend/replay.py) below builds the required imports and checks these declarations. TPW/1 has [one-octet limits](wire.md) on counts and indices. The standalone JSON kernel has no such format bound. Both implementations are subject to host resource limits.
+The last command generates Lean source with a witness, a byte equality and a semantic theorem for models of the premises. The [replay command](../frontend/replay.py) below builds the required imports and checks these declarations. TPW/1 has [one-octet limits](wire.md) on counts and indices. For unbounded indices and an independently specified theorem, use [TPW/2](wide.md). The standalone JSON kernel has no such format bound. Both implementations are subject to host resource limits.
 
 The elaborator is untrusted. Checking a generated proof certifies its elaborated conclusion under its actual assumptions. It cannot certify that a reader intended that conclusion. Inspect `--show` and the named axiom dependencies. An independent statement is needed to detect simultaneous replacement of a valid goal and its proof.
 

@@ -8,10 +8,10 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 | Track | Milestones | Accepted |
 |---|---|---:|
-| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 8 / 34 |
+| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 16 / 34 |
 | General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 9 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 1 of 10 milestones | 17 / 100 |
+| Total | 2 of 10 milestones | 25 / 100 |
 
 ## Platform
 
@@ -29,9 +29,11 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 **Certificate interchange · 8 points**
 
-- [ ] **4** Prove a round trip for typed derivations and the extended byte format in a proof assistant. Include well-scoped indices on both sides of 255, with explicit bounds for every size restriction.
-- [ ] **2** Connect acceptance to the semantic theorem. Reject malformed encodings, truncated streams and extra bytes after a certificate.
-- [ ] **2** Pin theory, axiom list and expected goal in an independently supplied statement. Detect simultaneous replacement of the proof and its conclusion.
+[Format and proofs](docs/wide.md) · [Reproduction](docs/wide.md#reproduction)
+
+- [x] **4** Prove a round trip for typed derivations and the extended byte format in a proof assistant. Include well-scoped indices on both sides of 255, with explicit bounds for every size restriction.
+- [x] **2** Connect acceptance to the semantic theorem. Reject malformed encodings, truncated streams and extra bytes after a certificate.
+- [x] **2** Pin theory, axiom list and expected goal in an independently supplied statement. Detect simultaneous replacement of the proof and its conclusion.
 
 ### P9
 
