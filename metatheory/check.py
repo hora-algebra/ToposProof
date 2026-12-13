@@ -6,7 +6,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics",
-           "Deduction", "Soundness", "Sequent", "Actions", "LocalWitness")
+           "Deduction", "Soundness", "Sequent", "Actions", "LocalWitness",
+           "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL",
+           "Readback", "ModelFailure", "Corpus")
 
 
 def build(tmp):
@@ -20,7 +22,7 @@ def build(tmp):
     for name in MODULES:
         source = Path("metatheory", name + ".lean")
         print(source, flush=True)
-        subprocess.run(["lean", "-j2", "-DwarningAsError=true",
+        subprocess.run(["lean", "-j2", "-s65536", "-DwarningAsError=true",
                         "-o", str(tmp / source.with_suffix(".olean")), str(source)],
                        cwd=ROOT, env=env, check=True)
 
