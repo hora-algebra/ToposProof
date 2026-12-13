@@ -25,10 +25,13 @@ class Residual(unittest.TestCase):
         audit = (root / "TrackAudit.lean").read_text()
         for module in verify_lean.LOCAL:
             self.assertIn("`" + module, audit)
-        self.assertTrue({"comparison.Naturality", "comparison.Solutions"} <= set(modules))
+        self.assertTrue({"comparison.Naturality", "comparison.Solutions",
+                         "comparison.Smooth", "comparison.Atlas", "comparison.Curvature",
+                         "comparison.Derivative", "comparison.CoordinateSyntax"} <= set(modules))
         self.assertTrue({"GR.SheafCorrespondence", "metatheory.Link", "gravity.Koszul",
                          "comparison.Field", "comparison.Packet", "comparison.Pullback",
-                         "GR.SheafNaturality"} <= graph.keys())
+                         "GR.SheafNaturality", "GR.SheafCharts", "GR.OpenEinstein",
+                         "GR.AtlasEquiv", "gravity.Four"} <= graph.keys())
 
     def test_sign_and_quantifiers(self):
         t, src = theory.Theory(f.signature()), f.book()
