@@ -48,3 +48,32 @@ class Sections(unittest.TestCase):
         row["goal"] = statement(conditions[:-1])
         with self.assertRaises(ValueError):
             link.plan(t, src, ["unique_scalar_field"])
+
+
+class AllFields(unittest.TestCase):
+    def test_fields_from_metric(self):
+        from developments import realization as r
+        from developments.bianchi import torsion_field
+        from developments.connection import field_bilinear
+        from developments.holonomy import parallel
+        p = checked("Realization")
+        self.assertEqual(len(p.steps), 233)
+        self.assertEqual({a for a in p.axioms if a.startswith("describe")},
+                         {"describe", "describe_scalar", "describe_connection"})
+        self.assertTrue({"lc_parallel", "parallel_lc", "unique_curvature_field",
+                         "unique_ricci_field", "unique_scalar_field", "trilinear_field"}
+                        <= {step.name for step in p.steps})
+        t, src = th.Theory(r.signature()), r.book()
+        total, e, g, B, F, C, A, z = r.VALUES
+        data = exists(z, r.COV, r.scalar_field(total, B, A, z))
+        data = exists(A, r.PAIRING, ["conj", r.ricci_field(total, C, A), data])
+        data = exists(C, r.TENSOR, ["conj", r.curvature_field(F, C), data])
+        geometry = ["conj", field_bilinear(F), ["conj", torsion_field(F), parallel(B, F)]]
+        data = exists(F, r.FIELD, ["conj", geometry, data])
+        data = exists(B, r.PAIRING, ["conj", r.represents(total, g, B), data])
+        goal = forall(r.CHART, imp(r.system(total, e), imp(r.perfect_field(total, g), data)))
+        row = src["theorems"][-1]
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(goal, t.ops))
+        # The linear hypotheses belong to the generated proof of a section.
+        self.assertTrue(any(x.name == "scalar_functional" for x in p.steps))
+        self.assertEqual(bridge("Realization", p).count("(description_valid "), 2)
