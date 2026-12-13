@@ -68,3 +68,33 @@ class Gram(unittest.TestCase):
             g.linear(s), imp(g.standard(s, e), target)))
         with self.assertRaises(ValueError):
             link.plan(t, src, ["gram_symmetric"])
+
+
+class IsometryFromComponents(unittest.TestCase):
+    def test_directions_are_derived(self):
+        from developments import preservation as p
+        from developments.adjoint import preserves
+        from developments.holonomy import parallel
+        tree = checked("Preservation")
+        self.assertEqual(len(tree.steps), 54)
+        self.assertTrue({"extend_differential", "slope_linear", "form_determined",
+                         "unique_differential", "preserve_pair", "outward_linear",
+                         "pull_pairing"} <= {step.name for step in tree.steps})
+        s, e, B, F, H, P = "s", "e", "B", "F", "H", "P"
+        basis = p.frame(s, e, p.projections())
+        rows = p.book()
+        t = th.Theory(p.signature())
+        by_name = {r["name"]: r for r in rows["theorems"]}
+        expected = forall(p.MAP, imp(basis, imp(p.multilinear(B, 2, False),
+            imp(p.multilinear(H, 2, False), imp(p.linear(P, True),
+            imp(p.on_basis(e, B, H, P), preserves(B, H, P)))))))
+        self.assertEqual(tp.elaborate(by_name["preserve_pair"]["goal"], t.ops),
+                         tp.elaborate(expected, t.ops))
+        row = by_name["coordinate_parallel"]
+        law = imp(p.bilinear(B), imp(p.field_bilinear(F),
+            imp(p.coefficients(e, B, F), parallel(B, F))))
+        self.assertEqual(tp.elaborate(row["goal"], t.ops),
+                         tp.elaborate(forall(p.GEOMETRY, imp(basis, law)), t.ops))
+        row["goal"] = forall(p.GEOMETRY, law)
+        with self.assertRaises(ValueError):
+            link.plan(t, rows, ["coordinate_parallel"])
