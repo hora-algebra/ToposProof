@@ -73,7 +73,7 @@ def plan(theory, book, targets=()):
                 tuple(steps), targets)
 
 
-def render(bundle, namespace="LinkedBook"):
+def render(bundle, namespace="LinkedBook", *, packed=False):
     """Emit explicit sequents, byte strings, typed witnesses and a proof of each cut."""
     tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
     writer = typed.Writer()
@@ -105,15 +105,23 @@ def render(bundle, namespace="LinkedBook"):
         hyps = ", ".join(writer.term(p, context) for p in packet.premises)
         h = writer.name("h", f"Hyps {ctx}", f"[{hyps}]")
         goal = writer.term(packet.goal, context)
-        proof = writer.proof(packet.proof, packet.goal, context, h)
+        if packed:
+            from backend.graph import Graph, octets
+            data = octets(step.data)
+            witness = Graph().witness(packet)
+        else:
+            data = str(list(step.data))
+            proof = writer.proof(packet.proof, packet.goal, context, h)
+            witness = f"⟨{proof}, by rfl⟩"
         args = ".nil"
         for k in reversed(step.inputs):
             args = f"(.cons {derivations[k]} {args})"
         lemma = "proof_" + step.name
+        qualifier = "noncomputable " if packed else ""
         writer.lines.extend([
             f"def stmt{i} : Statement := ⟨{ctx}, {h}, {goal}⟩",
-            f"def bytes{i} : Bytes := {list(step.data)}",
-            f"def packet{i} : Witness stmt{i} bytes{i} := ⟨{proof}, by rfl⟩",
+            f"def bytes{i} : Bytes := {data}",
+            f"{qualifier}def packet{i} : Witness stmt{i} bytes{i} := {witness}",
             f"def {lemma} : Deriv laws {goal} := packet{i}.link {args}",
         ])
         derivations[step.name] = lemma
@@ -132,7 +140,8 @@ theorem interpreted_{target} {{E : Base}} [Topos E] {{M : Model E}} (F : M.Theor
 #print axioms valid_{target}
 #print axioms interpreted_{target}""")
     defs = "\n".join(writer.lines)
-    return f"""import metatheory.Link
+    module = "backend.Graph" if packed else "metatheory.Link"
+    return f"""import {module}
 
 noncomputable section
 namespace {namespace}
@@ -152,12 +161,13 @@ def main():
     parser.add_argument("book", type=Path)
     parser.add_argument("targets", nargs="*")
     parser.add_argument("--lean", action="store_true", help="emit a Lean proof instead of a report")
+    parser.add_argument("--packed", action="store_true", help="use the Lean graph elaborator")
     parser.add_argument("--namespace", default="LinkedBook")
     args = parser.parse_args()
     try:
         result = plan(th.Theory(tp.load(args.signature)), tp.load(args.book), args.targets)
-        if args.lean:
-            sys.stdout.write(render(result, args.namespace))
+        if args.lean or args.packed:
+            sys.stdout.write(render(result, args.namespace, packed=args.packed))
         else:
             print(json.dumps(dict(sha256=result.digest(), **result.report()), indent=2))
     except (ValueError, RecursionError, OSError) as e:

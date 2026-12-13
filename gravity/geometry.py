@@ -85,13 +85,16 @@ end ToposProof.Gravity.{name}Replay
 """
 
 
-def replay(tmp, paths, names):
+def replay(tmp, paths, names, *, packed=False):
+    if packed:
+        from backend.graph import build
+        build(tmp)
     for name in names:
         bundle = checked(name)
         print(name, bundle.digest(), len(bundle.steps), "packets",
               sum(len(s.data) for s in bundle.steps), "bytes", bundle.axioms, flush=True)
         module = name + "Book"
-        generic = run(tmp, module, link.render(bundle, module), save=True)
+        generic = run(tmp, module, link.render(bundle, module, packed=packed), save=True)
         smooth = run(tmp, name + "Smooth", bridge(name, bundle), paths)
         for goal in bundle.targets:
             if (f"{module}.interpreted_{goal}" not in generic or
@@ -104,13 +107,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("books", nargs="*", help=", ".join(BOOKS))
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--packed", action="store_true", help="share typed constructor graphs")
     args = parser.parse_args()
     if set(args.books) - BOOKS.keys():
         parser.error("unknown book")
     with tempfile.TemporaryDirectory(prefix="toposproof-geometry-") as dest:
         tmp = Path(dest)
         verify(TRACKS, tmp, args.jobs)
-        replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS)
+        replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS, packed=args.packed)
 
 
 if __name__ == "__main__":
