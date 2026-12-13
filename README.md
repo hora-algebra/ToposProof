@@ -32,7 +32,7 @@ $$
 v=(v-ev)+ev,\qquad V\cong\ker e\oplus\operatorname{im}e.
 $$
 
-In sets this splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. [The internal proof](docs/linear.md) never chooses a basis. All three hosts recheck its additive inverse laws. Lean also checks the full proof.
+In [sets, group actions and quiver presheaves](docs/representations.md) this has concrete consequences. In sets it splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. [The internal proof](docs/linear.md) never chooses a basis. All three hosts recheck its additive inverse laws. Lean also checks the full proof.
 
 There is a sharp logical difference between splitting a given idempotent and finding projections onto arbitrary subspaces. Even on a discrete field viewed as a one-dimensional space over itself, the assertion that every internal subspace admits a linear retraction is [equivalent to internal excluded middle](docs/linear.md#a-sharp-test-in-rank-one). The [first experiments](MILESTONES.md#first-experiments) also test what goes wrong when a proof silently assumes that a local choice can be made globally.
 
@@ -60,7 +60,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
-| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 10 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
+| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 13 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
