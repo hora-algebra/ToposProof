@@ -43,6 +43,13 @@ $$
 
 KL injectivity gives $A_{ijk}=A_{ikj}$. In this commuting frame, [`koszul_forced`](../developments/koszul.py) recovers $(g^\flat\Gamma_{ij})_k=h_2(A_{ijk}+A_{jik}-A_{kij})$ from the two displayed conditions. Raising the last slot constructs the candidate. `christoffel_law` proves both conditions, and injectivity of lowering finishes uniqueness. The calculation assumes perfectness at the centre. The path family need only agree there and be symmetric along the rays.
 
+### From coefficients to a connection field
+
+The local construction extends to a bilinear map on $V$. Take a linear summation functional $s$ and a standard dual frame $(e_i,p_i)$ with $p_i(v)=v_i$ and $\sum_j(e_i)_jv_j=v_i$. For any array of vectors $A_{ij}$, [`unique_extension`](../developments/extension.py) proves that there is a unique bilinear $G$ with $G(e_i,e_j)=A_{ij}$. Its value at $u,v$ is $\sum_i u_i\sum_jv_j A_{ij}$, with sums taken in each component. To prove uniqueness, compare the component forms of two candidates on each frame vector and apply the reconstruction law twice.
+
+[`lc_from_paths`](../developments/levi.py) applies this extension to the Christoffel array. The swapped bilinear map agrees on the frame and hence everywhere. Thus $G(u,v)=G(v,u)$ for **all** vectors. Now let $g:V\to R^{J\times J}$ be a pointwise perfect field. At $x$ use the metric data $g(x+d e_i)_{jk}$. The preceding construction gives a unique $G$ at every $x$. [`levi_civita_field`](../developments/chart.py) applies functional description to this graph and obtains a unique arrow $F:V\to(V\to V\to V)$ satisfying the local law throughout the chart. The second description instance `describe_connection`, like `describe`, is validated by [unique description in every elementary topos](../metatheory/Description.lean).
+
+
 ## Curvature from the two orders of transport
 
 At the base point write $G=\Gamma_x$ and $K(a,d)=\Gamma_{x+da}$. The [connection jet](../developments/directions.py) satisfies
@@ -86,7 +93,7 @@ The last reordering uses symmetry of $h$. It does not assume symmetry of Ricci. 
 
 ## Scope
 
-The local metric theorem produces connection **coefficients** in a commuting frame. The transport theorem takes a bilinear connection **field** as input. The trace theorem takes a tensor together with the coordinate data above. Frame independence of a trace does not by itself prove descent of the connection under arbitrary coordinate changes. The G2 and G3 tests require additional proofs in a concrete model and comparison with smooth geometry. The earlier [Lean study](gr-results.md) fixes useful conventions. Its results earn no credit for these object-language derivations.
+The metric construction gives a bilinear connection field in a commuting coordinate frame. The transport proof also works for independently supplied bilinear connection fields. The trace theorem takes a tensor together with the coordinate data above. Frame independence of a trace does not by itself prove descent of the connection under arbitrary coordinate changes. The G2 and G3 tests require additional proofs in a concrete model and comparison with smooth geometry. The earlier [Lean study](gr-results.md) fixes useful conventions. Its results earn no credit for these object-language derivations.
 
 ## Reproduction
 
@@ -135,3 +142,29 @@ The Python suite at `dd33626` passed 76 tests. All **36 targets** in the table p
 One earlier test harness returned a nonzero shell status even on a trivial command after logging success. The recorded geometry runs explicitly captured the interpreter's exit status. Each returned zero.
 
 The specialization quantifies over an arbitrary sheaf interpreting the index object. It validates the signature axioms. In particular, conditional results about four coordinates remain conditional on the summation and frame hypotheses. Instantiating the four labels and verifying these hypotheses is part of G2.
+
+### Connection field and first Bianchi identity
+
+The orientation of the two paths also fixes the order of the curvature arguments. Write $S(a,b,r)=P(a,b,r)+G(a,G(b,r))$. Then $C(a,b,r)=S(a,b,r)-S(b,a,r)$. This proves skew in the first two arguments. If the connection is torsion-free throughout the chart, comparison of the last two arguments of its expansions gives $P(a,b,r)=P(a,r,b)$. Now $S(a,b,r)=S(a,r,b)$, and the three differences telescope to
+
+$$
+C(a,b,r)+C(b,r,a)+C(r,a,b)=0.
+$$
+
+[`chart_first_bianchi`](../developments/bianchi.py) assumes bilinearity, torsion-freeness and the transport observation. It derives the formula used above from observation uniqueness. The algebraic step uses only the associative, commutative, zero and inverse laws of addition. [The test](../test_bianchi.py) also exhibits a constant connection with torsion for which the cyclic sum on the three standard basis vectors is the first basis vector.
+
+From [1d7adf2](https://github.com/hora-algebra/ToposProof/tree/1d7adf259adb080c32178928c0a6f2aa35776b72), use the same pinned environment and run
+
+```sh
+python3 -B -m unittest -q
+python3 -I -S -B gravity/geometry.py Extension Levi Chart Bianchi --packed --jobs 2
+```
+
+| Book | Packets | Bytes | Targets |
+|---|---:|---:|---|
+| Extension | 16 | 76,391 | `unique_extension`, `bilinear_determined` |
+| Levi | 53 | 218,206 | `lc_from_paths`, `lc_torsion_free` |
+| Chart | 65 | 362,067 | `levi_civita_field`, `field_linearity`, `field_torsion` |
+| Bianchi | 62 | 156,983 | `curvature_skew`, `first_bianchi`, `chart_first_bianchi` |
+
+The 81 Python tests and all ten Lean replay targets passed. The fresh archive gave the same 181-module audit counts, two fixture rejections and host axiom bounds as above. The concrete interpretation of the signature leaves the hypotheses about the coordinate frame and metric in the theorem.
