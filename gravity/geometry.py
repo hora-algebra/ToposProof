@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, preservation, rates, realization, ricci, second, sections, stress, tensorial, trace, trace_field, transport, vacuum, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Spacetime": (
+        spacetime,
+        ("every_perfect_metric", "chart_from_four"),
+        "897189bf010c2c85daf9e47f264ac5ccf4ced756b580fd7a8af87fa56e322f09",
+    ),
     "Vacuum": (
         vacuum,
         ("flat_edge", "constant_connection", "flat_curvature", "flat_ricci", "constant_scalar", "constant_vacuum", "flat_spacetime", "vacuum_from_four"),
@@ -228,6 +233,8 @@ BOOKS = {
 
 # Extra readouts consume the exact implication exported by a book.
 SPECIALIZATIONS = {
+    "Spacetime": ("SpacetimeSyntax", "perfect_chart", "Four.perfectChart",
+                  "Four.realize (chart_from_four Four.I)"),
     "Vacuum": ("VacuumSyntax", "flat_vacuum", "Four.hasVacuum",
                "Four.realize (vacuum_from_four Four.I)"),
     "Lorentz": ("LorentzSyntax", "lorentz_metric", "Four.hasLorentz",

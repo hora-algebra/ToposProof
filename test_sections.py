@@ -114,3 +114,36 @@ class MetricSource(unittest.TestCase):
         fixed = [*laws, c.stationary(k, x), c.stationary(l, x), c.regular(app(k, x))]
         target = expected(fixed, c.vanishes(total, e, f, W))
         self.assertEqual(rows["lc_conservation"], tp.elaborate(target, t.ops))
+
+
+class Spacetime(unittest.TestCase):
+    def test_every_metric_every_solution(self):
+        from pathlib import Path
+        from developments import spacetime as a, realization as r
+        from gravity.readout import SPECS
+        here = Path(__file__).resolve().parent
+        self.assertEqual((here / "gravity/SpacetimeSyntax.lean").read_text(), SPECS["Spacetime"]())
+        t, src = th.Theory(a.signature()), a.book()
+        ends = {"source_response", "metric_conservation", "chart_from_four"}
+        rows = {z["name"]: z["goal"] for z in src["theorems"] if z["name"] in ends}
+        s, e, g = a.NAMES[:3]
+        conditions = a.assumptions_for(*a.NAMES)
+        # Read the two conclusions independently of the proof constructing the frame.
+        def rest(name):
+            goal = rows[name]
+            for n in a.NAMES:
+                self.assertEqual(goal[:2], ["all", n])
+                goal = goal[3]
+            for law in conditions[:8]:
+                self.assertEqual(goal[:2], ["imp", law])
+                goal = goal[2]
+            return goal
+
+        both = ["conj", rest("source_response"), rest("metric_conservation")]
+        for law in reversed(conditions[2:8]):
+            both = imp(law, both)
+        result = ["conj", r.realization(s, e, g), forall((*a.STAGES, *a.MATTER), both)]
+        family = forall([a.CHART[2]], imp(r.perfect_field(s, g), result))
+        claim = exists(s, a.SUM, exists(e, a.BASIS, ["conj", r.system(s, e), family]))
+        expected = imp(a.finite(), claim)
+        self.assertEqual(tp.elaborate(rows["chart_from_four"], t.ops), tp.elaborate(expected, t.ops))
