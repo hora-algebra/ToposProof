@@ -61,7 +61,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
-| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | [Interpret four calculus certificates and detect a faulty universal quantifier](docs/smooth-model.md). |
+| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 7 / 25 | [Derive a Levi-Civita law, curvature from transport and both traces](docs/geometry.md). |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 25 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
@@ -101,6 +101,8 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 さらに、[古典的な表現論との比較](docs/comparison-rep.md)で、複素数上の各頂点有限次元の直既約モデルを外部の同型で分類しました。矢印が1本なら同型類はちょうど3個です。平行な矢印が2本の場合には、複素数で区別できる無限族を構成しました。
 
 一般相対論の基礎として、[滑らかな層モデル](docs/smooth-model.md)でKL消去、微分係数の存在と一意性、積の微分則の4件の証明書を検査しました。無限小をもう一つ加えて初めて見える混合項を使い、一つの段階だけで全称量化を判定すると誤る例も証明しました。
+
+[局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。座標変換を通じてこれらを貼り合わせる問題は、別に扱います。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
