@@ -24,7 +24,10 @@ def main():
         else:
             cmd.add_argument("--emit", choices=("core", "theory", "certificate", "wire", "lean"),
                              default="core")
+            cmd.add_argument("--namespace", help="Lean output namespace, e.g. SourceDisk")
     args = parser.parse_args()
+    if args.action == "build" and args.namespace is not None and args.emit != "lean":
+        parser.error("--namespace requires --emit lean")
     result = compile_module(args.file, args.target)
     if args.action == "check":
         print("accepted", result.labels[result.target])
@@ -36,7 +39,7 @@ def main():
         sys.stdout.buffer.write(result.binary())
     elif args.emit == "lean":
         import typed
-        print(typed.Writer().render(result.binary(), "SourceProof"), end="")
+        print(typed.Writer().render(result.binary(), args.namespace if args.namespace is not None else "SourceProof"), end="")
     else:
         data = {"core": result.core, "theory": result.spec, "certificate": result.certificate}
         print(json.dumps(data[args.emit], sort_keys=True))
