@@ -2,11 +2,24 @@
 
 **A Proof Assistant for the Internal Language of Toposes**
 
-[Milestones](MILESTONES.md) · [Related work](docs/related-work.md) · [Verified Lean results](docs/gr-results.md) · [日本語](#日本語) · [Rights and provenance](RIGHTS.md)
+[Progress](#progress) · [Current milestones](NEXT.md) · [Related work](docs/related-work.md) · [Verified Lean results](docs/gr-results.md) · [日本語](#日本語) · [Rights and provenance](RIGHTS.md)
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
 **Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/1](docs/wire.md) carries checked proofs into Lean. [Agda and Rocq](docs/portable.md) check the same three binaries for a predicative fragment.
+
+## Progress
+
+<!-- scores -->
+| Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
+| [Second](NEXT.md) | 0 / 10 | 0 / 34 | 6 / 33 | 0 / 33 | **6 / 100** |
+<!-- /scores -->
+
+Each programme has its own weighted acceptance tests. A milestone closes when all of its checks pass. The points record which tests have passed. They give no percentage for the completion of GR, representation theory or the proof assistant.
+
+[What the first programme established](#milestones) · [Tests still open](NEXT.md) · [Check the arithmetic](progress.py)
 
 ## Run a proof
 
@@ -76,7 +89,7 @@ The next tests cover an editable proof language and cross-host verification (P7�
 
 **100/100 on the 12 initial milestones.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones?state=closed)
 
-The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. The [research programme](MILESTONES.md#beyond-the-first-release) continues beyond these tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
+The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The first programme measures a standalone prover and its first two applications. The [research programme](MILESTONES.md#beyond-the-first-release) continues beyond these tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
 
 ## Where this work fits
 
@@ -118,7 +131,7 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 [滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。[計量の符号数と観測者の時間的条件](docs/causal-conditions.md)も内部言語で表し、時間の向きだけを残したときの対応まで検証しました。
 
-[第2期の10項目](NEXT.md)は、実用言語と検証系、パラメータ付きの時空の解、表現の局所同型と有限表現型を別々に追跡します。初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
+[進捗表](#progress)では第1期と第2期を別々に採点しています。[第2期の10項目](NEXT.md)は、実用言語と検証系、パラメータ付きの時空の解、表現の局所同型と有限表現型を別々に追跡します。初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
