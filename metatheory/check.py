@@ -10,7 +10,7 @@ MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics",
            "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL", "ReplaySplit",
            "Readback", "PresheafLogic", "Description", "DescriptionExample", "Erasure", "Link", "Splitting", "Summands", "ModelFailure", "Corpus",
            "Families", "BaseChange", "Gluing", "Functional", "Projections", "Tuples", "Several",
-           "WireBounds", "RoundTerms", "RoundProof", "RoundHeader")
+           "WireBounds", "RoundTerms", "RoundProof", "RoundHeader", "Varint", "Wide", "WideExamples")
 
 
 def build(tmp):

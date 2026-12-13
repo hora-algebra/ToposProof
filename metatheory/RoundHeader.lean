@@ -96,8 +96,20 @@ theorem roundTrip (q : Statement) (d : Deriv q.premises q.goal)
     decode q (putHeader q (putProof d [])) = some d :=
   decode_packet 1 q d [] (roomOctet h)
 
+/-- Direct reduction of a long decoder input can be expensive. A typed
+tree, exact erasure and a byte check prove the same acceptance judgment. -/
+theorem acceptsWitness {q : Statement} {bs : Bytes} (w : Witness q bs)
+    (legal : bs.all (fun b => decide (b < 256)) = true) : accepts q bs = true := by
+  have bound : Octets bs := by
+    intro b hb
+    exact of_decide_eq_true (List.all_eq_true.mp legal b hb)
+  rw [← w.same] at bound ⊢
+  rw [accepts, roundTrip _ _ bound]
+  rfl
+
 #print axioms header_put
 #print axioms decode_packet
 #print axioms different
 #print axioms roundTrip
+#print axioms acceptsWitness
 end ToposProof.Wire
