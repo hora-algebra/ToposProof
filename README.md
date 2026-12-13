@@ -6,7 +6,7 @@
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
-**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Agda and Rocq](docs/portable.md) check the same three binaries for a predicative fragment.
+**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Agda](docs/common-semantics.md) now interprets all 23 rules in an arbitrary elementary topos. [Rocq](docs/portable.md) checks the earlier predicative fragment.
 
 ## Progress
 
@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 2 / 10 | 16 / 34 | 9 / 33 | 0 / 33 | **25 / 100** |
+| [Second](NEXT.md) | 2 / 10 | 22 / 34 | 9 / 33 | 0 / 33 | **31 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.

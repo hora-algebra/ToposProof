@@ -1,5 +1,7 @@
 # Replay in Lean, Agda and Rocq
 
+For current support for arbitrary elementary toposes, see the [common semantics](common-semantics.md). This page records the first programme.
+
 P5 · 12/12 at [07b74bd](https://github.com/hora-algebra/ToposProof/tree/07b74bd5ca889e846d939b6fc2d24767df8a2acd).
 The two [TPW/1](wire.md) inputs are identical across the three hosts.
 The semantics and the mechanism for checking derivations differ.
