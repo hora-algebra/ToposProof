@@ -97,6 +97,32 @@ class Linking(unittest.TestCase):
             link.modules(replace(plan, steps=()))
 
 
+    def test_identical_packet_reuse(self):
+        t = th.Theory(sdg.sdg())
+        p = link.plan(t, sdg.book(), ["KL_cancel"])
+        q = link.plan(t, sdg.book(), ["KL_cancel", "product_rule"])
+        # Packet names are irrelevant. The full serialized sequent and proof are the key.
+        renamed = replace(p, steps=tuple(replace(s, name="row" + str(i))
+                                         for i, s in enumerate(p.steps)))
+        pred = [("Past", renamed)]
+        src = link.modules(q, "Future", packed=True, predecessors=pred)[0][1]
+        self.assertIn("import Past\n", src)
+        self.assertEqual(src.count(":= Past.packet"), len(p.steps))
+        self.assertEqual(src.count("tpWitness%"), len(q.steps) - len(p.steps))
+        local = link.render(q, "Future", packed=True)
+        def fresh(text):
+            return [s for s in text.splitlines()
+                    if s.startswith(("def stmt", "def bytes", "def proof_", "theorem "))]
+        self.assertEqual(fresh(local), fresh(src))
+        miss = replace(p, steps=tuple(replace(s, data=s.data + b"x") for s in p.steps))
+        self.assertEqual(link.modules(q, "Future", packed=True,
+            predecessors=[("Past", miss)])[0][1], local)
+        for bad in ([("Past\\naxiom", p)], [("Future", p)], pred * 2, [("FuturePart0", p)]):
+            with self.assertRaises(ValueError):
+                link.modules(q, "Future", packed=True, predecessors=bad, budget=1)
+        with self.assertRaises(ValueError):
+            link.modules(q, "Future", predecessors=pred)
+
     def test_mismatched_predecessor(self):
         plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["KL_cancel"])
         last = plan.steps[-1]

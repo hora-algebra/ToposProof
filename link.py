@@ -81,11 +81,27 @@ def render(bundle, namespace="LinkedBook", *, packed=False):
     return modules(bundle, namespace, packed=packed, budget=None)[0][1]
 
 
-def modules(bundle, namespace="LinkedBook", *, packed=False, budget=48000):
+def packet_sources(predecessors, namespace):
+    """Untrusted hints for naming previously compiled witnesses with the same bytes."""
+    names = {namespace}
+    index = {}
+    for name, previous in predecessors:
+        tp.require(type(name) is str and re.fullmatch("[A-Z][A-Za-z0-9]*", name)
+                   and name not in names, "invalid or repeated predecessor")
+        names.add(name)
+        for i, step in enumerate(previous.steps):
+            index.setdefault(step.data, (name, i))
+    return index
+
+
+def modules(bundle, namespace="LinkedBook", *, packed=False, budget=48000, predecessors=()):
     """Group whole packets by wire size. Only the last module exports the target theorems."""
     tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
     tp.require(budget is None or type(budget) is int and budget > 0, "invalid module budget")
     tp.require(bundle.steps, "empty book")
+    tp.require(not predecessors or packed, "previous packets require packed generation")
+    sources = packet_sources(predecessors, namespace)
+    imports = set()
     writer = typed.Writer()
     packets = [wire.decode(s.data) for s in bundle.steps]
     context = packets[0].context
@@ -127,7 +143,14 @@ def modules(bundle, namespace="LinkedBook", *, packed=False, budget=48000):
         if packed:
             from backend.graph import Graph, octets
             data = octets(step.data)
-            witness = Graph().witness(packet)
+            if step.data in sources:
+                previous, number = sources[step.data]
+                imports.add(previous)
+                # Generate the expected Statement and the literal bytes afresh.
+                # No assumptions or input links from the old book are copied.
+                witness = f"{previous}.packet{number}"
+            else:
+                witness = Graph().witness(packet)
         else:
             data = str(list(step.data))
             proof = writer.proof(packet.proof, packet.goal, context, h)
@@ -160,6 +183,9 @@ theorem interpreted_{target} {{E : Base}} [Topos E] {{M : Model E}} (F : M.Theor
 #print axioms interpreted_{target}""")
     parts.append((namespace, writer.lines))
     module = "backend.Graph" if packed else "metatheory.Link"
+    if imports:
+        tp.require(imports.isdisjoint(name for name, _ in parts), "predecessor shadows module")
+        module += "".join("\nimport " + name for name in sorted(imports))
     files = []
     for name, lines in parts:
         defs = "\n".join(lines)

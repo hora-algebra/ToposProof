@@ -50,6 +50,22 @@ def check_parts(tmp):
            "Application type mismatch")
     reject(tmp, "CrossByte", parts[1][1], 'tpBytes% "84 ', 'tpBytes% "85 ', "type mismatch")
     print("PASS Series", len(parts), "modules", flush=True)
+    # Recheck all three old witnesses and a fresh consumer in a new book.
+    src["theorems"].append({"name": "first", "goal": ["top"],
+        "proof": ["first", ["eq", ["top"], ["top"]], ["use", "pair"]]})
+    q = link.plan(th.Theory(dict(sorts=[], operations={}, axioms={})), src, ["first"])
+    [(name, shared)] = link.modules(q, "Shared", packed=True, predecessors=[("Series", p)])
+    if shared.count(":= Series.packet") != 3 or shared.count("tpWitness%") != 1:
+        raise ValueError("unexpected sharing")
+    audit = run(tmp, name, shared, save=True)
+    replay_kernel(tmp, name)
+    if "Shared.interpreted_first" not in audit:
+        raise ValueError("missing imported theorem")
+    reject(tmp, "SharedByte", shared, 'tpBytes% "84 ', 'tpBytes% "85 ', "Type mismatch")
+    reject(tmp, "SharedPacket", shared, "Series.packet0", "Series.packet1", "Type mismatch")
+    reject(tmp, "SharedEdge", shared, ".cons proof_one", ".cons proof_two",
+           "Application type mismatch")
+    print("PASS Shared 3 reused and 1 fresh", flush=True)
 
 
 def check(tmp):

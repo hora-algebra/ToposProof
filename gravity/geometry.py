@@ -249,16 +249,22 @@ end ToposProof.Gravity.{name}Replay
 """
 
 
-def replay(tmp, paths, names, *, packed=False, budget=48000):
+def replay(tmp, paths, names, *, packed=False, budget=48000, share=False):
     if packed:
         from backend.graph import build
         build(tmp)
+    previous = []
     for name in names:
         bundle = checked(name)
         print(name, bundle.digest(), len(bundle.steps), "packets",
               sum(len(s.data) for s in bundle.steps), "bytes", bundle.axioms, flush=True)
         module = name + "Book"
-        files = link.modules(bundle, module, packed=packed, budget=budget)
+        files = link.modules(bundle, module, packed=packed, budget=budget, predecessors=previous)
+        if share:
+            index = link.packet_sources(previous, module)
+            reused = [s for s in bundle.steps if s.data in index]
+            print("Shared", len(reused), "packets", sum(len(s.data) for s in reused),
+                  "bytes", flush=True)
         for index, (part, src) in enumerate(files, 1):
             print(f"{part} ({index}/{len(files)})", flush=True)
             generic = run(tmp, part, src, save=True)
@@ -268,6 +274,8 @@ def replay(tmp, paths, names, *, packed=False, budget=48000):
                     f"ToposProof.Gravity.{name}Replay.{goal}" not in smooth):
                 raise ValueError("missing audit " + goal)
             print("PASS", goal, flush=True)
+        if share:
+            previous.append((module, bundle))
 
 
 def main():
@@ -275,18 +283,24 @@ def main():
     parser.add_argument("books", nargs="*", help=", ".join(BOOKS))
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--packed", action="store_true", help="share typed constructor graphs")
+    parser.add_argument("--share", action="store_true",
+                        help="import identical witnesses already checked in this packed run")
     parser.add_argument("--module-bytes", type=int, default=48000,
                         help="group whole packets by wire bytes per Lean module (0 for one file)")
     args = parser.parse_args()
     if set(args.books) - BOOKS.keys():
         parser.error("unknown book")
+    if args.share and not args.packed:
+        parser.error("--share requires --packed")
+    if args.share and len(set(args.books)) != len(args.books):
+        parser.error("each book can only be built once per run")
     if args.module_bytes < 0:
         parser.error("negative module size")
     with tempfile.TemporaryDirectory(prefix="toposproof-geometry-") as dest:
         tmp = Path(dest)
         verify(TRACKS, tmp, args.jobs)
         replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS,
-               packed=args.packed, budget=args.module_bytes or None)
+               packed=args.packed, budget=args.module_bytes or None, share=args.share)
 
 
 if __name__ == "__main__":
