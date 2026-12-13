@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 3 / 10 | 32 / 34 | 9 / 33 | 0 / 33 | **41 / 100** |
+| [Second](NEXT.md) | 5 / 10 | 32 / 34 | 22 / 33 | 0 / 33 | **54 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
@@ -85,6 +85,8 @@ In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metr
 
 [The smooth comparison](docs/classical-solutions.md) identifies the curvature read from the two orders of transport with the ordinary Riemann tensor. Chart solutions with a chosen observer correspond in both directions to smooth solutions, naturally under diffeomorphisms. Lean handles the comparison of atlases, gluing and global solution types. [The causal conditions](docs/causal-conditions.md) now use the internal frame and sign formulas, including in the comparison of time orientations. [G4–G6](NEXT.md#general-relativity) track the extension to families.
 
+[Families on a fixed chart](docs/solution-families.md) are represented by an object over the prescribed data. In the smooth model, its points at any sheaf $X$ correspond to solutions on $X\times R^4$ with differentiation only in the spacetime directions. This correspondence commutes with changes of parameter and satisfies descent.
+
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
 The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? Finding a [condition in the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) that explains this is an open research goal.
@@ -150,6 +152,8 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 [滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。[計量の符号数と観測者の時間的条件](docs/causal-conditions.md)も内部言語で表し、時間の向きだけを残したときの対応まで検証しました。
 
 アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。[双対数上の真空解](docs/dual-vacuum.md)では、普通の点で一致する二つの計量が一次係数で区別でき、しかも等長になることを確認しました。変分法や物質の理論の内部化などは[長期の課題](MILESTONES.md#beyond-the-first-release)です。
+
+[解の族](docs/solution-families.md)については、固定した4次元の座標空間で、解対象のパラメータ付きの点が、時空方向だけに微分する場の方程式の解に対応することを証明しました。パラメータを任意の層に取ることができ、パラメータの引き戻しと被覆上での貼り合わせにも対応します。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

@@ -1,0 +1,54 @@
+TOPOSPROOF AUDIT PASS modules=356 declarations=9972 public_theorems=3021 runtime_tags=10
+permitted axiom Quot.sound
+permitted axiom Classical.choice
+permitted axiom propext
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+FlatFamily ba7a4f4221c7e8e6f0ba1a9ecf9f16cb3307885a4785bb5444a2bb14cad1acd8 64 packets 489194 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_assoc', 'mul_comm', 'mul_one')
+Shared 0 packets 0 bytes
+PASS coordinate_system
+PASS observed_vacuum
+'ToposProof.Gravity.Dilation.Applied.chart_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Dilation.Applied.flat_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Dilation.Applied.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Dilation.Applied.vacua' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Dilation.Applied.isometric_vacua' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS chart_law
+PASS flat_law
+PASS family
+PASS vacua
+PASS isometric_vacua
+Overlap a397d8bb45f0d1ebeae520756ebd313e404efbf764f692bc959b6fa344cc47e1 47 packets 747733 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+Shared 12 packets 24593 bytes
+PASS curvature_change
+PASS overlap_residual
+'ToposProof.Gravity.Overlap.Applied.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Overlap.Applied.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Overlap.Applied.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS residual
+PASS change
+PASS smooth
+Families 7a6ab37623653452fe150181cab1a5f7702f51ff1c3f5e525281a35a19249da8 238 packets 1963017 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'describe_connection', 'describe_scalar', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero', 'two_halves')
+Shared 30 packets 62830 bytes
+PASS determined_auxiliary
+'ToposProof.Gravity.ChartProblem.Applied.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.ChartProblem.Applied.unique_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.ChartProblem.Applied.smooth_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.ChartProblem.Applied.smooth_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS law
+PASS unique_auxiliary
+PASS smooth_auxiliary
+PASS smooth_family
+'ToposProof.Gravity.Relative.Applied.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Relative.Applied.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Relative.Applied.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Relative.Applied.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToposProof.Gravity.Relative.Applied.vacuum_on_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS equivalence
+PASS natural
+PASS unique
+PASS glue
+PASS vacuum_on_product
+REJECT displaced_step ChangedSpacetimeShift.lean:41:2: error: Type mismatch
+REJECT equation_iff ChangedRelativeEquation.lean:36:4: error: Type mismatch
+REJECT realizes_iff ChangedRelativeSolutions.lean:29:35: error: unsolved goals
