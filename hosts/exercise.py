@@ -7,7 +7,7 @@ import sys
 from frontend.compiler import compile_module
 from frontend.expectation import read
 from frontend.interchange import PACKETS
-from hosts.emit import Agda
+from hosts.emit import Agda, Rocq
 from test_wire import pure_wires
 import toposproof as tp
 import wire
@@ -47,8 +47,19 @@ def coverage(data):
     return len(used)
 
 
+def corpus_digest(cases):
+    framed = b"".join(len(b).to_bytes(4, "big") + b for b in cases)
+    digest = sha256(framed).hexdigest()
+    if digest != "325d753ea1c3ac79af1fc0599627540d53d11524dbaf31adeef9094fb5bc5b51":
+        raise ValueError(f"changed TPW/1 corpus {digest}")
+    return digest
+
+
+
 def generate(dest, renderer, host, ext):
     cases = list(corpus())
+    digest = corpus_digest(cases)
+    print(host, "TPW/1 digest", digest, flush=True)
     print(host, len(cases), "cases covering", coverage(cases), "core rules", flush=True)
     modules = []
     for i, data in enumerate(cases):
@@ -90,6 +101,24 @@ def probe():
     return wire.encode(wire.Packet([], [["top"]], ["top"], ["truth"]), [])
 
 
+def wide_mutations(dest, renderer, cmd, ext):
+    data = (dest / "WideLocal.tpw2").read_bytes()
+    expected = read(ROOT / "examples/expected/Local.tp")[0]
+    agda = ext == ".agda"
+    cons = " ∷ " if agda else " :: "
+    mode = "wide" if agda else "Wide"
+    key = f"({mode} (appendBytes (123{cons}34"
+    # 84 has the redundant encoding 212 0 as a variable-length integer.
+    for name, old, new in (
+        ("WrongKey", key, key.replace("123", "124")),
+        ("Overlong", "84" + cons + "80", cons.join(["212", "0", "80"])),
+        ("ExtraToken", cons.join(["84", "80", "2"]), cons.join(["84", "80", "2", "0"])),
+    ):
+        mutation(dest, renderer.render(data, name, expected), old, new, [*cmd, name+ext],
+                 ["[UnequalTerms]" if agda else "Error", "stream mode bytes"])
+
+
+
 def agda(dest, cmd):
     renderer = Agda()
     modules = generate(dest, renderer, "agda", ".agda")
@@ -117,4 +146,39 @@ module At {o h} (E : Elementary o h) (atoms : Nat → Elementary.Obj E) where
     ):
         mutation(dest, renderer.render(probe(), name), old, new, [*cmd, name+".agda"],
                  ["[UnequalTerms]", diag])
+    wide_mutations(dest, renderer, cmd, ".agda")
     print("PASS Agda full semantics and replay", flush=True)
+
+
+def rocq(dest):
+    renderer = Rocq()
+    modules = generate(dest, renderer, "rocq", ".v")
+    src = """Require Import ToposLocal.
+""" + "".join(f"Require {name}.\n" for name in modules) + """
+Set Universe Polymorphism.
+Open Scope list_scope.
+
+(* Fix the formula independently of the generated proof. *)
+Definition pinned : Accept WideLocal.mode WideLocal.bytes (cover :: nil) diagonal :=
+  WideLocal.accepted.
+
+Theorem interpretedCover {E : Base} {T : Topos E} (atoms : nat -> Ob E) :
+    Epi (@bang E (atoms 0)) -> Holds (denote atoms diagonal).
+Proof. exact (closed atoms diagonal pinned). Qed.
+Print Assumptions interpretedCover.
+"""
+    (dest / "CheckAll.v").write_text(src)
+    cmd = ["rocq", "compile", "-q"]
+    for name in [*modules, "CheckAll"]:
+        print(f"Checking {name}.v", flush=True)
+        subprocess.run([*cmd, name + ".v"], cwd=dest, check=True)
+    for name, old, new, diag in (
+        ("OtherProof", "(DTruth (H := laws))", "(DHyp (H := laws) Here)", "stream mode bytes"),
+        ("MorePremises", "(TopF :: nil)", "(TopF :: TopF :: nil)", "stream mode bytes"),
+        ("FalseGoal", "conclusion : Fm gamma :=\n  TopF", "conclusion : Fm gamma :=\n  BotF",
+         "Deriv laws conclusion"),
+        ("WrongByte", "84 :: 80", "85 :: 80", "stream mode bytes"),
+    ):
+        mutation(dest, renderer.render(probe(), name), old, new, [*cmd, name+".v"], ["Error", diag])
+    wide_mutations(dest, renderer, cmd, ".v")
+    print("PASS Rocq full semantics and replay", flush=True)

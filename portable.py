@@ -15,6 +15,26 @@ def node(name, *args):
     return f"({name} {' '.join(args)})" if args else name
 
 
+def rocq_syntax(s, wrap):
+    # Only fixed constructor names and integers reach the renderer.
+    names = {
+        "atom": "TAtom", "one": "TOne", "prop": "TProp", "arr": "TArr", "prod": "TProd",
+        "var": "VarT", "vz": "VZ", "vs": "VS", "unit": "UnitT", "app": "AppT",
+        "pairT": "PairT", "appT": "AppT", "lam": "LamT", "small": "Small", "wide": "Wide",
+        "pair": "PairT", "leftProj": "FstT", "rightProj": "SndT",
+        "eq": "EqF", "top": "TopF", "bot": "BotF", "all": "AllF", "ex": "ExF",
+        "conj": "AndF", "disj": "OrF", "imp": "ImpF", "iff": "IffF",
+        "here": "Here", "there": "There", "productEta": "DEta", "unique": "DUnit",
+    }
+    for k in ("hyp truth absurd intro mp both first second left right cases gen inst "
+              "witness unpack same transport projL projR equiv beta ext").split():
+        names[k] = "D" + k[0].upper() + k[1:]
+
+    s = re.sub("[a-zA-Z]+", lambda m: names.get(m[0], m[0]), s)
+    s = s.replace("∷", "::").replace("[]", "nil")
+    return wrap(s.replace("{", "(").replace(" = ", " := ").replace("}", ")"))
+
+
 class Renderer:
     higher_order = False
 
@@ -162,23 +182,8 @@ class Renderer:
                                  break_long_words=False)
 
         if self.target == "rocq":
-            # Only fixed constructor names and integers reach the renderer.
-            names = {
-                "atom": "TAtom", "one": "TOne", "arr": "TArr", "prod": "TProd",
-                "var": "VarT", "vz": "VZ", "vs": "VS", "unit": "UnitT", "app": "AppT",
-                "pair": "PairT", "leftProj": "FstT", "rightProj": "SndT",
-                "eq": "EqF", "top": "TopF", "bot": "BotF", "all": "AllF", "ex": "ExF",
-                "conj": "AndF", "disj": "OrF", "imp": "ImpF", "iff": "IffF",
-                "here": "Here", "there": "There", "productEta": "DEta", "unique": "DUnit",
-            }
-            for k in ("hyp truth absurd intro mp both first second left right cases gen inst "
-                      "witness unpack same transport projL projR equiv").split():
-                names[k] = "D" + k[0].upper() + k[1:]
-
             def rocq(s):
-                s = re.sub("[a-zA-Z]+", lambda m: names.get(m[0], m[0]), s)
-                s = s.replace("∷", "::").replace("[]", "nil")
-                return wrap(s.replace("{", "(").replace(" = ", " := ").replace("}", ")"))
+                return rocq_syntax(s, wrap)
 
             stacks = "\n".join(f"Definition {k} : list (Fm {rocq(ctx)}) :=\n{rocq(h)}."
                                for k, ctx, h in self.environments)

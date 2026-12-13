@@ -4,7 +4,7 @@ import unittest
 
 from frontend.compiler import compile_module
 from frontend.expectation import read
-from hosts.emit import Agda
+from hosts.emit import Agda, Rocq
 from hosts.exercise import corpus, coverage
 from test_wire import invalid_wires
 import wire
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class FullHosts(unittest.TestCase):
-    hosts = (Agda,)
+    hosts = (Agda, Rocq)
 
     def test_core(self):
         packets = list(corpus())
@@ -27,6 +27,29 @@ class FullHosts(unittest.TestCase):
                 self.assertIn("accepted", src)
                 self.assertNotIn("postulate", src)
                 self.assertNotIn("Admitted", src)
+
+    def test_corpus_framing(self):
+        from hosts.exercise import corpus_digest
+        cases = list(corpus())
+        self.assertEqual(len(corpus_digest(cases)), 64)
+        with self.assertRaisesRegex(ValueError, "changed TPW/1"):
+            corpus_digest(cases[::-1])
+        with self.assertRaisesRegex(ValueError, "changed TPW/1"):
+            corpus_digest([cases[0] + cases[1], *cases[2:]])
+
+    def test_same_bytes(self):
+        import tempfile
+        from hosts.common import compare
+        from frontend.interchange import PACKETS
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            for name in PACKETS:
+                for prefix in ("Pinned", "Wide"):
+                    (root / (prefix + name + ".tpw2")).write_bytes(name.encode())
+            compare(root, root)
+            (root / "WideLocal.tpw2").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "different certificate for Local"):
+                compare(root, root)
 
     def test_bad_wire(self):
         for host in self.hosts:

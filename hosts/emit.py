@@ -10,7 +10,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from frontend.expectation import read
-from portable import Renderer, node
+from portable import Renderer, node, rocq_syntax
 import toposproof as tp
 import wire
 import wire2
@@ -120,15 +120,61 @@ module In {{o h}} (E : Elementary o h) (atoms : Nat → Elementary.Obj E) where
 """
 
 
+class Rocq(Higher):
+    def __init__(self):
+        super().__init__("rocq")
+
+    def output(self, name, ctx, stack, goal, mode, raw, derivation):
+        def rocq(s):
+            return rocq_syntax(s, wrap)
+
+        stacks = "\n".join(f"Definition {k} : list (Fm {rocq(g)}) :=\n{rocq(h)}."
+                           for k, g, h in self.environments)
+        return f"""Require Import ToposReplay.
+Set Universe Polymorphism.
+Open Scope list_scope.
+
+Definition gamma : Ctx :=
+{rocq(ctx)}.
+
+Definition laws : list (Fm gamma) :=
+{rocq(stack)}.
+
+Definition conclusion : Fm gamma :=
+{rocq(goal)}.
+
+Definition mode : Mode :=
+{rocq(mode)}.
+
+Definition bytes : Bytes :=
+{rocq(raw)}.
+
+{stacks}
+
+Definition tree : Deriv laws conclusion :=
+{rocq(derivation)}.
+
+Definition accepted : Accept mode bytes laws conclusion.
+Proof. refine (checked tree _). reflexivity. Defined.
+
+Theorem interpreted {{E : Base}} {{T : Topos E}} (atoms : nat -> Ob E) :
+    Entails atoms laws conclusion.
+Proof. exact (semantic accepted atoms). Qed.
+Print Assumptions interpreted.
+"""
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("host", choices=["agda"])
+    parser.add_argument("host", choices=["agda", "rocq"])
     parser.add_argument("certificate", type=Path)
     parser.add_argument("module")
     parser.add_argument("--expect", type=Path)
     args = parser.parse_args()
     expected = read(args.expect)[0] if args.expect else None
-    sys.stdout.write(Agda().render(args.certificate.read_bytes(), args.module, expected))
+    renderer = {"agda": Agda, "rocq": Rocq}[args.host]()
+    sys.stdout.write(renderer.render(args.certificate.read_bytes(), args.module, expected))
 
 
 if __name__ == "__main__":
