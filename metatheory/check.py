@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics",
            "Deduction", "Soundness", "Sequent", "Presheaf", "Classifier", "Actions", "LocalWitness",
            "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL", "ReplaySplit",
-           "Readback", "Description", "DescriptionExample", "Erasure", "ModelFailure", "Corpus")
+           "Readback", "Description", "DescriptionExample", "Erasure", "Splitting", "Summands", "ModelFailure", "Corpus")
 
 
 def build(tmp):
