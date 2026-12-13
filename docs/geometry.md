@@ -1,6 +1,6 @@
 # From infinitesimal transport to two traces
 
-[G1, second test](../MILESTONES.md#g1) · [Tangent fibres](axiomatic-sdg.md) · [Smooth model](smooth-model.md) · [Earlier coordinate conventions](../GR/Basic.lean)
+[G1, second test](../MILESTONES.md#g1) · [Metric compatibility](levi-civita.md) · [Source balance](bianchi.md) · [Tangent fibres](axiomatic-sdg.md) · [Smooth model](smooth-model.md) · [Earlier coordinate conventions](../GR/Basic.lean)
 
 The central result here is `chart_curvature`. Let $V=R^J$ be a coordinate space and let $\Gamma$ assign a bilinear map $V\times V\to V$ to each point. Two orders of infinitesimal parallel transport determine a **unique trilinear tensor** at every point. The definition quantifies over squares with an arbitrary mixed velocity. The proof computes the answer, eliminates the mixed velocity, and proves linearity of the answer. No curvature operation, derivative operator or curvature tensor axiom occurs in the signature.
 

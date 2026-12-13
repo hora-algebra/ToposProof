@@ -24,6 +24,8 @@ Two [worked examples](docs/p3.md) use the new theory layer. Translate the image 
 
 To check the Lean backend, run `python3 -B metatheory/check.py` with Lean 4.37.0-rc1. It reconstructs derivations from octets and derives [two categorical theorems](metatheory/Readback.lean), including KL cancellation with arbitrary changes of stage.
 
+In [a coordinate chart](docs/geometry.md), the internal proof recovers curvature from transport around an infinitesimal square. It [constructs the unique torsion-free connection preserving the metric](docs/levi-civita.md) and derives [the Bianchi identities and source balance](docs/bianchi.md). If the gravitational coupling varies, its derivative contributes to the balance.
+
 ## One proof in several models
 
 Take a linear map $e:V\to V$ with $e^2=e$. Every vector has a canonical decomposition
@@ -61,10 +63,10 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 | Track | Score | Check |
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
-| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 7 / 25 | [Derive a Levi-Civita law, curvature from transport and both traces](docs/geometry.md). |
+| [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 13 / 25 | [Derive the source balance](docs/bianchi.md) and [verify KL on smooth sheaves](docs/smooth-model.md). |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 25 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
-[Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
+**88/100 across 10 completed milestones and one partial milestone.** [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
 The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P6 passed the project tests. [Replay 0.1.0](docs/release.md) from a clean source tree. See the [host comparison](docs/portable.md) for the scope of each backend.
 
@@ -102,7 +104,7 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 一般相対論の基礎として、[滑らかな層モデル](docs/smooth-model.md)でKL消去、微分係数の存在と一意性、積の微分則の4件の証明書を検査しました。無限小をもう一つ加えて初めて見える混合項を使い、一つの段階だけで全称量化を判定すると誤る例も証明しました。
 
-[局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。座標変換を通じてこれらを貼り合わせる問題は、別に扱います。
+[局所座標での幾何](docs/geometry.md)では、無限小の二通りの平行移動の差が一意な三重線形の曲率を定めることを内部言語で証明しました。計量の無限小変化からレヴィ・チヴィタ接続の係数を決定し、曲率からリッチ曲率とスカラー曲率を作る二段階の縮約も検証しました。[計量を保つ接続の一意性](docs/levi-civita.md)と[ビアンキ恒等式から場の方程式の収支式を導く証明](docs/bianchi.md)も検査しました。結合が変化すると、その微分に比例する項が残ります。座標変換を通じてこれらを貼り合わせる問題は、別に扱います。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

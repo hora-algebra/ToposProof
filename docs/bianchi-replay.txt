@@ -1,0 +1,107 @@
+Selected output from six fresh builds of the internal geometry proofs.
+Each revision below used the command in docs/bianchi.md. Selections include
+the module audit, the two rejection controls and all plan and result lines.
+
+8f09307c809387790a6b4468086a21da1c48e16d
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Second 07d02904d4c91cafbae382b671b057833df099405f78a9d77aadefd729efe4eb 42 packets 140106 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_comm', 'mul_one')
+PASS second_bianchi
+PASS covariant_skew
+Variation 27826c4969cc2bb6ce790f05d9311e43f93e0d301d9fe653bba98c8a50842a69 68 packets 194379 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS connection_derivative_exists
+PASS connection_derivative_unique
+PASS tensor_derivative_exists
+PASS tensor_derivative_unique
+PASS hessian_symmetric
+PASS curvature_coefficients
+PASS curvature_derivative
+Identities b299269c54c96b27f821addf7aa729bf0fbf63f9f5aed212730e46493e78ab63 103 packets 433394 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero')
+PASS unique_curvature_field
+PASS unique_covariant_field
+PASS chart_second_bianchi
+
+653eea29be3b59c49bdf7f5cea80b60428a9b636
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Parallel 27bacc450459919817ff06b1ceff29a3a74f8de01f73cba7c79b845002edfe33 24 packets 26384 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS outward_linear
+PASS inward_linear
+PASS outward_inward
+PASS inward_outward
+Carried a51a2d051a0b6ba59c06825e666cf3d2c26415f7f76a45da19fbae51f1f2ef79 25 packets 62846 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS carried_curvature
+Holonomy 1e74e607766f7fed39d646f13e3fe960c668c26f5a692e778edb833ddec55ba2 39 packets 116252 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS skew_from_square
+PASS isometries_agree
+PASS route_displacement
+PASS curvature_skew_adjoint
+
+0a973b990a005cfbdcd8207c06434fd0ec9d7726
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Adjoint 0ec93a942e67a9019d62b45ebecd16a16894f04d89104b6deeb6bad6bdf2689e 65 packets 250369 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS edge_isometry
+PASS transported_derivative
+PASS first_order_skew
+PASS derivative_skew_adjoint
+Contracted b7cee2701c6a60aace2dcdd3b0c6d6193c4a5f0b27ea7b511b7943f3cdee61db 26 packets 43335 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_comm', 'mul_one')
+PASS contracted_bianchi
+PASS contracted_pair
+PASS count_twice
+Moving a2d639daa4d182c21c67086d17820ffdaa995f739b9f212bd63cedc79d62028b 30 packets 45998 bytes ('add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS frame_transport
+PASS dual_transport
+PASS edge_change
+PASS edge_lift
+PASS trace_variation
+Rates 31698d0a42625c17555791cd566e02defe489a8f4448b4ea6f610b2aa2b4dc1c 9 packets 55469 bytes ()
+PASS ricci_variation
+PASS scalar_dual_frame
+PASS scalar_variation
+TraceField e81775fa2ab0cce71b21c6c5fb9eca3a9b3632108cd61a472a99b2b17eae858e 45 packets 216294 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS ricci_jet_exists
+PASS ricci_jet_is_trace
+PASS differentiate_scalar
+PASS scalar_from_divergence
+
+676070756a3d35f9072d2af2ff43fd7cbe9e375f
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Balance d9ded5f896f17ff5a73c11508d730ee0144cbb480134dc304fcc0c29fcf261ef 218 packets 1241665 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero')
+PASS trilinear_field
+PASS unique_covariant_ricci
+PASS contracted_field
+
+d54d8f03500b4408100ad5c8b6979814ca1bc7bd
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Stress 794c1525fa6f16de2f5c42eb6621094c09aaecb01db229112406e68008d90ea8 43 packets 94214 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'square_zero')
+PASS covariant_pair_exists
+PASS linear_scalar_jet
+PASS covariant_product
+PASS divergence_product
+Einstein a897273dba6bd89253e870235d8e589155cbb68465a5016310656b9fd4ee17a6 44 packets 116177 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero', 'two_halves')
+PASS divergence_offset
+PASS divergence_einstein
+Conservation 6c9cb85a9c9324b7248939dd2e79c4969b53fe4b530ec52fba2fc2263c8907c6 73 packets 254397 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero', 'two_halves')
+PASS variable_coupling
+PASS field_balance
+PASS energy_momentum
+PASS conservation_of_regular
+PASS stationary_from_conservation
+PASS regular_nilpotent
+
+ed6d7af95ad3ae5c9f135fa32bc0631a396c78ff
+TOPOSPROOF AUDIT PASS modules=181 declarations=5344 public_theorems=1761 runtime_tags=9
+REJECT added axiom extraAssumption
+REJECT unsafe declaration unaudited
+Equation d89e494cacece00d96da79b1a15a83822e0fa9f4a518f490a49ad7427ee926fb 253 packets 1659161 bytes ('KL', 'add_assoc', 'add_comm', 'add_neg', 'add_zero', 'covers', 'describe', 'dist', 'mul_assoc', 'mul_comm', 'mul_one', 'square_zero', 'two_halves')
+PASS variable_source
+PASS constant_source
+PASS conserved_source
