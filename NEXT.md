@@ -8,10 +8,10 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 | Track | Milestones | Accepted |
 |---|---|---:|
-| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 22 / 34 |
+| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 30 / 34 |
 | General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 9 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 2 of 10 milestones | 31 / 100 |
+| Total | 3 of 10 milestones | 39 / 100 |
 
 ## Platform
 
@@ -39,11 +39,11 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 **Common semantics · 14 points**
 
-[Agda proof and replay](docs/common-semantics.md#agda-replay)
+[Semantics](docs/common-semantics.md) · [Reproduction in Lean, Agda and Rocq](docs/common-semantics.md#three-host-replay)
 
 - [x] **6** Interpret all core rules in arbitrary elementary toposes in Agda, including the classifier, abstraction, extensionality, equality elimination and local existence.
-- [ ] **6** Interpret the same rules in arbitrary elementary toposes in Rocq with the same checks.
-- [ ] **2** Replay the same certificate to the same sequent in Lean, Agda and Rocq. Include existential elimination valid in a model where no global choice of witness exists.
+- [x] **6** Interpret the same rules in arbitrary elementary toposes in Rocq with the same checks.
+- [x] **2** Replay the same certificate to the same sequent in Lean, Agda and Rocq. Include existential elimination valid in a model where no global choice of witness exists.
 
 ### P10
 

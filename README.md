@@ -6,7 +6,7 @@
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
-**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Agda](docs/common-semantics.md) now interprets all 23 rules in an arbitrary elementary topos. [Rocq](docs/portable.md) checks the earlier predicative fragment.
+**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Lean, Agda and Rocq](docs/common-semantics.md#three-host-replay) interpret all 23 rules in arbitrary elementary toposes. All three check the same proof of local existence. Lean also exhibits an example where the object has no global point.
 
 ## Progress
 
@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 2 / 10 | 22 / 34 | 9 / 33 | 0 / 33 | **31 / 100** |
+| [Second](NEXT.md) | 3 / 10 | 30 / 34 | 9 / 33 | 0 / 33 | **39 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
@@ -133,11 +133,13 @@ python3 check.py --jobs 3
 
 ## 日本語
 
+[第一期](MILESTONES.md)は、独立した証明検査器を作り、一般相対論と表現論で使えることを確かめた12項目です。**[第二期](NEXT.md)は、そのあとに設定した10項目の開発計画です。** 第一の課題は、手で書いた証明を三つの証明支援系で同じ意味に解釈することです。一般相対論では、パラメータとともに変化する解や線形化方程式を扱います。表現論では、内部での有限性と通常の有限表現型の関係を調べます。それぞれの期に100点を配分し、再検証できた項目の点を集計します。物理学や数学の何割が解明されたかを表す数字ではありません。
+
 [第1期](MILESTONES.md)では、証明の検査、トポスでの解釈、一般相対論と表現論への応用の12項目に合格しました。[第2期](NEXT.md)は、その後に追加した10項目の開発計画です。[進捗表](#progress)では両者を独立に採点します。100点という数字は、その計画の試験をすべて通過したことを示します。
 
 [新しい入力言語](docs/source.md)では、変数や補題に名前をつけて証明を書けます。たとえば [Disk.tp](examples/source/Disk.tp) のKL消去則を試すには、上の [Run a proof](#run-a-proof) を実行してください。検査には Python 3.11 以上と標準ライブラリを使います。
 
-ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。さらに、離散体上の一次元空間で全ての内部部分空間への線形射影が存在することと、内部排中律が同値になることを証明しました。[整数作用の例](docs/representations.md#a-projection-that-exists-internally)では、部分空間への射影が内部で存在しても、大域的な同変射影が存在しないことを同じ式で確かめました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
+ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Lean・Agda・Rocq のすべてで、[全23規則の健全性と同一の証明書](docs/common-semantics.md#three-host-replay)を検査しました。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。さらに、離散体上の一次元空間で全ての内部部分空間への線形射影が存在することと、内部排中律が同値になることを証明しました。[整数作用の例](docs/representations.md#a-projection-that-exists-internally)では、部分空間への射影が内部で存在しても、大域的な同変射影が存在しないことを同じ式で確かめました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
 
 さらに、[古典的な表現論との比較](docs/comparison-rep.md)で、複素数上の各頂点有限次元の直既約モデルを外部の同型で分類しました。矢印が1本なら同型類はちょうど3個です。平行な矢印が2本の場合には、複素数で区別できる無限族を構成しました。
 
