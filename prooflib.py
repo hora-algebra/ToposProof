@@ -196,5 +196,22 @@ class Book:
     def __getitem__(self, key):
         return self.refs[key]
 
+    def include(self, source):
+        """Share identical source rows. Import no axioms and trust no acceptance flags."""
+        if set(source) != {"theorems"}:
+            raise ValueError("expected a theorem book")
+        previous = {row["name"]: row for row in self.rows}
+        seen = set()
+        for row in source["theorems"]:
+            if set(row) != {"name", "goal", "proof"} or row["name"] in seen:
+                raise ValueError("malformed or duplicate theorem")
+            name = row["name"]
+            seen.add(name)
+            if name in previous:
+                if row != previous[name]:
+                    raise ValueError("conflicting theorem " + name)
+                continue
+            self.add(name, Fact(row["goal"], row["proof"]))
+
     def source(self):
         return {"theorems": self.rows}

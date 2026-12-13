@@ -38,6 +38,33 @@ class Linking(unittest.TestCase):
         self.assertEqual(len(plan.steps), 11)
         self.assertIn("proof_KL_cancel.in_model F", link.render(plan))
 
+    def test_reuse_rechecks_original_rows(self):
+        from prooflib import Book
+        inputs = sdg.sdg()
+        src = sdg.book()
+        target = ["product_rule"]
+        report = link.plan(th.Theory(inputs), src, target).digest()
+        b = Book(inputs["axioms"])
+        b.include(src)
+        b.include(sdg.book())
+        self.assertEqual(report, link.plan(th.Theory(inputs), b.source(), target).digest())
+        changed = sdg.book()
+        changed["theorems"][-1]["proof"] = ["truth"]
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            b.include(changed)
+        with self.assertRaises(ValueError):
+            b.include({"theorems": src["theorems"][:1] * 2})
+        with self.assertRaises(ValueError):
+            b.include(dict(src, axioms={"extra": ["top"]}))
+        with self.assertRaises(ValueError):
+            b.include({"theorems": [{"name": "KL", "goal": ["top"], "proof": ["truth"]}]})
+        # A malformed first occurrence must still fail in the kernel.
+        raw = Book(inputs["axioms"])
+        raw.include(changed)
+        with self.assertRaises(ValueError):
+            link.plan(th.Theory(inputs), raw.source(), target)
+
+
     def test_module_boundaries(self):
         plan = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["product_rule", "KL_cancel"])
         for packed in (False, True):

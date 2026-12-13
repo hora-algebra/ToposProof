@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from prooflib import app, arr, beta, Book, eq, forall, hyp, imp, lam
+from prooflib import app, arr, beta, binder, Book, eq, forall, hyp, imp, lam
 from . import algebra, summation
 from .jets import beta_args
 from .koszul import J, V, ext, signature, slots
@@ -51,8 +51,10 @@ def trace(s, x, p, L):
 
 
 def trace_law(s, L, u):
-    return forall([("x", BASIS), ("p", COORDS)], imp(
-        frame(s, "x", "p"), eq(trace(s, "x", "p", L), u)))
+    x = binder("x", s, L, u)
+    p = binder("p", s, L, u, x)
+    return forall([(x, BASIS), (p, COORDS)], imp(
+        frame(s, x, p), eq(trace(s, x, p, L), u)))
 
 
 def left_matrix(x, p, y, q, L):
