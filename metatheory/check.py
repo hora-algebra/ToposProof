@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("Substitution", "Category", "Logic", "Existence")
+MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics")
 
 
 def build(tmp):
