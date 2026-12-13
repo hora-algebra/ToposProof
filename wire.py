@@ -246,6 +246,7 @@ def main():
         parser_k.add_argument("input", type=Path)
         if k == "lean":
             parser_k.add_argument("--namespace", default="Replay")
+            parser_k.add_argument("--discharge-descriptions", action="store_true")
     args = parser.parse_args()
     if args.cmd == "pack":
         cert = tp.load(args.certificate)

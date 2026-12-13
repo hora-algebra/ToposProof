@@ -1,5 +1,8 @@
 """An accepted total functional relation needs no extra topos law."""
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from developments.description import description
@@ -41,3 +44,15 @@ class Description(unittest.TestCase):
 
     def test_examples(self):
         self.assertEqual((ROOT / "metatheory/DescriptionExample.lean").read_text(), example())
+
+    def test_lean_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp, "proof.tpw")
+            src.write_bytes(packet())
+            args = [sys.executable, "-I", "-S", "-B", str(ROOT / "wire.py"), "lean",
+                    str(src), "--namespace", "Example"]
+            for discharge in (False, True):
+                cmd = args + (["--discharge-descriptions"] if discharge else [])
+                out = subprocess.check_output(cmd, cwd=tmp, text=True)
+                self.assertEqual(out, wire.lean(packet(), "Example", discharge) + "\n")
+                self.assertEqual("theorem reduced" in out, discharge)
