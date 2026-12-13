@@ -16,7 +16,8 @@ from verify_lean import verify
 
 RESULTS = ("certificate", "local_geometry", "perfect", "smooth_comparison",
            "global_equation", "solutions", "comparison_agrees", "covariance", "square_readout",
-           "observed_curvature", "square_iff")
+           "observed_curvature", "square_iff", "causal_solutions", "causal_agrees",
+           "causal_covariance", "orientations", "orientation_law", "oriented_covariance")
 
 
 def application(bundle):
@@ -29,7 +30,7 @@ def application(bundle):
         rule = name.title().replace("_", "")
         tests.append(f"theorem same_{name} : PatchBook.goal_{name} = {rule}.goal := rfl")
         inputs.append(f"  {name} := (same_{name} ▸ PatchReplay.{name} Four.I)")
-    return ("import comparison.Covariance\nimport comparison.MixedRead\n" + geometry.bridge("Patch", bundle) + """
+    return ("import comparison.Causal\nimport comparison.MixedRead\n" + geometry.bridge("Patch", bundle) + """
 namespace ToposProof.Gravity.Jet.Applied
 open GR.Synthetic GR.Synthetic.Formal GR.Synthetic.Spacetime Four Coordinates Chart
 open scoped ContDiff Manifold
@@ -98,6 +99,35 @@ theorem covariance (d : N ≃ₘ⟮𝓘(ℝ, K → ℝ), 𝓘(ℝ, K → ℝ)⟯
     solutions _ _ _ (ordinaryTransfer (rechart d) Λ κ S z) =
       pull (rechart d) Λ κ S certificate (solutions Λ κ S z) :=
   diffeomorphism Λ κ S certificate d z
+
+def causal_solutions : SmoothSpacetimes Λ κ S ≃ Causal.Solutions Λ κ S :=
+  Causal.correspondence Λ κ S certificate
+
+theorem causal_agrees (z : SmoothSpacetimes Λ κ S) :
+    Equation.toPlots Λ κ S (toGlobal Λ κ S certificate
+      (Causal.toJet Λ κ S (causal_solutions Λ κ S z))) = Formal.correspondence Λ κ S z :=
+  Causal.agrees Λ κ S certificate z
+
+theorem causal_covariance (d : N ≃ₘ⟮𝓘(ℝ, K → ℝ), 𝓘(ℝ, K → ℝ)⟯ M)
+    (z : SmoothSpacetimes Λ κ S) :
+    causal_solutions _ _ _ (ordinaryTransfer (rechart d) Λ κ S z) =
+      Causal.pull Λ κ S certificate (rechart d) (causal_solutions Λ κ S z) :=
+  Causal.natural Λ κ S certificate (rechart d) z
+
+def orientations : Quotient (smoothOrientation Λ κ S) ≃
+    Quotient (Causal.orientation Λ κ S certificate) :=
+  Causal.oriented Λ κ S certificate
+
+theorem orientation_law (z w : Causal.Solutions Λ κ S) :
+    (Causal.orientation Λ κ S certificate).r z w ↔
+      z.val.1 = w.val.1 ∧ Order.CrossNegative z.val.1.val z.val.2 w.val.2 :=
+  Causal.orientation_iff Λ κ S certificate z w
+
+theorem oriented_covariance (d : N ≃ₘ⟮𝓘(ℝ, K → ℝ), 𝓘(ℝ, K → ℝ)⟯ M)
+    (z : Quotient (smoothOrientation Λ κ S)) :
+    orientations _ _ _ (ordinaryOrientedTransfer (rechart d) Λ κ S z) =
+      Causal.pullOriented Λ κ S certificate (rechart d) (orientations Λ κ S z) :=
+  Causal.oriented_natural Λ κ S certificate (rechart d) z
 
 """ + "\n".join(f"#print axioms {n}" for n in RESULTS) + """
 end

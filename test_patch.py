@@ -40,6 +40,10 @@ class JetProof(unittest.TestCase):
         self.assertIn("theorem certificate : Certified where", source)
         self.assertIn("theorem covariance", source)
         self.assertIn("def solutions : SmoothSpacetimes", source)
+        self.assertIn("def causal_solutions : SmoothSpacetimes", source)
+        self.assertIn("Causal.correspondence Λ κ S certificate", source)
+        self.assertIn("Order.CrossNegative z.val.1.val z.val.2 w.val.2", source)
+        self.assertIn("Causal.oriented_natural Λ κ S certificate (rechart d) z", source)
         for name in replay.RESULTS:
             self.assertIn(f"#print axioms {name}\n", source)
 

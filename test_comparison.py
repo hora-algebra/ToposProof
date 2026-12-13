@@ -29,6 +29,8 @@ class Residual(unittest.TestCase):
                          "comparison.Smooth", "comparison.Atlas", "comparison.Curvature",
                          "comparison.Derivative", "comparison.CoordinateSyntax",
                          "comparison.Applied", "comparison.Covariance",
+                         "comparison.FrameDescent", "comparison.Causal",
+                         "comparison.SignTest", "comparison.TimeLaws",
                          "comparison.MixedRead", "comparison.Shift", "comparison.Along",
                          "comparison.JetSyntax", "comparison.Specialize"} <= set(modules))
         self.assertTrue({"GR.SheafCorrespondence", "metatheory.Link", "gravity.Koszul",
