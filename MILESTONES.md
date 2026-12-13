@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 2 of 12 milestones accepted. Core 14/50, gravitation 0/25, representation theory 0/25.
+**13 December 2026** — 3 of 12 milestones accepted. Core 22/50, gravitation 0/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -37,8 +37,10 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 **User-defined theories · 8 points** — P1–P2
 
-- [ ] **4** Support fresh sorts, operations, axioms and theory interpretations. Check that operations have the declared types and that an interpretation validates the source axioms.
-- [ ] **4** Report transitive dependencies. Remove Kock–Lawvere (KL) from a theory and reject its dependent certificate while accepting a ring identity independent of KL.
+[Interpretation and KL deletion evidence](docs/p3.md) · [Theory format](docs/theory.md)
+
+- [x] **4** Support fresh sorts, operations, axioms and theory interpretations. Check that operations have the declared types and that an interpretation validates the source axioms.
+- [x] **4** Report transitive dependencies. Remove Kock–Lawvere (KL) from a theory and reject its dependent certificate while accepting a ring identity independent of KL.
 
 ### P4
 

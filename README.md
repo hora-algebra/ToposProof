@@ -6,7 +6,7 @@
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
-**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. User theories, general topos semantics and replay in Lean, Agda and Rocq remain future work.
+**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. General topos semantics and replay in Lean, Agda and Rocq remain future work.
 
 ## Run a proof
 
@@ -17,6 +17,8 @@ python3 -B -m unittest -v
 ```
 
 The [proof](examples/idempotent.json) shows that the image of an idempotent map is exactly its fixed-point predicate. The second command prints the checked theorem with numerical variable indices. [Replay evidence and limitations](docs/p1-p2.md).
+
+Two [worked examples](docs/p3.md) use the new theory layer. Translate the image proof along a retraction, or [derive Kock–Lawvere cancellation](developments/sdg.py) and check exactly what breaks when the axiom is removed.
 
 ## What would one proof buy us?
 
@@ -50,13 +52,13 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 
 | Track | Score | Check |
 |---|---:|---|
-| [P1–P6 · Language and verification](MILESTONES.md#platform) | 14 / 50 | Recheck a certificate independently and reject a tampered derivation. |
+| [P1–P6 · Language and verification](MILESTONES.md#platform) | 22 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 0 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
 | [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 0 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
-The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 and P2 passed the project tests. P3 is next.
+The earlier [GR rubric](ROADMAP.md) assessed the mathematical coverage of a Lean project. Its 64.4/100 remains a historical result. The new score measures a standalone prover and its first two applications. P1 through P3 passed the project tests. P4 concerns soundness for arbitrary elementary toposes.
 
 ## Where this work fits
 
@@ -86,7 +88,7 @@ python3 check.py --jobs 3
 
 ## 日本語
 
-ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。Lean・Agda・Rocq での再検査を計画しています。
+ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。Lean・Agda・Rocq での再検査を計画しています。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
