@@ -38,3 +38,11 @@ class ScalarModel(unittest.TestCase):
         self.assertIn("covers", premises["derivative_exists"])
         self.assertNotIn("KL", premises["product_rule"])
         self.assertIn("square_zero", premises["product_rule"])
+
+    def test_generated_imports(self):
+        from gravity.replay import SCALAR, TRACKS, selected
+        from verify_lean import IMPORT, sources
+        _, graph = sources(TRACKS)
+        for name, src, _ in selected(SCALAR):
+            with self.subTest(target=name):
+                self.assertLessEqual(set(IMPORT.findall(src)), graph.keys())

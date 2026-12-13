@@ -17,6 +17,7 @@ import typed
 from verify_lean import verify
 import wire
 
+TRACKS = ["gravity", "metatheory"]  # typed.Writer imports metatheory.Erasure
 SCALAR = ("KL_cancel", "derivative_exists", "derivative_unique", "product_rule")
 NAMES = {"KL": "kl", "square_zero": "square"}
 DIGESTS = ROOT / "gravity/packets.sha256"
@@ -87,7 +88,7 @@ def main():
         p.error("unknown target")
     with tempfile.TemporaryDirectory(prefix="toposproof-smooth-") as dest:
         tmp = Path(dest)
-        verify(["gravity"], tmp, args.jobs)
+        verify(TRACKS, tmp, args.jobs)
         replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.targets or SCALAR)
 
 
