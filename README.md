@@ -52,6 +52,8 @@ A proof may use a new axiom without first building a model. Applying that proof 
 | **B · Where do the axioms hold?** | Verify the line, square-zero infinitesimals and microlinearity assumptions in a smooth sheaf model. | Interpret a constant field and its vector spaces in sets, group actions and quiver presheaves. |
 | **C · What does the interpretation recover?** | Compare with smooth Lorentzian geometry and Einstein solutions under changes of coordinates. | Recover ordinary representations, their morphisms and concrete finite and infinite families of indecomposables. |
 
+[The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
+
 The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? Finding a [condition in the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) that explains this is an open research goal.
 
 ## Milestones
@@ -60,7 +62,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
-| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 21 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
+| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 25 / 25 | [Compare internal vector spaces with group and quiver representations](docs/comparison-rep.md). |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
@@ -95,6 +97,8 @@ python3 check.py --jobs 3
 ## 日本語
 
 ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。さらに、離散体上の一次元空間で全ての内部部分空間への線形射影が存在することと、内部排中律が同値になることを証明しました。[整数作用の例](docs/representations.md#a-projection-that-exists-internally)では、部分空間への射影が内部で存在しても、大域的な同変射影が存在しないことを同じ式で確かめました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
+
+さらに、[古典的な表現論との比較](docs/comparison-rep.md)で、複素数上の各頂点有限次元の直既約モデルを外部の同型で分類しました。矢印が1本なら同型類はちょうど3個です。平行な矢印が2本の場合には、複素数で区別できる無限族を構成しました。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

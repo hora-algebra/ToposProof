@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 8 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 21/25.
+**13 December 2026** — 9 of 12 milestones accepted. Core 50/50, gravitation 3/25, representation theory 25/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -126,10 +126,10 @@ Test the path from the same serialized certificate to the interpreted theorem. E
 
 **C · Classical representation comparison · 8 points** — R1–R2
 
-[Equivalences and replay](docs/comparison-rep.md)
+[Equivalences, classification and the nonsplit extension](docs/comparison-rep.md)
 
 - [x] **4** Prove equivalences of categories with group representations and representations of the opposite quiver, including morphisms and inverse laws. Specify the left/right convention.
-- [ ] **4** Recover the one-arrow and parallel-arrow tests below over the complex numbers, and compare the integer action with its classical nonsplit extension.
+- [x] **4** Recover the one-arrow and parallel-arrow tests below over the complex numbers, and compare the integer action with its classical nonsplit extension.
 
 ## First experiments
 
