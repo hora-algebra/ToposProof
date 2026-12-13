@@ -32,7 +32,9 @@ $$
 v=(v-ev)+ev,\qquad V\cong\ker e\oplus\operatorname{im}e.
 $$
 
-In sets this splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. [The internal proof](docs/linear.md) never chooses a basis. All three hosts recheck its additive inverse laws. The [first experiments](MILESTONES.md#first-experiments) also test what goes wrong when a proof silently assumes that a local choice can be made globally.
+In sets this splits a vector space. In a topos of group actions, the same argument splits a representation when $e$ is equivariant. In a quiver, the splittings commute with every arrow because $e$ does. [The internal proof](docs/linear.md) never chooses a basis. All three hosts recheck its additive inverse laws. Lean also checks the full proof.
+
+There is a sharp logical difference between splitting a given idempotent and finding projections onto arbitrary subspaces. Even on a discrete field viewed as a one-dimensional space over itself, the assertion that every internal subspace admits a linear retraction is [equivalent to internal excluded middle](docs/linear.md#a-sharp-test-in-rank-one). The [first experiments](MILESTONES.md#first-experiments) also test what goes wrong when a proof silently assumes that a local choice can be made globally.
 
 ## How a proof should travel
 
@@ -58,7 +60,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 |---|---:|---|
 | [P1–P6 · Language and verification](MILESTONES.md#platform) | 50 / 50 | Recheck a certificate independently and reject a tampered derivation. |
 | [G1–G3 · General relativity](MILESTONES.md#general-relativity) | 3 / 25 | Derive cancellation from Kock–Lawvere and detect a faulty interpretation of universal quantification. |
-| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 4 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
+| [R1–R3 · Representation theory](MILESTONES.md#representation-theory) | 10 / 25 | Interpret the same idempotent splitting proof in sets and one-arrow presheaves. |
 
 [Acceptance tests and dependencies](MILESTONES.md) · [GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones)
 
@@ -92,7 +94,7 @@ python3 check.py --jobs 3
 
 ## 日本語
 
-ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
+ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。さらに、離散体上の一次元空間で全ての内部部分空間への線形射影が存在することと、内部排中律が同値になることを証明しました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 

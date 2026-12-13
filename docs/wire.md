@@ -153,3 +153,33 @@ typed syntax of the established formula. The [regression](../metatheory/Descript
 supplies an extra hint for a premise whose uniqueness condition was
 replaced by truth. This premise survives filtering. The original ToposProof
 certificate and its dependency audit still include the description premise.
+
+## Typed witnesses for large packets
+
+The first attempt to replay the 31,151-octet [complement proof](linear.md)
+by reducing the complete parser in one equality exceeded recursion and
+memory limits. The alternative renderer factors the typed proof into a
+sequence of shared terms and derivations.
+
+```sh
+d=$(mktemp -d)
+python3 -I -S -B typed.py certificates/split.tpw --namespace Splitting > "$d/Splitting.lean"
+python3 -I -S -B metatheory/replay.py
+```
+
+The first command prints Lean source into a file for inspection. The
+second independently builds the support modules and checks generated
+examples from scratch. The [renderer](../typed.py) has no privilege.
+The Lean kernel checks each rule in [Deriv](../metatheory/Deduction.lean).
+A [Witness](../metatheory/Erasure.lean) must inhabit the supplied sequent
+and prove that erasing the typed tree, including annotations, gives the
+**entire supplied list of octets**, starting at the header. The example
+suite includes all 23 rules and a proof that changing the last hypothesis
+position in the image example changes its erasure.
+
+Both paths use the same semantic soundness theorem. They give independent
+checks for concrete packets. There is no proved round-trip theorem for
+all possible inputs. The erasure writer works on natural numbers and
+has no separate range check. For exchange, supply a genuine octet string.
+Changing both the input and the claimed theorem is outside the trust
+boundary. Pin the original input and inspect the interpretation.
