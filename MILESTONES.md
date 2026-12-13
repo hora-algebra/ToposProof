@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**Baseline · 13 December 2026** — 0 of 12 milestones accepted. Core 0/50, gravitation 0/25, representation theory 0/25.
+**13 December 2026** — 2 of 12 milestones accepted. Core 14/50, gravitation 0/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -17,19 +17,21 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 ## Platform
 
+[P1 and P2 replay evidence](docs/p1-p2.md) · [Language reference](docs/core.md)
+
 ### P1
 
 **Internal language · 6 points** — no prerequisites
 
-- [ ] **3** Specify contexts, typed terms, products, exponentials, truth values, comprehension, equality and intuitionistic higher-order deduction. Make the natural numbers object, excluded middle and choice explicit extensions.
-- [ ] **3** Verify capture-avoiding substitution, weakening and the substitution lemma. Include a nested-binder test where naïve substitution would capture a free variable.
+- [x] **3** Specify contexts, typed terms, products, exponentials, truth values, comprehension, equality and intuitionistic higher-order deduction. Make the natural numbers object, excluded middle and choice explicit extensions.
+- [x] **3** Verify capture-avoiding substitution, weakening and the substitution lemma. Include a nested-binder test where naïve substitution would capture a free variable.
 
 ### P2
 
 **Standalone proof checker · 8 points** — P1
 
-- [ ] **4** Elaborate source, emit a versioned certificate and recheck it in a fresh process without Lean, Agda or Rocq installed.
-- [ ] **4** Reject altered conclusions, out-of-scope variables, forged hypotheses, malformed encodings and an attempted classical proof in the intuitionistic core.
+- [x] **4** Elaborate source, emit a versioned certificate and recheck it in a fresh process without Lean, Agda or Rocq installed.
+- [x] **4** Reject altered conclusions, out-of-scope variables, forged hypotheses, malformed encodings and an attempted classical proof in the intuitionistic core.
 
 ### P3
 
