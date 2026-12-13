@@ -15,7 +15,7 @@ from metatheory.replay import run
 from verify_lean import verify
 
 RESULTS = ("certificate", "local_geometry", "perfect", "smooth_comparison",
-           "global_equation", "solutions", "comparison_agrees", "covariance")
+           "global_equation", "solutions", "comparison_agrees", "covariance", "square_readout")
 
 
 def application(bundle):
@@ -28,7 +28,7 @@ def application(bundle):
         rule = name.title().replace("_", "")
         tests.append(f"theorem same_{name} : PatchBook.goal_{name} = {rule}.goal := rfl")
         inputs.append(f"  {name} := (same_{name} ▸ PatchReplay.{name} Four.I)")
-    return ("import comparison.Covariance\n" + geometry.bridge("Patch", bundle) + """
+    return ("import comparison.Covariance\nimport comparison.Observation\n" + geometry.bridge("Patch", bundle) + """
 namespace ToposProof.Gravity.Jet.Applied
 open GR.Synthetic GR.Synthetic.Formal GR.Synthetic.Spacetime Four Coordinates Chart
 open scoped ContDiff Manifold
@@ -50,6 +50,12 @@ theorem local_geometry (m : GR.Metric g h) : LocalGeometry g h :=
 theorem perfect (g : Array₂ U) :
     Perfect (gram g) ↔ ∃! k : Array₂ U, GR.Metric g k ∧ LocalGeometry g k :=
   from_perfect g certificate
+
+theorem square_readout (g h : Array₂ U) {X : Sheaf}
+    (p : Hom X (Region U)) (B : Hom X Rate) :
+    Measured.valid ((connection g h).comp p) ((neighbors g h).comp p) B ↔
+      B = (riemann g h).comp p :=
+  curvature_iff certificate g h (neighbors g h) (displaced_is_shift (symbols g h)) p B
 end
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace (K → ℝ) M]
