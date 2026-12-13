@@ -169,3 +169,43 @@ class FiniteTrace(unittest.TestCase):
         h[2][2][2] = h[2][2][2][2]
         with self.assertRaises(ValueError):
             link.plan(spec, book, ["trace_in_four"])
+
+    def test_contractions(self):
+        from developments import contraction as c
+        from prooflib import app, eq, forall, imp, lam, subst
+        spec, book = th.Theory(c.signature()), c.book()
+        rows = {r["name"]: r["goal"] for r in book["theorems"]}
+        deps, _ = th.examine(spec, [th.compiled_row(spec, r) for r in book["theorems"]])
+        for key in ("ricci_components", "ricci_forced", "scalar_components", "scalar_forced"):
+            self.assertEqual(deps[key], [])
+        for key in ("unique_ricci", "unique_scalar"):
+            self.assertEqual(deps[key], ["mul_comm"])
+            p = rows[key]
+            while p[0] in ("all", "imp"):
+                p = p[3 if p[0] == "all" else 2]
+            self.assertEqual(p[0], "ex")
+            self.assertEqual(p[3][0], "conj")
+            only = p[3][2]
+            self.assertEqual(only[:1] + only[2:3], ["all", p[2]])
+            self.assertEqual(only[3][1], subst(p[3][1], p[1], only[1]))
+            self.assertEqual(only[3][2], eq(only[1], p[1]))
+        s, e, C, v, w, T, h = "s", "e", "C", "v", "w", "T", "h"
+        # ∑_a R^a_{v a w} and ∑_m ∑_n h^{mn} T_{mn}.
+        target = app(s, lam("a", koszul.J, app(C, app(e, "a"), w, v, "a")))
+        actual = app(c.ricci(s, e, c.projections(), C), v, w)
+        self.assertEqual(rows["ricci_components"], forall([
+            (s, metric.SUM), (e, c.BASIS), (C, c.RATE), *metric.vector_vars(v, w)],
+            eq(actual, target)))
+        expected = app(s, lam("row", koszul.J, app(s, app(c.weighted(e, h, T), "row"))))
+        actual = c.scalar(s, e, c.projections(), metric.matrix_product(s, h), T)
+        self.assertEqual(rows["scalar_components"], forall([
+            (s, metric.SUM), (e, c.BASIS), (h, koszul.GRAM), (T, metric.PAIR)],
+            imp(c.fubini(s), imp(metric.symmetric(h), eq(actual, expected)))))
+        self.assertEqual(len(checked("Contraction").steps), 16)
+        # Interchange the two input slots while retaining the proof.
+        changed = rows["ricci_components"]
+        for _ in range(5):
+            changed = changed[3]
+        changed[2] = app(s, lam("a", koszul.J, app(C, app(e, "a"), v, w, "a")))
+        with self.assertRaises(ValueError):
+            link.plan(spec, book, ["ricci_components"])
