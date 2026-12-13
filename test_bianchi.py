@@ -87,3 +87,50 @@ class DifferentialBianchi(unittest.TestCase):
             return z(k, a, b, r) - z(k, b, a, r)
         e, f, g = (1, 0, 0), (0, 1, 0), (0, 0, 1)
         self.assertEqual(t(e, f, g, g) + t(f, g, e, g) + t(g, e, f, g), 1)
+
+
+class TransportIdentities(unittest.TestCase):
+    def test_variation(self):
+        from developments import variation as v
+        from developments import second as s
+        bundle = checked("Variation")
+        self.assertEqual(len(bundle.steps), 68)
+        self.assertTrue({"nested_variation", "cell_unique", "connection_cell",
+                         "advance_commutes", "affine_fixed"} <= {p.name for p in bundle.steps})
+        t, src = th.Theory(v.signature()), v.book()
+        F, P, Z, C, Y, x = "F", "P", "Z", "C", "Y", "x"
+        mixed = next(r for r in src["theorems"] if r["name"] == "hessian_symmetric")
+        goal = forall(v.SCOPE, imp(v.field_jet(F, P, 2), imp(v.field_jet(P, Z, 3),
+                      forall([(x, v.V)], s.second_symmetric(app(Z, x))))))
+        self.assertEqual(tp.elaborate(mixed["goal"], t.ops), tp.elaborate(goal, t.ops))
+        formula = forall([(x, v.V)], s.derivative(*(app(f, x) for f in (F, P, Z, Y))))
+        for condition in reversed([v.field_bilinear(F), v.field_jet(F, P, 2),
+                                   v.field_jet(P, Z, 3), v.calculated(F, P, C), v.field_jet(C, Y, 3)]):
+            formula = imp(condition, formula)
+        goal = forall([*v.SCOPE, (C, v.TENSOR), (Y, v.NEXT)], formula)
+        self.assertEqual(tp.elaborate(src["theorems"][-1]["goal"], t.ops), tp.elaborate(goal, t.ops))
+
+    def test_chart_identity_from_observation(self):
+        from developments import identities as ids
+        from developments import second as s
+        bundle = checked("Identities")
+        self.assertEqual(len(bundle.steps), 103)
+        self.assertEqual(set(bundle.axioms), {"KL", "add_assoc", "add_comm", "add_neg",
+            "add_zero", "covers", "describe", "dist", "mul_assoc", "mul_comm",
+            "mul_one", "square_zero"})
+        stages = {"observation_unique", "curvature_derivative", "hessian_symmetric",
+                  "cyclic_normal", "second_bianchi", "square_transport"}
+        self.assertTrue(stages <= {p.name for p in bundle.steps})
+        t, src = th.Theory(ids.signature()), ids.book()
+        F, C, T, x = "F", "C", "T", "x"
+        goal = forall([*ids.FIELDS, (T, ids.NEXT)], imp(b.field_bilinear(F), imp(b.torsion_field(F),
+            imp(ids.curvature_field(F, C), imp(ids.covariant_field(F, C, T),
+                forall([(x, b.V)], ["conj", s.covariant_skew(app(T, x)), s.bianchi_law(app(T, x))]))))))
+        row = src["theorems"][-1]
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(goal, t.ops))
+        # Removing observation of C leaves an arbitrary field.
+        premises = row["goal"][3][3][3][2][2]
+        self.assertEqual(premises[1], ids.curvature_field(F, C))
+        row["goal"][3][3][3][2][2] = premises[2]
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["chart_second_bianchi"])
