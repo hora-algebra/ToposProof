@@ -55,3 +55,19 @@ class TangentModel(unittest.TestCase):
         self.assertEqual(len(spec["axioms"]), 58)
         self.assertEqual((ROOT / "gravity/TangentSyntax.lean").read_text(),
                          generate(spec, "Tangent"))
+
+    def test_interpreted_packets(self):
+        from gravity.replay import GLUING, TANGENT, TRACKS, selected
+        from verify_lean import IMPORT, sources
+        _, graph = sources(TRACKS)
+        proofs = {}
+        for name, src, (_, _, keys) in selected(TANGENT):
+            proofs[name] = set(keys)
+            self.assertIn("Spacetime.glued I M", src)
+            self.assertEqual("Spacetime.glued_fan I M" in src, bool(GLUING & set(keys)))
+            self.assertLessEqual(set(IMPORT.findall(src)), graph.keys())
+        self.assertEqual(tuple(proofs), TANGENT)
+        self.assertEqual(proofs["sum_exists"], {"glue2"})
+        self.assertEqual(proofs["sum_unique"], {"separate2"})
+        self.assertEqual(proofs["sum_assoc"] & GLUING, {"glue3", "separate2"})
+        self.assertFalse(any("KL" in ks for ks in proofs.values()))
