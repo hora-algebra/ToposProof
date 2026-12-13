@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, families, flat_family, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, patch, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, families, flat_family, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, overlap, parallel, partial, patch, preservation, rates, realization, ricci, second, sections, spacetime, stress, tensorial, trace, trace_field, transport, vacuum, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Overlap": (
+        overlap,
+        ("curvature_change", "overlap_residual"),
+        "a397d8bb45f0d1ebeae520756ebd313e404efbf764f692bc959b6fa344cc47e1",
+    ),
     "FlatFamily": (
         flat_family,
         ("coordinate_system", "observed_vacuum"),
@@ -322,7 +327,7 @@ end ToposProof.Gravity.{name}Replay
 """
 
 
-def replay(tmp, paths, names, *, packed=False, budget=48000, share=False):
+def replay(tmp, paths, names, *, packed=False, budget=48000, share=False, consumers=None):
     if packed:
         from backend.graph import build
         build(tmp)
@@ -352,6 +357,8 @@ def replay(tmp, paths, names, *, packed=False, budget=48000, share=False):
             if f"ToposProof.Gravity.{name}Replay.{extra}" not in smooth:
                 raise ValueError("missing concrete audit " + extra)
             print("PASS", extra, flush=True)
+        if consumers is not None:
+            consumers[name](tmp, paths)
         if share:
             previous.append((module, bundle))
 
