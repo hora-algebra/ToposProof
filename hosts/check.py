@@ -41,10 +41,23 @@ def agda(dest):
 def rocq(dest):
     prepare("rocq", "v", dest)
     subprocess.run(["rocq", "--version"], cwd=dest, check=True)
-    for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "WireSplit", "Examples"):
+    for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "WireSplit",
+                "Examples", "ToposCategory", "ToposArrows", "ToposLogic", "ToposExistence"):
         print(f"Checking {mod}.v", flush=True)
-        subprocess.run(["rocq", "compile", "-q", mod + ".v"],
-                       cwd=dest, check=True)
+        subprocess.run(["rocq", "compile", "-q", mod + ".v"], cwd=dest, check=True)
+    rocq_audit(dest, ["Examples", "ToposExistence"])
+
+
+def rocq_audit(dest, modules):
+    checker = ["rocqchk"] if shutil.which("rocqchk") else ["rocq", "check"]
+    result = subprocess.run([*checker, "-silent", "-o", *modules], cwd=dest, check=True,
+                            text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(result.stdout, end="", flush=True)
+    for subject in ("Axioms", "Constants/Inductives relying on type-in-type",
+                    "Constants/Inductives relying on unsafe (co)fixpoints",
+                    "Inductives whose positivity is assumed"):
+        if f"* {subject}: <none>" not in result.stdout.splitlines():
+            raise ValueError(f"failed Rocq audit for {subject}")
 
 
 if __name__ == "__main__":
