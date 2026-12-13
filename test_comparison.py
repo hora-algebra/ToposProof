@@ -27,7 +27,9 @@ class Residual(unittest.TestCase):
             self.assertIn("`" + module, audit)
         self.assertTrue({"comparison.Naturality", "comparison.Solutions",
                          "comparison.Smooth", "comparison.Atlas", "comparison.Curvature",
-                         "comparison.Derivative", "comparison.CoordinateSyntax"} <= set(modules))
+                         "comparison.Derivative", "comparison.CoordinateSyntax",
+                         "comparison.Applied", "comparison.Covariance",
+                         "comparison.JetSyntax", "comparison.Specialize"} <= set(modules))
         self.assertTrue({"GR.SheafCorrespondence", "metatheory.Link", "gravity.Koszul",
                          "comparison.Field", "comparison.Packet", "comparison.Pullback",
                          "GR.SheafNaturality", "GR.SheafCharts", "GR.OpenEinstein",

@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 import unittest
 
-from comparison import jet
+from comparison import jet, replay
 from developments import patch as p
 from gravity.geometry import checked
 from prooflib import eq
@@ -30,6 +30,18 @@ class JetProof(unittest.TestCase):
     def test_open_formulas(self):
         root = Path(__file__).resolve().parent
         self.assertEqual(jet.render(patch_plan()), (root / "comparison/JetSyntax.lean").read_text())
+
+    def test_application(self):
+        bundle = patch_plan()
+        source = replay.application(bundle)
+        for key in bundle.targets:
+            self.assertIn(f"theorem same_{key} : PatchBook.goal_{key} =", source)
+            self.assertIn(f"same_{key} ▸ PatchReplay.{key} Four.I", source)
+        self.assertIn("theorem certificate : Certified where", source)
+        self.assertIn("theorem covariance", source)
+        self.assertIn("def solutions : SmoothSpacetimes", source)
+        for name in replay.RESULTS:
+            self.assertIn(f"#print axioms {name}\n", source)
 
     def test_conclusions(self):
         t = theory.Theory(p.signature())
