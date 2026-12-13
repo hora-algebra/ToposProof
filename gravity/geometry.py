@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import chart, connection, contraction, differential, directions, extension, jets, levi, observed, partial, ricci, tensorial, trace, transport
+from developments import bianchi, chart, connection, contraction, differential, directions, extension, jets, levi, observed, partial, ricci, tensorial, trace, transport
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Bianchi": (
+        bianchi,
+        ("curvature_skew", "first_bianchi", "chart_first_bianchi"),
+        "6029cb06d5450638b45cabcc13d57eee761828e0bdce0afe437f33b26b1d1243",
+    ),
     "Chart": (
         chart,
         ("levi_civita_field", "field_linearity", "field_torsion"),
