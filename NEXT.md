@@ -8,10 +8,10 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 | Track | Milestones | Accepted |
 |---|---|---:|
-| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 30 / 34 |
+| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 32 / 34 |
 | General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 9 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 3 of 10 milestones | 39 / 100 |
+| Total | 3 of 10 milestones | 41 / 100 |
 
 ## Platform
 
@@ -49,8 +49,10 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 **Integrated replay · 4 points**
 
+[Statement and axiom checks for compiled Lean declarations](docs/declaration-checks.md)
+
 - [ ] **2** Give a single clean-source replay of the first programme at one commit, covering all hosts, the smooth comparison and the representation bridge. Record inputs and results by declaration.
-- [ ] **2** Check expected theorem statements and allowed axioms independently of success messages and declaration counts. Detect deletion, replacement by an easier theorem and the addition of an unproved premise.
+- [x] **2** Check expected theorem statements and allowed axioms independently of success messages and declaration counts. Detect deletion, replacement by an easier theorem and the addition of an unproved premise.
 
 ## General relativity
 

@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 3 / 10 | 30 / 34 | 9 / 33 | 0 / 33 | **39 / 100** |
+| [Second](NEXT.md) | 3 / 10 | 32 / 34 | 9 / 33 | 0 / 33 | **41 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
@@ -133,9 +133,7 @@ python3 check.py --jobs 3
 
 ## 日本語
 
-[第一期](MILESTONES.md)は、独立した証明検査器を作り、一般相対論と表現論で使えることを確かめた12項目です。**[第二期](NEXT.md)は、そのあとに設定した10項目の開発計画です。** 第一の課題は、手で書いた証明を三つの証明支援系で同じ意味に解釈することです。一般相対論では、パラメータとともに変化する解や線形化方程式を扱います。表現論では、内部での有限性と通常の有限表現型の関係を調べます。それぞれの期に100点を配分し、再検証できた項目の点を集計します。物理学や数学の何割が解明されたかを表す数字ではありません。
-
-[第1期](MILESTONES.md)では、証明の検査、トポスでの解釈、一般相対論と表現論への応用の12項目に合格しました。[第2期](NEXT.md)は、その後に追加した10項目の開発計画です。[進捗表](#progress)では両者を独立に採点します。100点という数字は、その計画の試験をすべて通過したことを示します。
+[第1期](MILESTONES.md)では、独立した証明検査器とトポスでの解釈、一般相対論と表現論への応用の12項目を検証しました。**[第2期](NEXT.md)は、その後に設定した10項目の開発計画です。** 手で書いた証明をLean・Agda・Rocqで同じ意味に解釈すること、パラメータとともに変化するアインシュタイン方程式の解や線形化方程式を扱うこと、内部での有限性と通常の有限表現型の関係を調べることが目標です。[進捗表](#progress)では各期を独立に採点します。100点は、その計画の検証項目をすべて通過したことを示します。一般相対論全体の形式化率は測っていません。
 
 [新しい入力言語](docs/source.md)では、変数や補題に名前をつけて証明を書けます。たとえば [Disk.tp](examples/source/Disk.tp) のKL消去則を試すには、上の [Run a proof](#run-a-proof) を実行してください。検査には Python 3.11 以上と標準ライブラリを使います。
 
