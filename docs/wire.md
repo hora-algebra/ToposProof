@@ -125,3 +125,31 @@ Classical.choice. Neither audit adds those principles to ToposProof.
 The byte decoder is a separate checked implementation. No theorem asserts
 equivalence of all Python and Lean executions, correctness of arbitrary
 front ends, or protection against resource exhaustion.
+
+## Discharge of unique description
+
+An optional flag, `python3 -I -S -B wire.py lean FILE.tpw --discharge-descriptions`,
+adds a second interpretation theorem `reduced`. The
+[object-level schema](../developments/description.py) explicitly assumes
+
+$$
+\forall R:A\to B\to\Omega.\quad
+((\forall x.\exists y.\,Rxy)\land
+ (\forall x,y,z.\,Rxy\Rightarrow Rxz\Rightarrow y=z))
+\Rightarrow \exists f:A\to B.\forall x.\,Rx(fx).
+$$
+
+[Lean](../metatheory/Description.lean) proves this formula at every parameter
+stage in any elementary topos. The relation projects epimorphically by
+totality and monomorphically by uniqueness at every stage. Its classifier
+then yields a section. Currying the second projection of that section
+gives the desired function. No well-pointedness or choice principle for
+arbitrary relations is required. `description_valid` reports `propext`
+and `Quot.sound`. The decoder and the decidable-equality filter also
+report `Classical.choice` in Lean.
+
+The compiler may suggest instances. Lean compares each premise with the
+typed syntax of the established formula. The [regression](../metatheory/DescriptionExample.lean)
+supplies an extra hint for a premise whose uniqueness condition was
+replaced by truth. This premise survives filtering. The original ToposProof
+certificate and its dependency audit still include the description premise.
