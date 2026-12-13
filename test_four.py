@@ -90,3 +90,44 @@ class LorentzMetric(unittest.TestCase):
         rows["lorentz_standard_frame"]["goal"] = expected
         with self.assertRaises(ValueError):
             link.plan(t, src, ["lorentz_from_four"])
+
+
+class Vacuum(unittest.TestCase):
+    def test_full_solution(self):
+        from developments import vacuum as m
+        from gravity.readout import SPECS
+        p = checked("Vacuum")
+        self.assertEqual(len(p.steps), 88)
+        self.assertEqual(set(p.axioms), {"add_assoc", "add_comm", "add_neg", "add_zero",
+                                         "dist", "mul_assoc", "mul_comm", "mul_one"})
+        self.assertIn("Four.realize (vacuum_from_four Four.I)", bridge("Vacuum", p))
+        self.assertEqual((ROOT / "gravity/VacuumSyntax.lean").read_text(), SPECS["Vacuum"]())
+        t, src = th.Theory(m.signature()), m.book()
+        rows = {r["name"]: r for r in src["theorems"]}
+        s, e, g = "s", "e", "g"
+        B = m.constant(m.pairing(s, g))
+        conditions = m.conjunction(m.conditions(s, e, g))
+        want = {"constant_connection": forall([("B", m.PAIR)], m.metric_connection(
+                    m.constant("B"), m.GAMMA)),
+                "flat_curvature": m.curvature_field(m.GAMMA, m.CURVE),
+                "flat_ricci": forall([(s, m.SUM)], imp(m.linear(s),
+                    m.ricci_field(s, m.CURVE, m.RICCI))),
+                "constant_scalar": forall([(s, m.SUM), (g, m.GRAM)], imp(m.linear(s),
+                    m.scalar_field(s, B, m.RICCI, m.FLAT))),
+                "flat_spacetime": forall(m.DATA, imp(m.system(s, e),
+                    imp(m.spacetime_metric(s, g), conditions))),
+                "vacuum_from_four": imp(f.finite(), m.solution())}
+        for name, statement in want.items():
+            self.assertEqual(tp.elaborate(rows[name]["goal"], t.ops), tp.elaborate(statement, t.ops), name)
+
+    def test_cosmological_constant(self):
+        from developments import vacuum as m
+        t, src = th.Theory(m.signature()), m.book()
+        row = next(r for r in src["theorems"] if r["name"] == "constant_vacuum")
+        def law(l):
+            return forall([("B", m.PAIR)], m.field(m.constant("B"), m.RICCI,
+                          m.FLAT, l, m.UNIT, m.RICCI))
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(law(m.FLAT), t.ops))
+        row["goal"] = law(m.UNIT)
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["constant_vacuum"])

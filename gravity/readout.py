@@ -59,6 +59,7 @@ end ToposProof.Gravity.Four
 
 
 SPECS = {
+    "Vacuum": lambda: instance_syntax("Vacuum", "vacuum_from_four", "hasVacuum"),
     "Four": four_syntax,
     "Lorentz": lambda: instance_syntax("Lorentz", "lorentz_from_four", "hasLorentz"),
 }

@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, preservation, rates, realization, ricci, second, sections, stress, tensorial, trace, trace_field, transport, variation
+from developments import adjoint, balance, bianchi, carried, chart, compatibility, connection, conservation, contracted, contraction, differential, directions, einstein, equation, extension, four, gram, holonomy, identities, jets, levi, lorentz, metric_field, metric_source, moving, observed, parallel, partial, preservation, rates, realization, ricci, second, sections, stress, tensorial, trace, trace_field, transport, vacuum, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,11 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Vacuum": (
+        vacuum,
+        ("flat_edge", "constant_connection", "flat_curvature", "flat_ricci", "constant_scalar", "constant_vacuum", "flat_spacetime", "vacuum_from_four"),
+        "5402f4f7a831d74d7eca2299adab51880bb5adc885bdabd1e0d4f8fe57f0f002",
+    ),
     "MetricSource": (
         metric_source,
         ("fields_from_metric", "metric_dual_basis", "metric_variable", "metric_balance", "metric_conservation", "source_response", "lc_conservation", "lc_response"),
@@ -223,6 +228,8 @@ BOOKS = {
 
 # Extra readouts consume the exact implication exported by a book.
 SPECIALIZATIONS = {
+    "Vacuum": ("VacuumSyntax", "flat_vacuum", "Four.hasVacuum",
+               "Four.realize (vacuum_from_four Four.I)"),
     "Lorentz": ("LorentzSyntax", "lorentz_metric", "Four.hasLorentz",
                 "Four.realize (lorentz_from_four Four.I)"),
     "Four": ("Four", "standard_frame", "Four.hasSystem",
