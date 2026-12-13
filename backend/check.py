@@ -69,6 +69,17 @@ def check_parts(tmp):
 
 
 def check(tmp):
+    # Both the original beta equality and top are theorems. The identity
+    # annotation must still compare the *exact* intermediate formula.
+    beta = link.plan(th.Theory(dict(sorts=[], operations={}, axioms={})), {"theorems": [
+        {"name": "identity", "goal": ["eq", ["app", ["lam", "x", "Prop", "x"], ["top"]], ["top"]],
+         "proof": ["beta"]}]})
+    src = link.render(beta, "Annotated", packed=True)
+    run(tmp, "Annotated", src, save=True)
+    replay_kernel(tmp, "Annotated")
+    reject(tmp, "WrongFormula", src, "Deriv.ascribe,1,3,17,10", "Deriv.ascribe,1,3,9,10",
+           "type mismatch")
+
     check_parts(tmp)
     bundle = link.plan(th.Theory(sdg.sdg()), sdg.book(), ["product_rule", "KL_cancel"])
     for label, p in (("GraphCases", corpus()), ("GraphCalculus", bundle)):

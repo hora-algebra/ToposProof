@@ -4,11 +4,17 @@ import metatheory.Link
 /-! A term elaborator for large generated witnesses. The only instructions
 construct ordinary applications of a fixed list of constants. Lean checks the
 result as a definition at the explicit `Witness` type. -/
+/-- An explicit conclusion at a substitution boundary. Kernel conversion
+checks the supplied type. The result is definitionally the original proof,
+so its erasure contains exactly the same bytes. -/
+def ToposProof.Deriv.ascribe {g : ToposProof.Ctx} {h : ToposProof.Hyps g}
+    (p : ToposProof.Form g) (d : ToposProof.Deriv h p) : ToposProof.Deriv h p := d
+
 namespace ToposProof.Graph
 open Lean Elab Term
 
 private def nodes : Array Name := #[
-  ``Ty, ``Ty.atom, ``Ty.one, ``Ty.prop, ``Ty.prod, ``Ty.arr, ``Var.z, ``Var.s,
+  ``Deriv.ascribe, ``Ty, ``Ty.atom, ``Ty.one, ``Ty.prop, ``Ty.prod, ``Ty.arr, ``Var.z, ``Var.s,
   ``Null.unit, ``Null.top, ``Null.bot, ``Unary.fst, ``Unary.snd,
   ``Binary.pair, ``Binary.app, ``Binary.eq, ``Binary.conj, ``Binary.disj, ``Binary.imp,
   ``Binder.lam, ``Binder.all, ``Binder.ex, ``Tm.var, ``Tm.lit, ``Tm.un, ``Tm.bin, ``Tm.bind,

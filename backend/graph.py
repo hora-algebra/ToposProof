@@ -175,7 +175,13 @@ class Graph:
             args = [at(x), at(y), prove(xs[0], ["imp", x, y]), prove(xs[1], ["imp", y, x])]
         elif op != "truth":
             raise ValueError("unsupported rule")
-        return self.node("Deriv." + rule, c, h, *args)
+        derivation = self.node("Deriv." + rule, c, h, *args)
+        # Comparing two nested substitutions by reduction can use gigabytes.
+        # Check each substitution against the explicit intermediate formula.
+        # Deriv.ascribe is the identity, so the serialized proof is unchanged.
+        if op in ("rewrite", "inst", "beta", "witness"):
+            return self.node("Deriv.ascribe", c, h, at(goal), derivation)
+        return derivation
 
     def witness(self, packet):
         g = packet.context
