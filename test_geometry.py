@@ -241,3 +241,37 @@ class ConnectionPaths(unittest.TestCase):
             del spec["axioms"][bad]
             with self.assertRaisesRegex(ValueError, bad):
                 link.plan(th.Theory(spec), src, ["curvature_from_paths"])
+
+
+class Differential(unittest.TestCase):
+    def test_chart_linearity(self):
+        from developments import differential as d
+        from prooflib import app, eq, exists, forall, imp
+        theory, src = th.Theory(d.signature()), d.book()
+        rows = [th.compiled_row(theory, r) for r in src["theorems"]]
+        deps, edges = th.examine(theory, rows)
+        self.assertEqual(deps["differential_unique"], ["KL"])
+        self.assertNotIn("KL", deps["chart_extends"])
+        self.assertIn("square_zero", deps["diagonal_sum"])
+        self.assertIn("covers", deps["linear_differential"])
+        self.assertIn("chart_extends", edges["chart_differential"])
+        self.assertIn("linear_differential", edges["chart_differential"])
+        self.assertEqual(len(checked("Differential").steps), 26)
+        result = src["theorems"][-1]
+        H = d.chart_ray("f", "x")
+        a = app("f", "x")
+        def expansion(p):
+            return d.rays(H, a, p)
+        expected = forall([("f", d.COV), ("x", d.V)], exists("p", d.COV, [
+            "conj", ["conj", expansion("p"), d.linear("p")],
+            forall([("q", d.COV)], imp(expansion("q"), eq("q", "p")))]))
+        self.assertEqual(result["goal"], expected)
+        # An arbitrary ray with no joint extension is not an input to this proof.
+        fact = next(r for r in src["theorems"] if r["name"] == "linear_differential")
+        p = fact["goal"]
+        for _ in range(4):
+            p = p[3]
+        self.assertEqual(p[2][2][1], d.extends("o", "H"))
+        p[2][2] = p[2][2][2]
+        with self.assertRaises(ValueError):
+            link.plan(theory, src, ["linear_differential"])
