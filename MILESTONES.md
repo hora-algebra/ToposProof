@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Prior work](docs/related-work.md) · [Earlier GR rubric](ROADMAP.md)
 
-**13 December 2026** — 3 of 12 milestones accepted. Core 22/50, gravitation 3/25, representation theory 0/25.
+**13 December 2026** — 3 of 12 milestones accepted. Core 30/50, gravitation 3/25, representation theory 0/25.
 
 An independent AI agent designed this rubric before scoring the new programme. The project adopted it with the acceptance tests below. The weights express priorities. They measure neither effort nor the completeness of either mathematical field. The [earlier Lean results](verification.txt) are reference results for comparison. No points carry over.
 
@@ -46,8 +46,10 @@ An independent AI agent designed this rubric before scoring the new programme. T
 
 **Soundness for arbitrary models · 12 points** — P1–P3
 
-- [ ] **4** In Lean, interpret each context, type, term and predicate in an arbitrary elementary topos with an interpretation of the signature. Verify substitution and reindexing.
-- [ ] **4** Prove the logical rules sound, including quantification, equality and local existence. Verify that an existential proof alone cannot supply a global section in general.
+[Semantic interpretation, rule proofs and counterexample](docs/semantics.md)
+
+- [x] **4** In Lean, interpret each context, type, term and predicate in an arbitrary elementary topos with an interpretation of the signature. Verify substitution and reindexing.
+- [x] **4** Prove the logical rules sound, including quantification, equality and local existence. Verify that an existential proof alone cannot supply a global section in general.
 - [ ] **4** Prove the general implication from acceptance of the formal certificate to semantic validity, assuming a model of the declared axioms. For a sequent in a fixed context, the conclusion is inclusion of the interpreted subobjects. Track extra structure such as an NNO only where used.
 
 ### P5
