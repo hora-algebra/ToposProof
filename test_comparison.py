@@ -1,0 +1,43 @@
+"""Read the tensor equation from the actual interpreted residual certificate."""
+from pathlib import Path
+import unittest
+
+from comparison import packet
+from developments import field_law as f
+from developments.koszul import HALF, sub
+from developments.ring import add, mul
+import link
+from prooflib import app, eq, forall, imp, lam
+import theory
+import toposproof as tp
+import verify_lean
+
+
+class Residual(unittest.TestCase):
+    def test_generated_proof(self):
+        p = packet.plan()
+        self.assertEqual(len(p.steps), 6)
+        self.assertEqual(sum(len(r.data) for r in p.steps), 3320)
+        self.assertEqual(set(p.axioms), {"add_assoc", "add_comm", "add_neg", "add_zero"})
+        root = Path(__file__).resolve().parent
+        self.assertEqual(packet.render(), (root / "comparison/Packet.lean").read_text())
+        modules, graph = verify_lean.sources(["comparison"])
+        self.assertIn("comparison.Solutions", modules)
+        self.assertTrue({"GR.SheafCorrespondence", "metatheory.Link", "gravity.Koszul",
+                         "comparison.Field", "comparison.Packet"} <= graph.keys())
+
+    def test_sign_and_quantifiers(self):
+        t, src = theory.Theory(f.signature()), f.book()
+        i = "i"
+        ricci, metric, scalar, cosmological, coupling, source = [app(k, i) for k in f.NAMES]
+        lhs = add(ricci, mul(sub(cosmological, mul(HALF, scalar)), metric))
+        rhs = mul(coupling, source)
+        zero = eq(lam(i, f.J, sub(lhs, rhs)), lam(i, f.J, f.O))
+        def statement(b):
+            at = forall([(i, f.J)], eq(b, rhs))
+            return forall(f.FIELDS, ["conj", imp(zero, at), imp(at, zero)])
+        row = src["theorems"][-1]
+        self.assertEqual(tp.elaborate(row["goal"], t.ops), tp.elaborate(statement(lhs), t.ops))
+        row["goal"] = statement(add(ricci, mul(add(cosmological, mul(HALF, scalar)), metric)))
+        with self.assertRaises(ValueError):
+            link.plan(t, src, ["residual_iff"])

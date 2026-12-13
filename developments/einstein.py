@@ -30,8 +30,12 @@ def coefficient(z, l):
     return lam("x", V, sub(app(l, "x"), mul(HALF, app(z, "x"))))
 
 
+def component(A, B, z, l):
+    return add(A, mul(sub(l, mul(HALF, z)), B))
+
+
 def value(B, A, z, l, x, v, w):
-    return add(app(A, x, v, w), mul(sub(app(l, x), mul(HALF, app(z, x))), app(B, x, v, w)))
+    return component(app(A, x, v, w), app(B, x, v, w), app(z, x), app(l, x))
 
 
 def einstein(B, A, z, l):

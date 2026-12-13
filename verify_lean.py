@@ -15,7 +15,7 @@ if __name__ == "__main__":
 
 from check import ROOT, dependency_paths, sha
 
-TRACKS = ("metatheory", "representation", "gravity")
+TRACKS = ("metatheory", "representation", "gravity", "comparison")
 LOCAL = (*TRACKS, "GR")
 IMPORT = re.compile(r"^import ([A-Za-z0-9_.]+)", re.M)
 
