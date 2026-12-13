@@ -19,7 +19,7 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "LineFailure", "Parallel", "Shear", "ShearExistence", "ShearExact",
            "Criterion", "ShearInternal", "ShearGlobal",
            "Categories", "GroupEquivalence", "QuiverEquivalence",
-           "Biprod", "Decomposition")
+           "Biprod", "Decomposition", "Standard", "Classification")
 
 
 def dependencies():
