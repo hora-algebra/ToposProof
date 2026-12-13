@@ -175,13 +175,42 @@ def lean_term(t):
     return "(." + tag + " ." + op + "".join(" " + lean_term(x) for x in xs) + ")"
 
 
-def lean(data, namespace="Replay"):
+def matching_descriptions(premises):
+    """Collect hints only. Lean recomputes exact equality to the proven schema."""
+    from developments.description import description
+    hints = []
+    for p in premises:
+        if p[0] != "all" or p[1][0] != "arr" or p[1][2][0] != "arr":
+            continue
+        a, b = p[1][1], p[1][2][1]
+        if p == tp.elaborate(description(a, b), ()) and (a, b) not in hints:
+            hints.append((a, b))
+    return hints
+
+
+def lean(data, namespace="Replay", discharge_descriptions=False):
     """Emit an explicit statement. Lean checks the octets by kernel reduction."""
     tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", namespace), "invalid namespace")
     pkt = decode(data)
     ctx = "[" + ", ".join(map(lean_ty, pkt.context)) + "]"
     hyps = "[" + ", ".join(map(lean_term, pkt.premises)) + "]"
-    return f"""import metatheory.Certificate
+    extra = ""
+    dep = "Certificate"
+    if discharge_descriptions:
+        candidates = matching_descriptions(pkt.premises)
+        hints = ", ".join(f"({lean_ty(a)}, {lean_ty(b)})" for a, b in candidates)
+        dep = "Description"
+        extra = f"""
+def descriptions : List (Ty × Ty) := [{hints}]
+
+theorem reduced {{E : Base}} [Topos E] {{M : Model E}}
+    (F : M.TheoryModel (remaining descriptions statement.premises)) :
+    Holds (Model.eval statement.goal F.ops) :=
+  withDescriptions accepted descriptions F
+
+#print axioms reduced
+"""
+    return f"""import metatheory.{dep}
 
 namespace {namespace}
 open ToposProof ToposProof.Wire ToposProof.Base
@@ -202,7 +231,7 @@ theorem interpreted {{E : Base}} [Topos E] {{M : Model E}}
     Holds (Model.eval statement.goal F.ops) := interpret accepted F
 
 #print axioms interpreted
-end {namespace}"""
+{extra}end {namespace}"""
 
 
 def main():
@@ -229,7 +258,7 @@ def main():
         args.output.write_bytes(data)
         print(json.dumps(meta))
     elif args.cmd == "lean":
-        print(lean(args.input.read_bytes(), args.namespace))
+        print(lean(args.input.read_bytes(), args.namespace, args.discharge_descriptions))
     else:
         print(json.dumps(decode(args.input.read_bytes()).statement()))
 
