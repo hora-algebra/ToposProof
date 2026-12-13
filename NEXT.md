@@ -8,10 +8,10 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 | Track | Milestones | Accepted |
 |---|---|---:|
-| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 0 / 34 |
+| Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 8 / 34 |
 | General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 9 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 0 of 10 milestones | 9 / 100 |
+| Total | 1 of 10 milestones | 17 / 100 |
 
 ## Platform
 
@@ -19,9 +19,11 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 **Source language · 8 points**
 
-- [ ] **3** Parse named binders and modules, infer omitted types where determined and elaborate lemma applications to the standalone kernel. Report source locations for errors.
-- [ ] **3** Give editable source examples of KL cancellation, idempotent splitting and a curvature lemma. The user can write and check the proofs without writing Python or JSON.
-- [ ] **2** Reject capture, confusion of same-named declarations from different theories and undeclared classical assumptions. Test changes in proof and goal independently.
+[Language guide](docs/source.md) · [Evidence](docs/source.md#reproduction)
+
+- [x] **3** Parse named binders and modules, infer omitted types where determined and elaborate lemma applications to the standalone kernel. Report source locations for errors.
+- [x] **3** Give editable source examples of KL cancellation, idempotent splitting and a curvature lemma. The user can write and check the proofs without writing Python or JSON.
+- [x] **2** Reject capture, confusion of same-named declarations from different theories and undeclared classical assumptions. Test changes in proof and goal independently.
 
 ### P8
 

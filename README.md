@@ -2,7 +2,7 @@
 
 **A Proof Assistant for the Internal Language of Toposes**
 
-[Progress](#progress) · [Current milestones](NEXT.md) · [Related work](docs/related-work.md) · [Verified Lean results](docs/gr-results.md) · [日本語](#日本語) · [Rights and provenance](RIGHTS.md)
+[Progress](#progress) · [Write a proof](docs/source.md) · [Current milestones](NEXT.md) · [Related work](docs/related-work.md) · [Verified Lean results](docs/gr-results.md) · [日本語](#日本語) · [Rights and provenance](RIGHTS.md)
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
@@ -14,22 +14,36 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 0 / 10 | 0 / 34 | 9 / 33 | 0 / 33 | **9 / 100** |
+| [Second](NEXT.md) | 1 / 10 | 8 / 34 | 9 / 33 | 0 / 33 | **17 / 100** |
 <!-- /scores -->
 
-Each programme has its own weighted acceptance tests. A milestone closes when all of its checks pass. The points record which tests have passed. They give no percentage for the completion of GR, representation theory or the proof assistant.
+The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
 
 [What the first programme established](#milestones) · [Tests still open](NEXT.md) · [Check the arithmetic](progress.py)
 
 ## Run a proof
 
-```sh
-python3 -I -S toposproof.py compile examples/idempotent.json > idempotent.cert
-python3 -I -S toposproof.py check idempotent.cert
-python3 -B -m unittest -v
+[Disk.tp](examples/source/Disk.tp) derives cancellation from Kock–Lawvere. The last proof compares two slopes. If every infinitesimal annihilates a scalar, the scalar vanishes.
+
+```text
+theorem KL_cancel : ∀ u, (∀ d, mul(inc(d), u) = zero) ⇒ u = zero
+by
+  intro u annihilated
+  apply separate[u, zero]
+  intro d
+  exact trans(annihilated[d], symm(Ring.mul_zero[inc(d)]))
+end
 ```
 
-The [proof](examples/idempotent.json) shows that the image of an idempotent map is exactly its fixed-point predicate. The second command prints the checked theorem with numerical variable indices. [Replay evidence and limitations](docs/p1-p2.md).
+With Python 3.11+ and its standard library, run
+
+```sh
+python3 -I -S tp.py check examples/source/Disk.tp --show
+python3 -I -S tp.py build examples/source/Disk.tp > disk.core
+python3 -I -S toposproof.py check disk.core
+```
+
+The first command reports the theorem and the five axioms actually used. The last command checks the closed certificate independently. [Write your own proof](docs/source.md), try [idempotent splitting](examples/source/Split.tp) or [uniqueness of measured curvature](examples/source/Curvature.tp), or inspect the [original kernel format](docs/core.md).
 
 Two [worked examples](docs/p3.md) use the new theory layer. Translate the image proof along a retraction, or [derive Kock–Lawvere cancellation](developments/sdg.py) and check exactly what breaks when the axiom is removed.
 
@@ -79,7 +93,7 @@ The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-
 
 **[Second programme](NEXT.md)** · [Open GitHub milestones](https://github.com/hora-algebra/ToposProof/milestones) · [Completed first programme](MILESTONES.md)
 
-The next tests cover an editable proof language and cross-host verification (P7–P10), [families of spacetimes](NEXT.md#general-relativity) (G4–G6), and [finite representation type](NEXT.md#representation-theory) (R4–R6). The table below records the first programme.
+The second programme covers the [source language](docs/source.md) and cross-host verification (P7–P10), [families of spacetimes](NEXT.md#general-relativity) (G4–G6), and [finite representation type](NEXT.md#representation-theory) (R4–R6). The table below records the first programme.
 
 | Track | Score | Check |
 |---|---:|---|
@@ -119,6 +133,10 @@ python3 check.py --jobs 3
 
 ## 日本語
 
+[第1期](MILESTONES.md)では、証明の検査、トポスでの解釈、一般相対論と表現論への応用の12項目に合格しました。[第2期](NEXT.md)は、その後に追加した10項目の開発計画です。[進捗表](#progress)では両者を独立に採点します。100点という数字は、その計画の試験をすべて通過したことを示します。
+
+[新しい入力言語](docs/source.md)では、変数や補題に名前をつけて証明を書けます。たとえば [Disk.tp](examples/source/Disk.tp) のKL消去則を試すには、上の [Run a proof](#run-a-proof) を実行してください。検査には Python 3.11 以上と標準ライブラリを使います。
+
 ToposProof は、トポスの内部言語で証明を書き、必要な公理を満たすモデルごとに解釈できる独立した証明支援系を目指します。現在は Python 単体で直観主義高階論理の証明書を検査でき、型付きの代入則を Lean で証明しています。[利用者定義の理論とその解釈](docs/theory.md)を扱えるようになり、KL 公理を外したときにどの証明が通るかを[検査しました](docs/p3.md)。任意の初等トポスでの[型付き導出の健全性](docs/semantics.md)を Lean で証明し、[証明書の読込から圏論の定理まで](docs/wire.md)を検査できるようになりました。Agda と Rocq でも[同じ証明書](docs/portable.md)を検査しています。表現論では[冪等写像の直和分解](docs/linear.md)を基底を選ばずに証明しました。さらに、離散体上の一次元空間で全ての内部部分空間への線形射影が存在することと、内部排中律が同値になることを証明しました。[整数作用の例](docs/representations.md#a-projection-that-exists-internally)では、部分空間への射影が内部で存在しても、大域的な同変射影が存在しないことを同じ式で確かめました。[0.1.0 の再現手順と検査記録](docs/release.md)を公開しました。
 
 さらに、[古典的な表現論との比較](docs/comparison-rep.md)で、複素数上の各頂点有限次元の直既約モデルを外部の同型で分類しました。矢印が1本なら同型類はちょうど3個です。平行な矢印が2本の場合には、複素数で区別できる無限族を構成しました。
@@ -131,8 +149,8 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 [滑らかな多様体との比較](docs/classical-solutions.md)では、微小な正方形の二通りの平行移動から読み出した曲率が通常のリーマン曲率と一致することを証明しました。宇宙項・結合係数・物質源を固定すると、観測者を選んだ解が双方向に対応します。微分同相で三つの場も一緒に引き戻すと、この対応が保たれます。[計量の符号数と観測者の時間的条件](docs/causal-conditions.md)も内部言語で表し、時間の向きだけを残したときの対応まで検証しました。
 
-[進捗表](#progress)では第1期と第2期を別々に採点しています。[第2期の10項目](NEXT.md)は、実用言語と検証系、パラメータ付きの時空の解、表現の局所同型と有限表現型を別々に追跡します。初期の[受入試験](MILESTONES.md)は12件すべて合格しました。100点はこの試験の得点です。アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。任意のパラメータにわたる解の族を内部言語で表すことや、変分法と物質の理論などが[今後の課題](MILESTONES.md#beyond-the-first-release)です。
+アトラスの比較、貼り合わせ、大域的な解の対応は Lean で証明しています。[双対数上の真空解](docs/dual-vacuum.md)では、普通の点で一致する二つの計量が一次係数で区別でき、しかも等長になることを確認しました。変分法や物質の理論の内部化などは[長期の課題](MILESTONES.md#beyond-the-first-release)です。
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
-[新しい12項目の達成基準](MILESTONES.md) · [先行研究との関係](docs/related-work.md) · [従来のGR研究報告（PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
+[第1期の達成基準](MILESTONES.md) · [先行研究との関係](docs/related-work.md) · [従来のGR研究報告（PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)
