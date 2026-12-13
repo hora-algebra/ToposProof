@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
-from developments import sdg, tangent
+from developments import jets, sdg, tangent
 import theory as th
 import wire
 
@@ -28,7 +28,7 @@ def generate(spec, name):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("theory", choices=("Scalar", "Tangent"), nargs="?", default="Scalar")
+    parser.add_argument("theory", choices=("Scalar", "Tangent", "Koszul"), nargs="?", default="Scalar")
     args = parser.parse_args()
-    spec = sdg.sdg() if args.theory == "Scalar" else tangent.tangent()
+    spec = {"Scalar": sdg.sdg, "Tangent": tangent.tangent, "Koszul": jets.signature}[args.theory]()
     print(generate(spec, args.theory), end="")

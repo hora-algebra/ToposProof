@@ -1,0 +1,102 @@
+"""Link the internal geometry packets, then specialize the results to smooth sheaves."""
+import argparse
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    sys.path.insert(0, str(ROOT))
+
+from check import dependency_paths
+from developments import jets
+from gravity.replay import NAMES, TRACKS
+import link
+from metatheory.replay import run
+import theory as th
+from verify_lean import verify
+
+BOOKS = {
+    "Metric": (
+        jets,
+        ("levi_civita_from_paths", "spacetime_separates", "christoffel_law", "koszul_forced"),
+        "d5b09593480c7364e2f10a206e2de7b31a190135aa6ebd69b17c6885fb560fa7",
+    ),
+}
+
+
+def checked(name):
+    author, targets, digest = BOOKS[name]
+    theory = th.Theory(author.signature())
+    bundle = link.plan(theory, author.book(), targets)
+    if bundle.digest() != digest:
+        raise ValueError(f"{name} hash mismatch: {bundle.digest()}")
+    return bundle
+
+
+def bridge(name, bundle):
+    module = name + "Book"
+
+    def input_proof(key):
+        if key in ("describe", "two_halves"):
+            return f"({key}_valid I)"
+        return "Scalar." + NAMES.get(key, key) + "_valid"
+
+    laws = "\n".join(f"    refine Satisfies.cons ?_ {input_proof(k)}" for k in bundle.axioms)
+    goals = "\n".join(f"""
+theorem {k} : Koszul.Law I {module}.goal_{k} :=
+  {module}.interpreted_{k} (inputs I)
+
+#print axioms {k}""" for k in bundle.targets)
+    return f"""import gravity.Koszul
+import {module}
+
+namespace ToposProof.Gravity.{name}Replay
+open Base Model Koszul
+noncomputable section
+variable (I : Sheaf)
+set_option maxRecDepth 300000
+set_option maxHeartbeats 8000000
+
+def inputs : (model I).TheoryModel {module}.laws where
+  ops := ops I
+  laws := by
+{laws}
+    intro _ h
+    cases h
+{goals}
+end
+end ToposProof.Gravity.{name}Replay
+"""
+
+
+def replay(tmp, paths, names):
+    for name in names:
+        bundle = checked(name)
+        print(name, bundle.digest(), len(bundle.steps), "packets",
+              sum(len(s.data) for s in bundle.steps), "bytes", bundle.axioms, flush=True)
+        module = name + "Book"
+        generic = run(tmp, module, link.render(bundle, module), save=True)
+        smooth = run(tmp, name + "Smooth", bridge(name, bundle), paths)
+        for goal in bundle.targets:
+            if (f"{module}.interpreted_{goal}" not in generic or
+                    f"ToposProof.Gravity.{name}Replay.{goal}" not in smooth):
+                raise ValueError("missing audit " + goal)
+            print("PASS", goal, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("books", nargs="*", help=", ".join(BOOKS))
+    parser.add_argument("--jobs", type=int, default=3)
+    args = parser.parse_args()
+    if set(args.books) - BOOKS.keys():
+        parser.error("unknown book")
+    with tempfile.TemporaryDirectory(prefix="toposproof-geometry-") as dest:
+        tmp = Path(dest)
+        verify(TRACKS, tmp, args.jobs)
+        replay(tmp, dependency_paths(ROOT / ".lake/packages"), args.books or BOOKS)
+
+
+if __name__ == "__main__":
+    main()

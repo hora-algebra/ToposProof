@@ -52,11 +52,12 @@ example : putHeader statement (putProof checkedProof.proof []) ≠
     return proofs[0] + "".join(s.split("\n", 1)[1] for s in proofs[1:])
 
 
-def run(tmp, name, proof, extra_paths=()):
+def run(tmp, name, proof, extra_paths=(), *, save=False):
     path = tmp / (name + ".lean")
     path.write_text(proof)
     search = os.pathsep.join(str(p) for p in [tmp, *extra_paths])
-    output = subprocess.run(["lean", "-j2", "-s524288", "-DwarningAsError=true", path.name],
+    args = ["-o", name + ".olean"] if save else []
+    output = subprocess.run(["lean", "-j2", "-s524288", "-DwarningAsError=true", *args, path.name],
                             cwd=tmp, env={**os.environ, "LEAN_PATH": search}, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     print(output.stdout, end="", flush=True)
