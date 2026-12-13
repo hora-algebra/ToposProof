@@ -1,0 +1,7 @@
+{
+  "sorts": ["V"],
+  "operations": {"e": ["arr", ["atom","V"], ["atom","V"]]},
+  "axioms": {
+    "idem": ["all","x",["atom","V"],["eq",["app","e",["app","e","x"]],["app","e","x"]]]
+  }
+}

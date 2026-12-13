@@ -1,0 +1,10 @@
+{
+  "sorts": ["A","B"],
+  "operations": {
+    "i": ["arr", ["atom","B"], ["atom","A"]],
+    "r": ["arr", ["atom","A"], ["atom","B"]]
+  },
+  "axioms": {
+    "ri": ["all","b",["atom","B"],["eq",["app","r",["app","i","b"]],"b"]]
+  }
+}
