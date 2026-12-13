@@ -64,3 +64,26 @@ The last command includes a fresh [dependency build and audit](../verify_lean.py
 At that revision 53 Python tests passed under CPython 3.13.5. The clean audit reported 158 project modules, 4,701 declarations, 1,560 public theorems and eight compiler tag readers. The first clean replay exposed a missing dependency on the erasure theorem. The replay now includes the metatheory in its build and a test checks that the generated imports are present.
 
 The scalar results alone establish neither microlinearity of spacetime nor a comparison with classical Einstein solutions. G2 credit depends on G1 as recorded in the [rubric](../MILESTONES.md).
+
+## Finite fans on smooth manifolds
+
+At [267f98a](https://github.com/hora-algebra/ToposProof/tree/267f98af3b5f3f23ab297f2b1244da8e5c02ac21/gravity) the same commands also exercise the tangent theory. The raw space $X$ can be any space preserving the required fan diagrams. The main application is the atlas construction of a smooth manifold without boundary. Write $Y$ for its associated sheaf. For a finite set $K$, define
+$$
+D(K)=\{(d_i)_{i\in K}\in R^K\mid d_i d_j=0\text{ for all }i,j\}.
+$$
+This is one first-order block. The vanishing equations apply **within** that block. They would be false for the two generators in the mixed coefficient test.
+
+The [disk](../gravity/Disk.lean) is a sheaf by coordinatewise gluing and local equality on the line. [DiskPaths](../gravity/DiskPaths.lean) identifies maps out of this disk with samples on prolonged tests, using evaluation at the universal tuple. Prolongation preserves local isomorphisms because the restrictions of a prolonged test still run over the same parameter opens. [Rays](../gravity/Rays.lean) checks that the algebra projections recover the actual restrictions to the infinitesimal axes.
+
+The result of [Microlinear](../gravity/Microlinear.lean) is a natural isomorphism
+$$
+Y^{D(K)}\;\cong\;
+\{(p,(v_i))\in Y\times (Y^D)^K\mid v_i(0)=p\text{ for every }i\}.
+$$
+For nonempty $K$ the paths determine the base point too. The original limit property comes from [glued_fan](../GR/GluedLimits.lean). The proof passes through sheafification and identifies the legs of the comparison map. This argument covers all finite fans. More general infinitesimal limits require their own argument.
+
+[FanMaps](../gravity/FanMaps.lean) supplies the actual coordinate maps. [TangentModel](../gravity/TangentModel.lean), [Tangential](../gravity/Tangential.lean) and [Glue](../gravity/Glue.lean) interpret the [generated formulas](../gravity/TangentSyntax.lean) for five sorts and 27 symbols. [Tangent.manifold](../gravity/Tangent.lean) proves all 58 axioms in the smooth interpretation. In this signature, the base manifold and its model vector space are small types, and the sheaf objects have values in `Type 1`.
+
+The 13 additional packets prove existence and uniqueness of the sum, the base, symmetry, unit, inverse and associativity laws for addition, and six scalar action laws. The `sum_exists` packet uses only `glue2` and `sum_unique` uses only `separate2`. The 18,537-byte `sum_assoc` packet uses `glue3` and `separate2` along with coordinate equations. The corresponding hypothesis list begins with the four already given addition graphs. It does not require `glue2` to supply further witnesses. None of the 13 derivations uses KL.
+
+At this revision 55 Python tests passed. The clean build included 178 project modules, 5,273 declarations and 1,750 public theorems, with eight compiler tag readers and both negative controls rejected. All 17 packets produced audited smooth-model theorems. The host assumptions are the same as above. To check just the longest packet after the clean build, run `python3 -I -S -B gravity/replay.py sum_assoc`. This command rebuilds the model as well.
