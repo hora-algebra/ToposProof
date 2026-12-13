@@ -17,7 +17,8 @@ import typed
 
 MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "ScalarLine",
            "LineFailure", "Parallel", "Shear", "ShearExistence", "ShearExact",
-           "Criterion", "ShearInternal", "ShearGlobal")
+           "Criterion", "ShearInternal", "ShearGlobal",
+           "Categories", "GroupEquivalence", "QuiverEquivalence")
 
 
 def dependencies():
