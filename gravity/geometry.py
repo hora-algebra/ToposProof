@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 from check import dependency_paths
-from developments import bianchi, carried, chart, connection, contraction, differential, directions, extension, holonomy, identities, jets, levi, observed, parallel, partial, ricci, second, tensorial, trace, transport, variation
+from developments import adjoint, bianchi, carried, chart, connection, contracted, contraction, differential, directions, extension, holonomy, identities, jets, levi, observed, parallel, partial, ricci, second, tensorial, trace, transport, variation
 from gravity.replay import NAMES, TRACKS
 import link
 from metatheory.replay import run
@@ -18,6 +18,16 @@ import wire
 from verify_lean import verify
 
 BOOKS = {
+    "Contracted": (
+        contracted,
+        ("contracted_bianchi", "contracted_pair", "count_twice"),
+        "b7cee2701c6a60aace2dcdd3b0c6d6193c4a5f0b27ea7b511b7943f3cdee61db",
+    ),
+    "Adjoint": (
+        adjoint,
+        ("edge_isometry", "transported_derivative", "first_order_skew", "derivative_skew_adjoint"),
+        "0ec93a942e67a9019d62b45ebecd16a16894f04d89104b6deeb6bad6bdf2689e",
+    ),
     "Carried": (
         carried,
         ("carried_curvature",),
