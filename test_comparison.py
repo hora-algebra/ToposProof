@@ -71,3 +71,19 @@ class Coordinates(unittest.TestCase):
         wrong = lam(v, c.koszul.V, lam(i, c.koszul.J, app("s",
             lam(j, c.koszul.J, mul(app("g", j, i), app(v, j))))))
         self.assertNotEqual(c.typed(t, params, wrong), c.typed(t, *specs["matrix"]))
+
+    def test_open_hypotheses(self):
+        from comparison import conditions as c
+        root = Path(__file__).resolve().parent
+        self.assertEqual(c.render(), (root / "comparison/Conditions.lean").read_text())
+        terms = {name: body for name, _, body in c.conditions()}
+        self.assertEqual(terms["signature"][1], terms["perfect"])
+        t = theory.Theory(c.koszul.signature())
+        params = (("s", c.metric.SUM), ("g", c.koszul.GRAM))
+        _, body, _ = c.typed(t, params, terms["perfect"])
+        self.assertEqual(body[2][0], "ex")
+        # Read both inverse laws independently. Interchanging their order
+        # or forgetting one direction must affect the extracted formula.
+        _, a, b = body[2][2][2]
+        self.assertEqual((a[0], b[0]), ("all", "all"))
+        self.assertNotEqual(a, b)
