@@ -30,9 +30,18 @@ def agda(dest):
                     "-i", ".", "Examples.agda"], cwd=dest, check=True)
 
 
+def rocq(dest):
+    prepare("rocq", "v", dest)
+    subprocess.run(["rocq", "--version"], cwd=dest, check=True)
+    for mod in ("Calculus", "Semantics", "Packet", "Replay", "WireImage", "WireKL", "Examples"):
+        print(f"Checking {mod}.v", flush=True)
+        subprocess.run(["rocq", "compile", "-q", mod + ".v"],
+                       cwd=dest, check=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("host", choices=["agda"])
+    parser.add_argument("host", choices=["agda", "rocq"])
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        agda(Path(tmp))
+        {"agda": agda, "rocq": rocq}[args.host](Path(tmp))

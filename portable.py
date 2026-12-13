@@ -18,6 +18,7 @@ def node(name, *args):
 class Renderer:
     def __init__(self, target):
         self.target = target
+        self.environments = []
 
     def sequence(self, xs):
         return "(" + " ∷ ".join([*xs, "[]"]) + ")"
@@ -47,15 +48,34 @@ class Renderer:
         name = {"fst": "leftProj", "snd": "rightProj"}.get(op, op)
         return node(name, *(self.term(x, ctx) for x in xs))
 
-    def proof(self, p, goal, ctx):
+    def proof(self, p, goal, ctx, env="laws"):
+        code = self._proof(p, goal, ctx, env)
+        if self.target == "rocq":
+            # Supply the local hypothesis stack explicitly. Otherwise Rocq
+            # must invert map/weakening during constructor elaboration.
+            if code.startswith("("):
+                head, tail = code[1:].split(" ", 1)
+                return "(" + head + " " + self.arg("H", env) + " " + tail
+            return node(code, self.arg("H", env))
+        return code
+
+    def _proof(self, p, goal, ctx, env):
         op, *xs = p
         arg = self.arg
 
         def term(x):
             return self.term(x, ctx)
 
-        def prove(d, g, a=None):
-            return self.proof(d, g, ctx if a is None else [a] + ctx)
+        def prove(d, g, a=None, premise=None):
+            new = ctx if a is None else [a] + ctx
+            current = env
+            if self.target == "rocq" and (premise is not None or a is not None):
+                stack = env if a is None else node("wkH", self.ty(a), env)
+                if premise is not None:
+                    stack = "(" + self.term(premise, new) + " ∷ " + stack + ")"
+                current = "stack" + str(len(self.environments))
+                self.environments.append((current, self.sequence(self.ty(t) for t in new), stack))
+            return self.proof(d, g, new, current)
 
         if op == "hyp":
             return node("hyp", "(there " * xs[0] + "here" + ")" * xs[0])
@@ -64,7 +84,7 @@ class Renderer:
         if op == "absurd":
             return node(op, prove(xs[0], ["bot"]))
         if op == "intro":
-            return node(op, prove(xs[0], goal[2]))
+            return node(op, prove(xs[0], goal[2], premise=goal[1]))
         if op == "mp":
             x, d, e = xs
             return node(op, arg("p", term(x)), prove(d, ["imp", x, goal]), prove(e, x))
@@ -79,7 +99,7 @@ class Renderer:
         if op == "cases":
             t, d, l, r = xs
             return node(op, arg("p", term(t[1])), arg("q", term(t[2])),
-                        prove(d, t), prove(l, goal), prove(r, goal))
+                        prove(d, t), prove(l, goal, premise=t[1]), prove(r, goal, premise=t[2]))
         if op == "gen":
             return node(op, prove(xs[0], goal[2], goal[1]))
         if op == "inst":
@@ -87,11 +107,14 @@ class Renderer:
             return node(op, arg("a", self.ty(t[1])), self.term(t[2], [t[1]] + ctx),
                         term(x), prove(d, t))
         if op == "witness":
-            return node(op, term(xs[0]), prove(xs[1], tp.replace(goal[2], xs[0])))
+            binders = ([arg("a", self.ty(goal[1])), arg("p", self.term(goal[2], [goal[1]] + ctx))]
+                       if self.target == "rocq" else [])
+            return node(op, *binders, term(xs[0]), prove(xs[1], tp.replace(goal[2], xs[0])))
         if op == "unpack":
             t, d, e = xs
+            named_goal = [arg("q", term(goal))] if self.target == "rocq" else []
             return node(op, arg("a", self.ty(t[1])), arg("p", self.term(t[2], [t[1]] + ctx)),
-                        prove(d, t), prove(e, tp.replace(goal), t[1]))
+                        *named_goal, prove(d, t), prove(e, tp.replace(goal), t[1], t[2]))
         if op == "refl" and tp.infer(goal[1], ctx) != tp.PROP:
             return "same"
         if op == "rewrite" and tp.infer(xs[0], ctx) != tp.PROP:
@@ -113,6 +136,7 @@ class Renderer:
     def render(self, data, name):
         tp.require(re.fullmatch("[A-Z][A-Za-z0-9]*", name), "module name")
         pkt = wire.decode(data)
+        self.environments.clear()
         ctx = pkt.context
         header = self.sequence(self.ty(a) for a in ctx)
         axioms = self.sequence(self.term(x, ctx) for x in pkt.premises)
@@ -123,6 +147,57 @@ class Renderer:
         def wrap(s):
             return textwrap.fill(s, 104, initial_indent="  ", subsequent_indent="  ",
                                  break_long_words=False)
+
+        if self.target == "rocq":
+            # Only fixed constructor names and integers reach the renderer.
+            names = {
+                "atom": "TAtom", "one": "TOne", "arr": "TArr", "prod": "TProd",
+                "var": "VarT", "vz": "VZ", "vs": "VS", "unit": "UnitT", "app": "AppT",
+                "pair": "PairT", "leftProj": "FstT", "rightProj": "SndT",
+                "eq": "EqF", "top": "TopF", "bot": "BotF", "all": "AllF", "ex": "ExF",
+                "conj": "AndF", "disj": "OrF", "imp": "ImpF", "iff": "IffF",
+                "here": "Here", "there": "There", "productEta": "DEta", "unique": "DUnit",
+            }
+            for k in ("hyp truth absurd intro mp both first second left right cases gen inst "
+                      "witness unpack same transport projL projR equiv").split():
+                names[k] = "D" + k[0].upper() + k[1:]
+
+            def rocq(s):
+                s = re.sub("[a-zA-Z]+", lambda m: names.get(m[0], m[0]), s)
+                s = s.replace("∷", "::").replace("[]", "nil")
+                return wrap(s.replace("{", "(").replace(" = ", " := ").replace("}", ")"))
+
+            stacks = "\n".join(f"Definition {k} : list (Fm {rocq(ctx)}) :=\n{rocq(h)}."
+                               for k, ctx, h in self.environments)
+            return f"""(* Generated from TPW/1. Rocq checks the derivation and the complete erasure. *)
+Require Import Replay.
+Open Scope list_scope.
+
+Definition gamma : Ctx :=
+{rocq(header)}.
+
+Definition laws : list (Fm gamma) :=
+{rocq(axioms)}.
+
+Definition conclusion : Fm gamma :=
+{rocq(goal)}.
+
+Definition bytes : Bytes :=
+{rocq(raw)}.
+
+{stacks}
+
+Definition witness : Deriv laws conclusion :=
+{rocq(proof)}.
+
+Definition accepted : Accept bytes laws conclusion.
+Proof. refine (checked witness _). reflexivity. Defined.
+
+Theorem interpreted (I : nat -> Type) (r : Env I gamma) :
+    Satisfies I laws r -> TrueAt I conclusion r.
+Proof. exact (interpret accepted I r). Qed.
+Print Assumptions interpreted.
+"""
 
         return f"""{{-# OPTIONS --safe --without-K #-}}
 module {name} where
@@ -164,7 +239,7 @@ interpreted = interpret accepted
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["agda"])
+    parser.add_argument("target", choices=["agda", "rocq"])
     parser.add_argument("input", type=Path)
     parser.add_argument("module")
     args = parser.parse_args()

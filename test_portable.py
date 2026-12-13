@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class Portable(unittest.TestCase):
-    hosts = {"agda": "agda"}
+    hosts = {"agda": "agda", "rocq": "v"}
 
     def test_generated_sources(self):
         for host, extension in self.hosts.items():
