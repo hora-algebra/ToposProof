@@ -9,7 +9,7 @@ MODULES = ("Substitution", "Category", "Logic", "Existence", "Semantics",
            "Deduction", "Soundness", "Sequent", "Presheaf", "Classifier", "Actions", "LocalWitness",
            "WireTerms", "WireProof", "Certificate", "ReplayImage", "ReplayKL", "ReplaySplit",
            "Readback", "PresheafLogic", "Description", "DescriptionExample", "Erasure", "Link", "Splitting", "Summands", "ModelFailure", "Corpus",
-           "Families", "BaseChange", "Gluing")
+           "Families", "BaseChange", "Gluing", "Functional")
 
 
 def build(tmp):
