@@ -28,7 +28,9 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "LineQuiver", "LineFlags", "LineFinite", "CycleInfinite", "ValenceTwo",
            "TreeCandidate", "ParallelCandidate", "LoopCandidate", "CandidateSummary",
            "Monodromy", "LocalGlobal", "TreeLimit",
-           "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite")
+           "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite",
+           "TitsFinite", "SplittingFormula", "SplittingCriterion",
+           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel")
 
 
 def dependencies():

@@ -31,6 +31,12 @@ CASES = (
      "star_limit"),
     ("FiniteRigid", "(hV : VertexFinite V) (ind : Indecomposable V) : Rigid V",
      "(hV : VertexFinite V) (ind : ¬ IsZero V) : Rigid V", "finite_implies_rigid"),
+    ("TitsFinite", "Tits.tits (edges Q) (Tits.cast (dimVec V)) ≤ 0",
+     "Tits.tits (edges Q) (Tits.cast (dimVec V)) < 0", "brick_nonpos"),
+    ("SplittingCriterion", "Internal.Exact ι p → Internal.SplitsLocally p) ∧",
+     "Internal.Exact ι p → Internal.SplitsGlobally p) ∧", "star_splits_locally"),
+    ("Dynkin", "(∃ n, 1 ≤ n ∧ Nonempty (GraphIso (A n) Q))", "(∃ n, 2 ≤ n ∧ Nonempty (GraphIso (A n) Q))",
+     "tripod_of_dynkin"),
 )
 
 

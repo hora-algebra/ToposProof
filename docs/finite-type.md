@@ -38,7 +38,7 @@ For a space with `finiteFree n` over a nonempty $C$, `indecomposable` holds exac
 
 > $\mathbf{PSh}(C)$ is **internally of finite type** if `finiteType n` holds for some $n$ in the universe of vertexwise finite-dimensional spaces.
 
-Unwound, there is one $n$ such that for each stage $i$ there are $n$ spaces $c_1,\dots,c_n$ on $C/i$ with the following property. For every $j\to i$, every vertexwise finite-dimensional space on $C/j$ satisfying `primitive` is isomorphic to the restriction of some $c_k$.
+Unwound, there is one $n$ such that for each stage $i$ there are $n$ vertexwise finite-dimensional spaces $c_1,\dots,c_n$ on $C/i$ with the following property. For every $j\to i$, every vertexwise finite-dimensional space on $C/j$ satisfying `primitive` is isomorphic to the restriction of some $c_k$.
 
 * **Ranks vary inside the quantifier.** A code carries a dimension for every arrow into the stage. The bound $n$ counts classes and does not bound a dimension.
 * **Equivalence is tested over the slice.** Two spaces that become isomorphic over every stage are counted once.
@@ -78,7 +78,7 @@ External finite type means that the set $\mathcal I_K(Q)$ of global isomorphism 
 | Cycle with edges in both directions | **yes** | **no** | Counterexample |
 | Directed cycle | no | no | Agreement |
 
-[CandidateSummary](../representation/CandidateSummary.lean) collects the statements for every field.
+[CandidateSummary](../representation/CandidateSummary.lean) states the rows for every field as `candidate_arrow`, `candidate_parallel`, `candidate_loop`, `candidate_three`, `candidate_line` and `candidate_cycle`.
 
 The slice over a vertex is the tree of paths into it. For two parallel arrows this tree has three nodes and looks like $A_3$, so there are finitely many classes at each stage. The scalar that distinguishes the global representations is invisible there. For a loop the tree is an infinite chain, and the intervals from its root give infinitely many classes. On cycles the candidate detects exactly the directed ones. If any two vertices are joined by at most one path, external finite type implies the candidate.
 
@@ -88,7 +88,7 @@ The slice over a vertex is the tree of paths into it. For two parallel arrows th
 
 > **From local to global.** Every space with an internal basis of $n$ elements, for any $n$, is globally isomorphic to $K^n$.
 
-The hypothesis is the formula `finiteFree n`. The conclusion is a global isomorphism. [An equivalent form](../representation/LocalGlobal.lean) uses the second formula. For two spaces satisfying `finiteFree n`, validity of `isomorphic` implies a global isomorphism.
+The hypothesis is the formula `finiteFree n`. The conclusion is a global isomorphism. [Equivalently](../representation/LocalGlobal.lean), any two spaces satisfying `finiteFree n` are globally isomorphic. Internally they always are, since both are locally $K^n$. This is a different condition from the candidate of section A.
 
 **Theorem.** Let $Q$ be a finite connected quiver with at most two edge ends at each vertex, where a loop has two ends. For every field $K$,
 
@@ -102,4 +102,42 @@ The proof has three independent parts.
 2. On a line every indecomposable representation is isomorphic to one with fibres $K$ on a set of vertices, zero elsewhere, and identities between them. [The argument](../representation/LineFlags.lean) moves a flag of subspaces along the line and makes no finiteness assumption. [There are finitely many such sets](../representation/LineFinite.lean). A basis at one end can be transported along the line.
 3. On a cycle put $K^m$ at each vertex, the identity on all edges but one, and a nilpotent Jordan block on the last edge. [These are indecomposable](../representation/CycleInfinite.lean) for all $m\ge1$. With an invertible unipotent $2\times2$ block on the last edge [the space is internally free of rank two](../representation/Monodromy.lean) and globally different from $K^2$.
 
-**Limit.** For a quiver with finitely many edges the criterion says exactly that the underlying graph has no cycle, and external finite type always implies it. The converse fails beyond valence two. [A star with four edges](../representation/TreeLimit.lean), with any orientation, satisfies the criterion and has infinitely many classes over every field.
+**Limit.** For a quiver with finitely many edges the criterion says exactly that the underlying graph has no cycle, and external finite type always implies it. The converse in the theorem rests on the classification into lines and cycles. In this family the quivers of finite type are the lines, so only type $A$ occurs. The converse fails beyond valence two. [A star with four edges](../representation/TreeLimit.lean), with any orientation, satisfies the criterion and has infinitely many classes over every field.
+
+### A criterion for every finite quiver
+
+The internally constant line $K$ already carries the preceding criterion. [Its self-extensions all split globally exactly when finite free spaces pass from local to global.](../representation/SplittingCriterion.lean) Asking the same of every indecomposable space detects finite type in general.
+
+Three formulas enter, all interpreted in the topos. [SplittingFormula](../representation/SplittingFormula.lean) writes them for a map $p:E\to V$.
+
+| Formula | In words | Interpretation |
+|---|---|---|
+| `shortExact` | $0\to V\to E\to V\to0$ is exact | Exactness at every vertex |
+| `sectionOf` | $s:V\to E$ is linear and $ps=1$ | A global point is a global section |
+| `splits` | $\exists s$ with `sectionOf` | $p$ has a section over every slice $C/i$ |
+
+**Theorem.** Let $Q$ be a quiver with finitely many vertices and $K$ any field. The following are equivalent.
+
+1. $\mathcal I_K(Q)$ is finite.
+2. For every vertexwise finite-dimensional indecomposable $V$ in the topos and every $V\to E\to V$ satisfying `shortExact`, the formula `sectionOf` has a **global witness**.
+3. There are finitely many edges between any two vertices, and $q(d)=\sum_i d_i^2-\sum_{i\to j}d_id_j$ is positive for every nonzero $d\in\mathbb N^{Q}$.
+
+The equivalence of 1 and 2 is [`finite_iff_internal_splits`](../representation/SplittingCriterion.lean). The equivalence of 1 and 3 is [`finite_iff_tits`](../representation/TitsFinite.lean). The quiver need not be connected. Neither the statements nor the proofs mention a list of diagrams.
+
+**The witness has to be global.** For a space with an internal basis the formula `splits` always holds, while on every cycle some self-extension of $K$ has no global section. For the star with four edges whose maps go from the leaves into the centre, `splits` holds for **every** self-extension of every indecomposable space, and the type is infinite. See `cycle_block` and `star_splits_locally`.
+
+**Finite type implies splitting.** [Suppose $B$ is a brick](../representation/FiniteRigid.lean), so that its nonzero endomorphisms are invertible, with a nonsplit self-extension $\xi$. Put $B^n$ at each vertex, with the original arrows on the diagonal and $\xi$ just above it. This is indecomposable for every $n$, so there are infinitely many classes. An indecomposable that is not a brick contains, by descent on dimension, a brick with a nonsplit self-extension.
+
+**Splitting implies finite type.** Morphisms and extensions from $V$ to $W$ are the kernel and cokernel of a [two-term complex](../representation/SelfExtension.lean). The difference of their dimensions depends only on the dimension vectors. For $V=W$ of dimension $d$ it is $q(d)$. Among the representations of dimension $d\neq0$ take one with the [smallest endomorphism algebra](../representation/MinimalEnd.lean). Its summands have no extensions between each other, and by assumption no self-extensions. Hence $q(d)>0$. [Then $q$ takes the value $1$ only finitely often](../representation/TitsForm.lean). [Every indecomposable has $q=1$, and its dimension vector determines it](../representation/RigidFinite.lean).
+
+**Consequence.** In finite type the dimension vector is a bijection from $\mathcal I_K(Q)$ to $\{d\in\mathbb N^Q\mid q(d)=1\}$. The number of classes depends neither on the field nor on the orientation. See `roots_bijective` and `SameGraph.card` in [TitsFinite](../representation/TitsFinite.lean).
+
+### Where the Dynkin diagrams come from
+
+For a connected quiver, condition 3 is a statement about its underlying graph. [Three test vectors and one elementary inequality](../representation/DynkinClassify.lean) show that a connected graph with positive $q$ is a tree with at most three arms, whose lengths $p,q,r$, counted with the centre, satisfy $\frac1p+\frac1q+\frac1r>1$. [Completing squares along the arms](../representation/DynkinShapes.lean) gives the converse. These are the diagrams $A_n$, $D_n$, $E_6$, $E_7$, $E_8$. [The comparison with mathlib's Cartan matrices](../representation/Dynkin.lean) fixes the names.
+
+**Theorem.** For a nonempty finite connected quiver and any field, self-extensions of vertexwise finite-dimensional indecomposables all have global witnesses if and only if the underlying graph is one of these diagrams. Finite representation type is equivalent to the same condition.
+
+[Gabriel](../representation/Gabriel.lean) states both as `splits_iff_dynkin` and `finite_iff_dynkin`. The second is Gabriel's theorem. The list is an output of the combinatorial step. It does not occur in the criterion or in its comparison with finite type.
+
+**Limits.** Exactness and splitting are formulas of the internal language. The condition as a whole is external. It quantifies over global objects, and it uses vertexwise finite dimension, indecomposability and a global witness. No single internal formula is shown to express finite type. The criterion tests the same indecomposables whose classes are counted, so it characterizes finite type structurally and gives no decision procedure. The toposes are presheaves on free categories of quivers with finitely many vertices. That hypothesis is needed, since on infinitely many vertices without edges every self-extension splits. The homological argument, with the Tits form, is classical in the representation theory of quivers.
