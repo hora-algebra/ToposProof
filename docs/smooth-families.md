@@ -20,6 +20,14 @@ G3 already had a map from smooth solutions to solutions on plots. The theorems `
 
 [FamilyDiffeo](../comparison/FamilyDiffeo.lean) treats a diffeomorphism $\varphi$ of $\mathbb R^4$. The internal pullback is defined by $\varphi(x+da)=\varphi(x)+db$. It agrees with the Jacobian formulas, and both bijections commute with it when $\Lambda$, $\kappa$ and $S$ are transported too.
 
+### Any smooth four-manifold
+
+G3 concerns an arbitrary smooth four-manifold $M$ without boundary, while $\mathrm{Sol}$ lives on the chart $\mathbb R^4$. A solution on $M$ is recovered from its restrictions to embedded copies of the chart. Let $\varphi:\mathbb R^4\to M$ range over all injective local diffeomorphisms. A **compatible family** assigns to every $\varphi$ an arrow $w_\varphi:1\to\mathrm{Sol}$ over $\varphi^*(\Lambda,\kappa,S)$ such that $w_{\varphi\psi}$ is the pullback of $w_\varphi$ for every such $\psi:\mathbb R^4\to\mathbb R^4$.
+
+**Theorem.** Smooth solutions on $M$ with a chosen observer correspond bijectively to compatible families.
+
+[FamilyManifold](../comparison/FamilyManifold.lean) proves this as `manifoldSolutions`. The pullback along $\psi$ is again defined by $\psi(x+da)=\psi(x)+db$, and [it has the Jacobian description](../comparison/FamilyOpenPull.lean). [Gluing](../comparison/FamilyDescent.lean) uses that two embedded copies meeting at a point contain a common smaller one. On each copy the arrow agrees, on straight paths, with the pullback along $\varphi$ of the G3 solution on $M$ (`manifold_agrees`). As in G3, no Hausdorff or countability condition is assumed. The family and its compatibility are formed in Lean, outside the internal language. For a diffeomorphism $e:N\to M$, transporting a solution to $N$ corresponds to replacing $\varphi$ by $e\varphi$ (`manifold_natural`).
+
 ## B · Smooth parameters
 
 Let $P\subseteq\mathbb R^J$ be open, with $J$ finite. A **smooth family** over $P$ is a pair $(g_p,u_p)$, jointly smooth in $(p,v)$, such that for every $p$ the fields $g_p$, $u_p$ solve the ordinary equation with the data at $p$. The equation differentiates in $v$ only.
@@ -70,8 +78,20 @@ The library theorems take two explicit hypotheses. `Jet.Certified` consists of t
 
 ## Limits
 
-* Spacetime is the chart $\mathbb R^4$ on which the solution object lives.
+* The solution object lives on the chart $\mathbb R^4$. A solution on a manifold is a compatible family of its global points. No single object of solutions on $M$ is constructed.
+* In B and C the spacetime is $\mathbb R^4$.
 * Parameters are open subsets of $\mathbb R^J$. Solutions glue over covers of a parameter sheaf by [the earlier theorem](solution-families.md#b--relative-fields-in-smooth-sheaves). A statement for parameter manifolds is not included.
-* Coordinate changes are diffeomorphisms of the whole chart.
+* In B and C coordinate changes are diffeomorphisms of the whole chart. In A they are diffeomorphisms between arbitrary smooth four-manifolds.
 * First variations are formal. Tangents to curves of solutions are first variations. The converse is not claimed.
 * The quotient by time orientation in G3 and the quotient of first variations by gauge are not treated for families.
+
+## Reproduction
+
+At commit `32d991a368330aa440db951ec3aec5199d7b819c`, with Lean 4.37.0-rc1, Python 3.11 or later and the dependencies in `lake-manifest.json`, run from the repository root
+
+```sh
+lake exe cache get
+python3 -I -S -B release/second.py --replay --jobs 2
+```
+
+The command compiles all four tracks once in an empty directory. The recorded run audited 479 modules with 15,605 declarations, of which 5,143 are public theorems. It matched 8,638 stored contracts of the first programme and 2,675 of the second, interpreted the `Patch`, `FlatFamily` and `Families` certificates, and applied them to 14 results on families and 7 on first variations. Lean's axioms are `propext`, `Classical.choice` and `Quot.sound`. Thirteen altered statements of this page were rejected inside their own proofs. Among them are an equation required at some parameter in place of every parameter, a metric pulled back in the wrong direction, exchanged scalar data, and a source that stays fixed under a gauge change. The same run includes [the tests of the representation track](finite-type.md#reproduction).

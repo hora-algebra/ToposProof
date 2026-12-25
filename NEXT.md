@@ -9,9 +9,9 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 | Track | Milestones | Accepted |
 |---|---|---:|
 | Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 32 / 34 |
-| General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 22 / 33 |
+| General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 33 / 33 |
 | Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 33 / 33 |
-| Total | 8 of 10 milestones | 87 / 100 |
+| Total | 9 of 10 milestones | 98 / 100 |
 
 ## Platform
 
@@ -82,9 +82,11 @@ The smooth solution comparison in [G3](docs/classical-solutions.md) concerns glo
 
 **C · Smooth families and first variations · 11 points**
 
-- [ ] **3** At the terminal parameter recover both directions of G3, including naturality under spacetime diffeomorphisms and the comparison with the previous solution map.
-- [ ] **4** At ordinary smooth parameters compare the relative solutions in both directions with smooth families. Prove compatibility with changes of parameter and spacetime coordinates.
-- [ ] **4** At the infinitesimal parameter identify the resulting first variations with the linearized equation in both directions. State which prescribed fields vary and how gauge transformations are treated.
+[Single solutions, smooth families and the linearized equation](docs/smooth-families.md)
+
+- [x] **3** At the terminal parameter recover both directions of G3, including naturality under spacetime diffeomorphisms and the comparison with the previous solution map.
+- [x] **4** At ordinary smooth parameters compare the relative solutions in both directions with smooth families. Prove compatibility with changes of parameter and spacetime coordinates.
+- [x] **4** At the infinitesimal parameter identify the resulting first variations with the linearized equation in both directions. State which prescribed fields vary and how gauge transformations are treated.
 
 A useful test is $g_\varepsilon=(1+\varepsilon)\eta$ with $\varepsilon^2=0$ and flat $\eta$. The factor is constant in spacetime. For a unit observer use $(1-\varepsilon/2)\partial_0$. A test using only ordinary points forgets the perturbation. Distinguish equality of metrics from isometry.
 

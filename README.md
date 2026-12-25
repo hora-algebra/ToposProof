@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 8 / 10 | 32 / 34 | 22 / 33 | 33 / 33 | **87 / 100** |
+| [Second](NEXT.md) | 9 / 10 | 32 / 34 | 33 / 33 | 33 / 33 | **98 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
@@ -87,7 +87,7 @@ In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metr
 
 [Families on a fixed chart](docs/solution-families.md) are represented by an object over the prescribed data. In the smooth model, its points at any sheaf $X$ correspond to solutions on $X\times R^4$ with differentiation only in the spacetime directions. This correspondence commutes with changes of parameter and satisfies descent.
 
-[Smooth families and first variations](docs/smooth-families.md) identify these points in ordinary terms. An open set of parameters gives jointly smooth families of solutions. The infinitesimal parameter gives pairs of a solution and a first variation satisfying the explicit linearized equation. All prescribed fields may vary, and changes of coordinates act by the Lie derivative.
+[Smooth families and first variations](docs/smooth-families.md) identify these points in ordinary terms. A single point gives an ordinary solution, and a solution on a four-manifold is a compatible family of points over its embedded copies of $\mathbb R^4$. An open set of parameters gives jointly smooth families of solutions. The infinitesimal parameter gives pairs of a solution and a first variation satisfying the explicit linearized equation. All prescribed fields may vary, and changes of coordinates act by the Lie derivative.
 
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
