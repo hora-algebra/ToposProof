@@ -17,10 +17,12 @@ from verify_lean import verify
 
 RESULTS = ("families", "members", "parameters", "spacetime_change", "unique_pullback",
            "global_solutions", "recovered_solutions", "earlier_comparison",
-           "spacetime_naturality", "scaled_arrow")
+           "spacetime_naturality", "scaled_arrow", "manifold_solutions", "manifold_unique",
+           "manifold_comparison", "manifold_naturality")
 
-# Reverse the change of coordinates, exchange Λ and κ, repeat one of the two
-# paths, and differentiate in the wrong direction.
+# Reverse a change of coordinates, exchange Λ and κ, ask for one member only,
+# repeat one of the two paths, differentiate in the wrong direction, compare
+# observers at the wrong point, and test one copy of ℝ⁴ in place of all.
 MUTATIONS = (
     ("FamilyShear", "φ.Pulls m m' ↔ (fields P m').val = changed φ (fields P m).val",
      "φ.Pulls m m' ↔ (fields P m').val = changed φ.symm (fields P m).val", "pulls_iff"),
@@ -30,6 +32,14 @@ MUTATIONS = (
      "s.val.1.val.val.comp (pairPath x a a)) ∧", "recovered_same"),
     ("FamilyCurvature", "(entry₄ ((jet g h).comp p) i b c a).app x := by\n  have",
      "(entry₄ ((jet g h).comp p) b i c a).app x := by\n  have", "symbol_step"),
+    ("FamilySolutions", "Relative.Solves (dataOf D) m ↔ ∀ p, Solves",
+     "Relative.Solves (dataOf D) m ↔ ∃ p, Solves", "solves_members"),
+    ("FamilyDiffeo", "= φ.onVector (fun i => read (u i))",
+     "= φ.symm.onVector (fun i => read (u i))", "pullback_ordinary"),
+    ("FamilyOpenPull", "read (u a) (fun c => read (f c) v) := by\n  rw [pullbackBy_ring]",
+     "read (u a) v := by\n  rw [pullbackBy_ring]", "pullbackBy_iff"),
+    ("FamilyDescent", "Einstein g Λ κ S ↔ ∀ φ : Placement M, Einstein",
+     "Einstein g Λ κ S ↔ ∃ φ : Placement M, Einstein", "einstein_placed"),
 )
 
 
@@ -38,6 +48,7 @@ def application():
 import RelativeApplied
 import comparison.FamilyDiffeo
 import comparison.FamilyExample
+import comparison.FamilyManifold
 
 namespace ToposProof.Gravity.Families.Applied
 open GR.Synthetic GR.Synthetic.Formal GR.Synthetic.Spacetime GR.Smooth
@@ -102,6 +113,33 @@ theorem spacetime_naturality
 
 /-- The vacuum metrics p · diag(-1,1,1,1), for p > 0, as one arrow. -/
 def scaled_arrow : Relative.Arrows (given vacuum) := (families vacuum).symm scaled
+
+section manifolds
+variable {M : Type} [TopologicalSpace M] [ChartedSpace (Label → ℝ) M]
+  [IsManifold 𝓘(ℝ, Label → ℝ) ∞ M]
+  (Λ κ : (Ordinary M).Scalar) (S : (Ordinary M).Tensor)
+
+/-- Solutions on M are compatible arrows, one for each embedded copy of ℝ⁴. -/
+def manifold_solutions : SmoothSpacetimes Λ κ S ≃ {w : Local Λ κ S // Compatible Λ κ S w} :=
+  manifoldSolutions Λ κ S checked laws
+
+theorem manifold_unique (w : Local Λ κ S) (c : Compatible Λ κ S w) :
+    ∃! z : SmoothSpacetimes Λ κ S, localArrows Λ κ S checked laws z = w :=
+  localArrows_unique Λ κ S checked laws w c
+
+theorem manifold_comparison (z : SmoothSpacetimes Λ κ S) (φ : Placement M) :
+    SameSolution _ _ _ ((manifold_solutions Λ κ S z).val φ)
+      (Jet.correspondence _ _ _ laws (restrictTo Λ κ S z φ)) :=
+  (manifold_agrees Λ κ S checked laws z φ).1
+
+theorem manifold_naturality {N : Type} [TopologicalSpace N] [ChartedSpace (Label → ℝ) N]
+    [IsManifold 𝓘(ℝ, Label → ℝ) ∞ N]
+    (e : N ≃ₘ⟮𝓘(ℝ, Label → ℝ), 𝓘(ℝ, Label → ℝ)⟯ M)
+    (z : SmoothSpacetimes Λ κ S) (φ : Placement N) :
+    Relative.value _ ((manifold_solutions _ _ _ (ordinaryTransfer (rechart e) Λ κ S z)).val φ) =
+      Relative.value _ ((manifold_solutions Λ κ S z).val (image e φ)) :=
+  manifold_natural Λ κ S checked laws e z φ
+end manifolds
 
 """ + "\n".join(f"#print axioms {n}" for n in RESULTS) + """
 end
