@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from metatheory.check import build
 from metatheory.replay import packet, run
+from representation import finite_signature
 from representation.signature import application, generate
 import typed
 
@@ -21,7 +22,7 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Categories", "GroupEquivalence", "QuiverEquivalence",
            "Biprod", "Decomposition", "Standard", "Classification",
            "Pencil", "Transfer", "Comparison", "Extension", "Classes",
-           "Pointwise", "Slices", "FiniteSyntax", "CodeFamily", "FreeFormula", "ArrowNotFree",
+           "Pointwise", "Slices", "FiniteSyntax", "FiniteCheck", "CodeFamily", "FreeFormula", "ArrowNotFree",
            "PrimitiveFormula", "IsoFormula", "SignLocal", "PencilLocal",
            "FiniteTypeFormula", "MatrixCodes", "CodeMeaning", "LocalFreeCollapse",
            "LineQuiver", "LineFlags", "LineFinite", "CycleInfinite", "ValenceTwo",
@@ -65,6 +66,8 @@ def check(tmp, *, with_bridge=False):
         raise SystemExit("signature differs from the ToposProof vector-space theory")
     if (ROOT / "representation/Criterion.lean").read_text() != application():
         raise SystemExit("incorrect complement sequent")
+    if (ROOT / "representation/FiniteCheck.lean").read_text() != finite_signature.generate():
+        raise SystemExit("finite-dimension formulas differ from the object language")
     build(tmp)
     env = {**os.environ, "LEAN_PATH": os.pathsep.join(str(p) for p in [tmp, *paths])}
     (tmp / "representation").mkdir()
