@@ -30,7 +30,7 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Monodromy", "LocalGlobal", "TreeLimit",
            "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite",
            "TitsFinite", "SplittingFormula", "SplittingCriterion",
-           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel")
+           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel", "RootCounts")
 
 
 def dependencies():

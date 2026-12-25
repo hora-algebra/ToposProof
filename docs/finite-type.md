@@ -11,7 +11,7 @@ Over an algebraically closed field a finite connected quiver has finitely many i
 * $A/i$ denotes the restriction of a space $A$ to the slice $C/i$, the category of arrows into $i$.
 * Vertexwise finite-dimensional means that every fibre is finite-dimensional. This is a condition from outside.
 
-All proofs below work for an arbitrary field unless a hypothesis is written.
+All proofs below work for an arbitrary field unless a hypothesis is written. Fields, quivers and fibres are types in `Type 0`.
 
 ## A · The formulas
 
@@ -106,7 +106,7 @@ The proof has three independent parts.
 
 ### A criterion for every finite quiver
 
-The internally constant line $K$ already carries the preceding criterion. [Its self-extensions all split globally exactly when finite free spaces pass from local to global.](../representation/SplittingCriterion.lean) Asking the same of every indecomposable space detects finite type in general.
+The internally constant line $K$ already carries the preceding criterion. For a quiver with finitely many edges [its self-extensions all split globally exactly when finite free spaces pass from local to global](../representation/SplittingCriterion.lean). Asking the same of every indecomposable space detects finite type in general.
 
 Three formulas enter, all interpreted in the topos. [SplittingFormula](../representation/SplittingFormula.lean) writes them for a map $p:E\to V$.
 
@@ -126,15 +126,15 @@ The equivalence of 1 and 2 is [`finite_iff_internal_splits`](../representation/S
 
 **The witness has to be global.** For a space with an internal basis the formula `splits` always holds, while on every cycle some self-extension of $K$ has no global section. For the star with four edges whose maps go from the leaves into the centre, `splits` holds for **every** self-extension of every indecomposable space, and the type is infinite. See `cycle_block` and `star_splits_locally`.
 
-**Finite type implies splitting.** [Suppose $B$ is a brick](../representation/FiniteRigid.lean), so that its nonzero endomorphisms are invertible, with a nonsplit self-extension $\xi$. Put $B^n$ at each vertex, with the original arrows on the diagonal and $\xi$ just above it. This is indecomposable for every $n$, so there are infinitely many classes. An indecomposable that is not a brick contains, by descent on dimension, a brick with a nonsplit self-extension.
+**Finite type implies splitting.** [Suppose $B$ is a brick](../representation/FiniteRigid.lean), so that its nonzero endomorphisms are invertible, with a nonsplit self-extension $\xi$. Put $B^n$ at each vertex, with the original arrows on the diagonal and $\xi$ just above it. This is indecomposable for every $n\ge1$, so there are infinitely many classes. An indecomposable that is not a brick contains, by descent on dimension, a brick with a nonsplit self-extension.
 
 **Splitting implies finite type.** Morphisms and extensions from $V$ to $W$ are the kernel and cokernel of a [two-term complex](../representation/SelfExtension.lean). The difference of their dimensions depends only on the dimension vectors. For $V=W$ of dimension $d$ it is $q(d)$. Among the representations of dimension $d\neq0$ take one with the [smallest endomorphism algebra](../representation/MinimalEnd.lean). Its summands have no extensions between each other, and by assumption no self-extensions. Hence $q(d)>0$. [Then $q$ takes the value $1$ only finitely often](../representation/TitsForm.lean). [Every indecomposable has $q=1$, and its dimension vector determines it](../representation/RigidFinite.lean).
 
-**Consequence.** In finite type the dimension vector is a bijection from $\mathcal I_K(Q)$ to $\{d\in\mathbb N^Q\mid q(d)=1\}$. The number of classes depends neither on the field nor on the orientation. See `roots_bijective` and `SameGraph.card` in [TitsFinite](../representation/TitsFinite.lean).
+**Consequence.** In finite type the dimension vector is a bijection from $\mathcal I_K(Q)$ to $\{d\in\mathbb N^Q\mid q(d)=1\}$. The number of classes depends neither on the field nor on the orientation. See `roots_bijective` and `SameGraph.card` in [TitsFinite](../representation/TitsFinite.lean). [A check by enumeration](../representation/RootCounts.lean) gives $3$, $6$ and $12$ classes for $A_2$, $A_3$ and $D_4$.
 
 ### Where the Dynkin diagrams come from
 
-For a connected quiver, condition 3 is a statement about its underlying graph. [Three test vectors and one elementary inequality](../representation/DynkinClassify.lean) show that a connected graph with positive $q$ is a tree with at most three arms, whose lengths $p,q,r$, counted with the centre, satisfy $\frac1p+\frac1q+\frac1r>1$. [Completing squares along the arms](../representation/DynkinShapes.lean) gives the converse. These are the diagrams $A_n$, $D_n$, $E_6$, $E_7$, $E_8$. [The comparison with mathlib's Cartan matrices](../representation/Dynkin.lean) fixes the names.
+For a connected quiver, condition 3 is a statement about its underlying graph. [Two test vectors](../representation/DynkinClassify.lean) show that a connected graph with positive form is a path or a tree with three arms. Let $a,b,c$ be the numbers of vertices of the arms, each counted with the centre. [Three further vectors](../representation/DynkinShapes.lean), the null vectors of the extended $E_6$, $E_7$ and $E_8$ diagrams, force $\frac1a+\frac1b+\frac1c>1$. Completing squares along the arms gives the converse. These are the diagrams $A_n$, $D_n$, $E_6$, $E_7$, $E_8$. [The comparison with mathlib's Cartan matrices](../representation/Dynkin.lean) fixes the names.
 
 **Theorem.** For a nonempty finite connected quiver and any field, self-extensions of vertexwise finite-dimensional indecomposables all have global witnesses if and only if the underlying graph is one of these diagrams. Finite representation type is equivalent to the same condition.
 
