@@ -49,7 +49,7 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 
 **Integrated replay · 4 points**
 
-[Statement and axiom checks for compiled Lean declarations](docs/declaration-checks.md)
+[Statement and axiom checks for compiled Lean declarations](docs/declaration-checks.md) · [Integrated replay, complete except for Rocq](docs/integrated-replay.md)
 
 - [ ] **2** Give a single clean-source replay of the first programme at one commit, covering all hosts, the smooth comparison and the representation bridge. Record inputs and results by declaration.
 - [x] **2** Check expected theorem statements and allowed axioms independently of success messages and declaration counts. Detect deletion, replacement by an easier theorem and the addition of an unproved premise.

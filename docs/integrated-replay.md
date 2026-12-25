@@ -33,13 +33,13 @@ The Lean modules are compiled once. Later stages read them through links and wri
 
 ## Record
 
-`NEW_DIRECTORY/report/record.json` contains the commit and tree, the SHA-256 of each input file, tool versions, package revisions, the result of each stage and one row for each public theorem in a generated Lean module.
+`NEW_DIRECTORY/report/record.json` contains the commit and tree, the SHA-256 of each input file, tool versions, package revisions, the result of each stage and one row for each public theorem in a generated Lean module. Definitions appear only in the complete tables.
 
 ```text
 stage module declaration statement-SHA-256 axioms
 ```
 
-The [inventory](../release/inventory.py) reads these rows from the compiled modules. The script also requires them to agree with the axiom lists printed during compilation. The complete tables, including definitions and internal names, are `declarations.tsv` and `generated-STAGE.tsv` in the same directory. Their digests are in the record. For Agda and Rocq the record lists each checked module with the SHA-256 of its source.
+The [inventory](../release/inventory.py) reads these rows from the compiled modules. The script also requires them to agree with the axiom lists printed during compilation. The complete tables, which also contain internal names, are `declarations.tsv` and `generated-STAGE.tsv` in the same directory. Their digests are in the record. For Agda and Rocq the record lists each checked module with the SHA-256 of its source.
 
 | Status | Exit code | Meaning |
 |---|---:|---|
@@ -48,6 +48,32 @@ The [inventory](../release/inventory.py) reads these rows from the compiled modu
 | `INCOMPLETE` | 2 | A tool was absent, or a stage was not selected or was interrupted. |
 
 An absent tool appears as `MISSING rocq`, for example. A stage passes only if its process succeeds and its final evidence file is present. A tool version different from the manifest is listed under `deviations` and on the status line.
+
+## Recorded run
+
+The [record](../release/integrated-e961cf4.json) covers [e961cf4](https://github.com/hora-algebra/ToposProof/commit/e961cf4d26b77f445accd62b6377993fe48e8119), tree `077b254fb3c069fa2e33155d44ae9b28c4e6a150`, with 780 input files. Its status is **`INCOMPLETE`** because Rocq was not installed. The other eight stages passed on macOS arm64.
+
+| Stage | Result | Generated Lean modules | Public theorems in them |
+|---|---|---:|---:|
+| `python` | 189 tests | | |
+| `contracts` | 8,638 contracts in 389 modules, 11,495 records | | |
+| `metatheory` | 12 passes, 16 rejections | 18 | 173 |
+| `bridge` | Shear replay | 1 | 3 |
+| `smooth` | 6 chart goals, 17 applications | 25 | 44 |
+| `calculus` | 17 certificates | 17 | 51 |
+| `geometry` | 166 goals in 42 books | 662 | 490 |
+| `agda` | 43 modules, 7 rejections | | |
+| `rocq` | `MISSING rocq` | | |
+
+The table of all static declarations has SHA-256 `403b4fbeb0b3cdceb78c8db340a0fd12ef677831a29db39c296152e6735de2a2`, equal to the [earlier declaration check](declaration-checks.md#reproduction). There are two version deviations. Python was 3.14.10 in place of 3.13.5, and Agda was 2.8.0.2 in place of 2.9.0. Lean had the pinned version and compiler commit.
+
+The three solution equivalences are definitions in `ToposProof.Gravity.Jet.Applied`. Their rows are in `generated-smooth.tsv`, whose digest is in the record. Each uses `Classical.choice`, `Quot.sound` and `propext`.
+
+| Equivalence | Statement SHA-256 |
+|---|---|
+| `solutions` | `7ab976daa580d151f342a8fe36030e7958d84e61b198f8024bfd4833a4c4b758` |
+| `causal_solutions` | `7f5ddc0c79327e4ab2c0e24c4ac18d1725f95dd1f14b50edf949270faeb6b485` |
+| `orientations` | `3324d7dd604e76db4d8a85804e99e7ce182ae1f4189564b199a437fcebd73993` |
 
 ## Boundary
 
