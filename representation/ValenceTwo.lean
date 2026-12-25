@@ -257,16 +257,16 @@ theorem eq_last {o : List Bool} {i : Line o} : i = last o ↔ pos o i = o.length
   ⟨fun h => h ▸ pos_last o, fun h => pos_inj o (h.trans (pos_last o).symm)⟩
 
 /-- The `k`-th entry says how the edge between the positions `k` and `k + 1` points. -/
-def Step (o : List Bool) (k l : ℕ) : Prop :=
+def Adjacent (o : List Bool) (k l : ℕ) : Prop :=
   (o[k]? = some true ∧ l = k + 1) ∨ (o[l]? = some false ∧ k = l + 1)
 
 theorem edge_iff : ∀ (o : List Bool) (i j : Line o),
-    Nonempty (Edge o i j) ↔ Step o (pos o i) (pos o j)
-  | [], _, _ => by simp [Edge, Step]
-  | b :: o, none, none => by simp [Edge, Step, pos]
-  | b :: o, none, some j => by simp [Edge, Step, pos, eq_head]
-  | b :: o, some i, none => by simp [Edge, Step, pos, eq_head]
-  | b :: o, some i, some j => by simpa [Edge, Step, pos] using edge_iff o i j
+    Nonempty (Edge o i j) ↔ Adjacent o (pos o i) (pos o j)
+  | [], _, _ => by simp [Edge, Adjacent]
+  | b :: o, none, none => by simp [Edge, Adjacent, pos]
+  | b :: o, none, some j => by simp [Edge, Adjacent, pos, eq_head]
+  | b :: o, some i, none => by simp [Edge, Adjacent, pos, eq_head]
+  | b :: o, some i, some j => by simpa [Edge, Adjacent, pos] using edge_iff o i j
 
 instance edge_subsingleton : ∀ (o : List Bool) (i j : Line o), Subsingleton (Edge o i j)
   | [], _, _ => inferInstanceAs (Subsingleton Empty)
@@ -275,11 +275,11 @@ instance edge_subsingleton : ∀ (o : List Bool) (i j : Line o), Subsingleton (E
   | _ :: _, some _, none => inferInstanceAs (Subsingleton (PLift _))
   | _ :: o, some i, some j => edge_subsingleton o i j
 
-theorem step_range (n : ℕ) (b : ℕ → Bool) (k l : ℕ) : Step ((List.range n).map b) k l ↔
+theorem step_range (n : ℕ) (b : ℕ → Bool) (k l : ℕ) : Adjacent ((List.range n).map b) k l ↔
     (k < n ∧ b k = true ∧ l = k + 1) ∨ (l < n ∧ b l = false ∧ k = l + 1) := by
   have h (k : ℕ) (d : Bool) : ((List.range n).map b)[k]? = some d ↔ k < n ∧ b k = d := by
     by_cases hk : k < n <;> simp [hk]
-  simp only [Step, h, and_assoc]
+  simp only [Adjacent, h, and_assoc]
 
 end Line
 
@@ -377,7 +377,7 @@ def Walks.Walk.vertices (w : Walk tip n p e b) (all : ∀ v, ∃ k ≤ n, p k = 
     exact ⟨i, rfl⟩)
 
 theorem Walks.Walk.step (w : Walk tip n p e b) {k l : ℕ} (hk : k ≤ n) (hl : l ≤ n) :
-    Line.Step ((List.range n).map b) k l ↔
+    Line.Adjacent ((List.range n).map b) k l ↔
       ∃ m < n, tip (e m) true = p k ∧ tip (e m) false = p l := by
   rw [Line.step_range]
   constructor
@@ -542,22 +542,22 @@ def Cycle.side (c : Bool) (o : List Bool) (i : Cycle c o) : Ends (Cycle c o) i �
   | .inr ⟨j, .inl _⟩ => decide (Line.pos o j = Line.pos o i + 1)
   | .inr ⟨_, .inr _⟩ => !c
 
-theorem Line.next {o : List Bool} {i j k : Line o} (a : Step o (pos o i) (pos o j))
-    (d : Step o (pos o i) (pos o k))
+theorem Line.next {o : List Bool} {i j k : Line o} (a : Adjacent o (pos o i) (pos o j))
+    (d : Adjacent o (pos o i) (pos o k))
     (h : decide (pos o j = pos o i + 1) = decide (pos o k = pos o i + 1)) : j = k := by
   apply pos_inj
   rw [decide_eq_decide] at h
   rcases a with ⟨_, a⟩ | ⟨_, a⟩ <;> rcases d with ⟨_, d⟩ | ⟨_, d⟩ <;> omega
 
-theorem Line.previous {o : List Bool} {i j k : Line o} (a : Step o (pos o j) (pos o i))
-    (d : Step o (pos o k) (pos o i))
+theorem Line.previous {o : List Bool} {i j k : Line o} (a : Adjacent o (pos o j) (pos o i))
+    (d : Adjacent o (pos o k) (pos o i))
     (h : decide (pos o j = pos o i + 1) = decide (pos o k = pos o i + 1)) : j = k := by
   apply pos_inj
   rw [decide_eq_decide] at h
   rcases a with ⟨_, a⟩ | ⟨_, a⟩ <;> rcases d with ⟨_, d⟩ | ⟨_, d⟩ <;> omega
 
-theorem Line.opposite {o : List Bool} {i j k : Line o} (a : Step o (pos o i) (pos o j))
-    (d : Step o (pos o k) (pos o i)) :
+theorem Line.opposite {o : List Bool} {i j k : Line o} (a : Adjacent o (pos o i) (pos o j))
+    (d : Adjacent o (pos o k) (pos o i)) :
     decide (pos o j = pos o i + 1) ≠ decide (pos o k = pos o i + 1) := by
   rw [Ne, decide_eq_decide]
   rcases a with ⟨x, a⟩ | ⟨x, a⟩ <;> rcases d with ⟨y, d⟩ | ⟨y, d⟩ <;> intro h
@@ -569,7 +569,7 @@ theorem Line.opposite {o : List Bool} {i j k : Line o} (a : Step o (pos o i) (po
 
 /-- No edge of the line leaves its end vertices on the outer side. -/
 theorem Line.outer {o : List Bool} {i j : Line o} {c : Bool}
-    (a : Step o (pos o i) (pos o j) ∨ Step o (pos o j) (pos o i))
+    (a : Adjacent o (pos o i) (pos o j) ∨ Adjacent o (pos o j) (pos o i))
     (h : pos o i = cond c o.length 0) : decide (pos o j = pos o i + 1) ≠ c := by
   have le := pos_le o j
   cases c
