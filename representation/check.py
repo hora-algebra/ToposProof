@@ -1,5 +1,7 @@
 """Recheck the representation examples against the pinned local mathlib build."""
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
 import json
 import os
 from pathlib import Path
@@ -12,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from metatheory.check import build
 from metatheory.replay import packet, run
+from representation import finite_signature, mutations
 from representation.signature import application, generate
 import typed
 
@@ -20,7 +23,19 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Criterion", "ShearInternal", "ShearGlobal",
            "Categories", "GroupEquivalence", "QuiverEquivalence",
            "Biprod", "Decomposition", "Standard", "Classification",
-           "Pencil", "Transfer", "Comparison", "Extension", "Classes")
+           "Pencil", "Transfer", "Comparison", "Extension", "Classes",
+           "Pointwise", "Slices", "FiniteSyntax", "FiniteCheck", "CodeFamily", "FreeFormula", "ArrowNotFree",
+           "PrimitiveFormula", "IsoFormula", "SignLocal", "PencilLocal",
+           "FiniteTypeFormula", "MatrixCodes", "CodeMeaning", "LocalFreeCollapse", "FormulaTests",
+           "LineQuiver", "LineFlags", "LineFinite", "CycleInfinite", "ValenceTwo",
+           "TreeCandidate", "ParallelCandidate", "LoopCandidate", "CandidateSummary",
+           "Monodromy", "LocalGlobal", "TreeLimit",
+           "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite",
+           "TitsFinite", "SplittingFormula", "SplittingCriterion",
+           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel", "RootCounts", "LocalLanguage")
+
+
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def dependencies():
@@ -53,30 +68,53 @@ end ToposProof.Representations.Shear
     print("PASS shear replay", flush=True)
 
 
-def check(tmp, *, with_bridge=False):
+def check(tmp, *, with_bridge=False, with_mutations=False, jobs=1):
     paths = dependencies()
     if (ROOT / "representation/Signature.lean").read_text() != generate():
         raise SystemExit("signature differs from the ToposProof vector-space theory")
     if (ROOT / "representation/Criterion.lean").read_text() != application():
         raise SystemExit("incorrect complement sequent")
+    if (ROOT / "representation/FiniteCheck.lean").read_text() != finite_signature.generate():
+        raise SystemExit("finite-dimension formulas differ from the object language")
     build(tmp)
     env = {**os.environ, "LEAN_PATH": os.pathsep.join(str(p) for p in [tmp, *paths])}
     (tmp / "representation").mkdir()
-    for mod in MODULES:
+
+    def compile_module(mod):
         source = Path("representation", mod + ".lean")
-        print(source, flush=True)
         proc = subprocess.run(["lean", "-j2", "-s65536", "-DwarningAsError=true",
                                "-o", str(tmp / source.with_suffix(".olean")), str(source)],
                               cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT)
-        print(proc.stdout, end="", flush=True)
-        proc.check_returncode()
-        rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", proc.stdout)
-        if "sorryAx" in proc.stdout:
-            raise SystemExit("admission in host proof")
-        for name, axioms in rows:
-            if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
-                raise SystemExit(f"unexpected assumptions in {name}")
+        if proc.returncode:
+            raise SystemExit(f"{source}\n{proc.stdout}")
+        return proc.stdout
+
+    imports = {mod: re.findall(r"^import representation\.(\w+)$",
+                               (ROOT / "representation" / (mod + ".lean")).read_text(), re.M)
+               for mod in MODULES}
+    present = {path.stem for path in (ROOT / "representation").glob("*.lean")}
+    if set(MODULES) != present or len(MODULES) != len(present):
+        raise SystemExit(f"module list differs from the sources: {sorted(set(MODULES) ^ present)}")
+    graph = TopologicalSorter(imports)
+    graph.prepare()
+    running = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while graph.is_active():
+            for mod in graph.get_ready():
+                running[pool.submit(compile_module, mod)] = mod
+            for job in wait(running, return_when=FIRST_COMPLETED).done:
+                mod, output = running.pop(job), job.result()
+                print(f"representation/{mod}.lean", flush=True)
+                print(output, end="", flush=True)
+                if "sorryAx" in output:
+                    raise SystemExit("admission in host proof")
+                for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", output):
+                    if not set(re.split(r",\s+", axioms)) <= ALLOWED:
+                        raise SystemExit(f"unexpected assumptions in {name}")
+                graph.done(mod)
+    if with_mutations:
+        mutations.check(tmp, paths, jobs)
     if with_bridge:
         bridge(tmp, paths)
     print("PASS representation", len(MODULES), "modules", flush=True)
@@ -86,6 +124,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge", action="store_true",
                         help="also replay the full R1 complement proof in the shear model")
+    parser.add_argument("--mutations", action="store_true",
+                        help="also compile altered statements, each of which must fail")
+    parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        check(Path(work), with_bridge=args.bridge)
+        check(Path(work), with_bridge=args.bridge, with_mutations=args.mutations,
+              jobs=args.jobs)

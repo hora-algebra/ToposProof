@@ -30,7 +30,7 @@ $$
 (t,x)\longmapsto(t,(1-d(t)/2)x).
 $$
 
-Its inverse has factor $1+d(t)/2$. The proof calculates the differential along spacetime, checks the metric and the observer, and quantifies over arbitrary changes of parameter. On the reduction the change is the identity. The example gives a variation along a gauge orbit. It does not establish any physical moduli, nonzero curvature or a classification of linearized solutions.
+Its inverse has factor $1+d(t)/2$. The proof calculates the differential along spacetime, checks the metric and the observer, and quantifies over arbitrary changes of parameter. On the reduction the change is the identity. The example gives a variation along a gauge orbit. It does not establish any physical moduli, nonzero curvature or a classification of linearized solutions. [The linearized equation](smooth-families.md#c--first-variations) characterizes all first variations on this chart.
 
 ## Reproduction
 
