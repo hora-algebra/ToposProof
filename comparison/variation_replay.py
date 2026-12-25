@@ -82,6 +82,7 @@ MUTATIONS = (
      "FirstVariation D { q with u := w } ↔", "observer_free"),
     ("VariationGauge", "(varied g fun i j => h i j + Linear.lie diff ξ g i j)",
      "(varied g fun i j => h i j - Linear.lie diff ξ g i j)", "metric_flow"),
+    ("VariationFlow", "S (lie d ξ S) := by", "S (fun _ _ => 0) := by", "lie_solves"),
 )
 
 

@@ -35,7 +35,7 @@ The metrics $p\cdot\operatorname{diag}(-1,1,1,1)$ for $p>0$ give [a nonconstant 
 
 ## C · First variations
 
-Every field on $D\times\mathbb R^4$ is $a+\varepsilon b$ for unique smooth functions $a,b$ on $\mathbb R^4$. So data over $D$ are $(\Lambda+\varepsilon\Lambda',\kappa+\varepsilon\kappa',S+\varepsilon S')$, and the unknown fields are $g+\varepsilon h$ and $u+\varepsilon w$. **All prescribed fields may vary.** Put
+Every field on $D\times\mathbb R^4$ is $a+\varepsilon b$ for unique smooth functions $a,b$ on $\mathbb R^4$. For bilinear $S$ the data over $D$ are $(\Lambda+\varepsilon\Lambda',\kappa+\varepsilon\kappa',S+\varepsilon S')$ in exactly one way. Data that admit a solution are of this form. Likewise the unknown fields are $g+\varepsilon h$ and $u+\varepsilon w$. **All prescribed fields may vary.** Here $S'$ varies the covariant components $S_{ij}$. Put
 
 $$
 \begin{aligned}
@@ -55,12 +55,12 @@ $$
 This is `arrows` in [VariationSolutions](../comparison/VariationSolutions.lean).
 
 * **The formulas are derivatives.** Along a smooth curve of metrics the derivative of the Einstein expression is the left side above. [VariationCurve](../comparison/VariationCurve.lean) proves this with mathlib's `HasDerivAt`.
-* **The observer is free.** The condition $g(u,u)<0$ is open, so $w$ satisfies no equation. The signature condition also involves $g$ only.
+* **The observer is free.** The condition $g(u,u)<0$ is open, so $w$ satisfies no equation. The observer is timelike and is not normalized. The signature condition also involves $g$ only.
 * **Ordinary points forget the variation.** Over a point $1\to D$ only $(g,u)$ remains.
 
 ### Gauge
 
-A vector field $\xi$ moves $(\varepsilon,x)$ to $(\varepsilon,x+\varepsilon\xi(x))$. [Pullback along this map](../comparison/VariationGauge.lean) sends $h$ to $h+\mathcal L_\xi g$ and $w$ to $w+[\xi,u]$. It preserves first variations when the variations $\Lambda',\kappa',S'$ move by $\mathcal L_\xi$ as well. In vacuum with constant $\Lambda$ the data do not change. **No quotient is taken.** Two first variations related by $\xi$ are different arrows.
+A vector field $\xi$ moves $(\varepsilon,x)$ to $(\varepsilon,x+\varepsilon\xi(x))$. [Pullback along this map](../comparison/VariationGauge.lean) sends $h$ to $h+\mathcal L_\xi g$ and $w$ to $w+[\xi,u]$. [The prescribed fields pull back in the same way](../comparison/VariationData.lean), so $\Lambda',\kappa',S'$ also move by $\mathcal L_\xi$. First variations go to first variations. In vacuum with constant $\Lambda$ the data do not change. **No quotient is taken.** Two first variations related by $\xi$ are different arrows.
 
 The family $(1+\varepsilon)\eta$ with observer $(1-\varepsilon/2)\partial_0$ has $h=\eta$. [It solves the linearized vacuum equation at flat $\eta$](../comparison/VariationDilation.lean). It is nonzero, it agrees with the constant family at every ordinary point, and $\eta=\mathcal L_\xi\eta$ for $\xi=x/2$. So it is a gauge variation, distinct from zero as an arrow.
 
@@ -73,4 +73,5 @@ The library theorems take two explicit hypotheses. `Jet.Certified` consists of t
 * Spacetime is the chart $\mathbb R^4$ on which the solution object lives.
 * Parameters are open subsets of $\mathbb R^J$. Solutions glue over covers of a parameter sheaf by [the earlier theorem](solution-families.md#b--relative-fields-in-smooth-sheaves). A statement for parameter manifolds is not included.
 * Coordinate changes are diffeomorphisms of the whole chart.
+* First variations are formal. Tangents to curves of solutions are first variations. The converse is not claimed.
 * The quotient by time orientation in G3 and the quotient of first variations by gauge are not treated for families.

@@ -138,7 +138,7 @@ theorem time_at (i : K) {A : Stage} (x : (Region whole).space.obj A) :
   · exact map_one (atPlot x)
   · exact map_zero (atPlot x)
 
-/-- This is the family of the earlier solution D → Sol with g = (1 + d) η and
+/-- These are the metric and observer of the earlier solution D → Sol with g = (1 + d) η and
 observer (1 - d/2) ∂₀. -/
 theorem dilation_config : dilation.over = fieldsOn (Dilation.config (E.ident delta)) := by
   have a : matrix dilation.over = (Dilation.metric (E.ident delta)).comp (E.fst delta V) := by
