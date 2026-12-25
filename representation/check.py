@@ -20,7 +20,13 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Criterion", "ShearInternal", "ShearGlobal",
            "Categories", "GroupEquivalence", "QuiverEquivalence",
            "Biprod", "Decomposition", "Standard", "Classification",
-           "Pencil", "Transfer", "Comparison", "Extension", "Classes")
+           "Pencil", "Transfer", "Comparison", "Extension", "Classes",
+           "Pointwise", "Slices", "FiniteSyntax", "CodeFamily", "FreeFormula", "ArrowNotFree",
+           "PrimitiveFormula", "IsoFormula", "SignLocal", "PencilLocal",
+           "FiniteTypeFormula", "MatrixCodes", "CodeMeaning", "LocalFreeCollapse",
+           "LineQuiver", "LineFlags", "LineFinite", "CycleInfinite", "ValenceTwo",
+           "TreeCandidate", "ParallelCandidate", "LoopCandidate", "CandidateSummary",
+           "Monodromy", "LocalGlobal", "TreeLimit")
 
 
 def dependencies():

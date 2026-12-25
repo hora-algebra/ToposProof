@@ -59,3 +59,45 @@ P_\lambda\cong P_\mu\ \text{internally}\iff(\lambda=0\Leftrightarrow\mu=0).
 $$
 
 Over the slice the two copies of the target can be rescaled independently. So $(1,2)$ separates the two notions over $\mathbb C$, and $(0,1)$ fails both. The infinite family has two internal classes.
+
+## C · Finite representation type
+
+External finite type means that the set $\mathcal I_K(Q)$ of global isomorphism classes of vertexwise finite-dimensional indecomposables is finite, as in [the first comparison](comparison-rep.md#three-classes-and-an-infinite-family). The [quivers used here](../representation/LineQuiver.lean) are the lines with an arbitrary orientation of each edge and the cycles obtained by joining the two ends of a line with one more edge. Loops and pairs of parallel edges are cycles.
+
+### The candidate against external finite type
+
+| Quiver | Internally of finite type | Externally of finite type | |
+|---|:---:|:---:|---|
+| One arrow | yes | yes | Agreement |
+| Two parallel arrows | **yes** | **no** | [Counterexample](../representation/ParallelCandidate.lean) |
+| Loop | no | no | [Agreement](../representation/LoopCandidate.lean) |
+| $A_3$, all four orientations | yes | yes | [Agreement](../representation/TreeCandidate.lean) |
+| Line of any length and orientation | yes | yes | Agreement |
+| Cycle with edges in both directions | **yes** | **no** | Counterexample |
+| Directed cycle | no | no | Agreement |
+
+[CandidateSummary](../representation/CandidateSummary.lean) collects the statements for every field.
+
+The slice over a vertex is the tree of paths into it. For two parallel arrows this tree has three nodes and looks like $A_3$, so there are finitely many classes at each stage. The scalar that distinguishes the global representations is invisible there. For a loop the tree is an infinite chain, and the intervals from its root give infinitely many classes. On cycles the candidate detects exactly the directed ones. If any two vertices are joined by at most one path, external finite type implies the candidate.
+
+**The scalar lost by the candidate is a failure of a global choice.** This suggests asking for the passage from internal to global isomorphism directly.
+
+### A criterion for valence at most two
+
+> **From local to global.** Every space with an internal basis of $n$ elements, for any $n$, is globally isomorphic to $K^n$.
+
+The hypothesis is the formula `finiteFree n`. The conclusion is a global isomorphism. [An equivalent form](../representation/LocalGlobal.lean) uses the second formula. For two spaces satisfying `finiteFree n`, validity of `isomorphic` implies a global isomorphism.
+
+**Theorem.** Let $Q$ be a finite connected quiver with at most two edge ends at each vertex, where a loop has two ends. For every field $K$,
+
+$$
+\mathcal I_K(Q)\ \text{is finite}\iff \mathbf{PSh}(FQ)\ \text{passes from local to global for finite free spaces.}
+$$
+
+The proof has three independent parts.
+
+1. [Such quivers are lines and cycles](../representation/ValenceTwo.lean).
+2. On a line every indecomposable representation is isomorphic to one with fibres $K$ on a set of vertices, zero elsewhere, and identities between them. [The argument](../representation/LineFlags.lean) moves a flag of subspaces along the line and makes no finiteness assumption. [There are finitely many such sets](../representation/LineFinite.lean). A basis at one end can be transported along the line.
+3. On a cycle put $K^m$ at each vertex, the identity on all edges but one, and a nilpotent Jordan block on the last edge. [These are indecomposable](../representation/CycleInfinite.lean) for all $m\ge1$. With an invertible unipotent $2\times2$ block on the last edge [the space is internally free of rank two](../representation/Monodromy.lean) and globally different from $K^2$.
+
+**Limit.** For a quiver with finitely many edges the criterion says exactly that the underlying graph has no cycle, and external finite type always implies it. The converse fails beyond valence two. [A star with four edges](../representation/TreeLimit.lean), with any orientation, satisfies the criterion and has infinitely many classes over every field.
