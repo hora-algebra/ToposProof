@@ -101,7 +101,7 @@ $$
 The isomorphisms here are global. Neither the quotient nor the
 classification is an internal theorem about the space of all
 representations. The [internal ADE question](../MILESTONES.md#beyond-the-first-release)
-remains open.
+is taken up in [the second programme](finite-type.md#c--finite-representation-type).
 
 ## The nonsplit extension
 

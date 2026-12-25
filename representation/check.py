@@ -32,7 +32,7 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Monodromy", "LocalGlobal", "TreeLimit",
            "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite",
            "TitsFinite", "SplittingFormula", "SplittingCriterion",
-           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel", "RootCounts")
+           "DynkinShapes", "DynkinClassify", "Dynkin", "Gabriel", "RootCounts", "LocalLanguage")
 
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

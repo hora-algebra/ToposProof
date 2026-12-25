@@ -91,7 +91,7 @@ In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metr
 
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
-The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? [A condition on the topos](docs/finite-type.md#a-criterion-for-every-finite-quiver) selects them without naming them. For a finite quiver over any field, there are finitely many indecomposables exactly when every self-extension of an indecomposable space has a global section. [Gabriel's theorem](docs/finite-type.md#where-the-dynkin-diagrams-come-from) follows. The section exists internally in cases of infinite type, so its being global matters. Whether [one formula of the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) can express the condition remains open.
+The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? [A condition on the topos](docs/finite-type.md#a-criterion-for-every-finite-quiver) selects them without naming them. For a finite quiver over any field, there are finitely many indecomposables exactly when every self-extension of an indecomposable space has a global section. [Gabriel's theorem](docs/finite-type.md#where-the-dynkin-diagrams-come-from) follows. The word global is essential. [No set of closed formulas in the internal language of the constant field](docs/finite-type.md#what-the-internal-language-cannot-see) characterizes finite type, since $A_3$ with both arrows into the middle and a pair of parallel arrows validate the same formulas.
 
 ## Milestones
 
@@ -161,6 +161,6 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
 
-[有限表現型の判定条件](docs/finite-type.md)では、直既約なベクトル空間の自己拡大がすべて大域的に分裂することと、有限表現型であることが、任意の体と有限箙について同値であると証明しました。ADE 型の一覧はこの条件に現れず、そこから組合せ論によって導かれます。内部で存在する切断だけでは足りないことも、4本の辺をもつ星型の箙で確かめました。条件全体を内部言語の一つの論理式で書けるかは未解決です。
+[有限表現型の判定条件](docs/finite-type.md)では、直既約なベクトル空間の自己拡大がすべて大域的に分裂することと、有限表現型であることが、任意の体と有限箙について同値であると証明しました。ADE 型の一覧はこの条件に現れず、そこから組合せ論によって導かれます。内部で存在する切断だけでは足りないことも、4本の辺をもつ星型の箙で確かめました。さらに、定数体の内部言語の閉論理式をどれだけ集めても、有限表現型は特徴づけられません。中央へ2本の矢印が入る $A_3$ と平行な2本の矢印は、同じ論理式を満たすからです。
 
 [第1期の達成基準](MILESTONES.md) · [先行研究との関係](docs/related-work.md) · [従来のGR研究報告（PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)

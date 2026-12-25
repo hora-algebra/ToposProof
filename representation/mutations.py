@@ -37,6 +37,8 @@ CASES = (
      "Internal.Exact ι p → Internal.SplitsGlobally p) ∧", "star_splits_locally"),
     ("Dynkin", "(∃ n, 1 ≤ n ∧ Nonempty (GraphIso (A n) Q))", "(∃ n, 2 ≤ n ∧ Nonempty (GraphIso (A n) Q))",
      "dynkin_of_positive"),
+    ("LocalLanguage", "Holds (eval p (fieldEnv K (pathSite (Line [true, false])))) ↔",
+     "Holds (eval p (fieldEnv K (pathSite (Line [false, true])))) ↔", "same_formulas"),
 )
 
 

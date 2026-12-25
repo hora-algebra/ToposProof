@@ -140,7 +140,17 @@ For a connected quiver, condition 3 is a statement about its underlying graph. [
 
 [Gabriel](../representation/Gabriel.lean) states both as `splits_iff_dynkin` and `finite_iff_dynkin`. The second is Gabriel's theorem. The list is an output of the combinatorial step. It does not occur in the criterion or in its comparison with finite type.
 
-**Limits.** Exactness and splitting are formulas of the internal language. The condition as a whole is external. It quantifies over global objects, and it uses vertexwise finite dimension, indecomposability and a global witness. No single internal formula is shown to express finite type. The criterion tests the same indecomposables whose classes are counted, so it characterizes finite type structurally and gives no decision procedure. The toposes are presheaves on free categories of quivers with finitely many vertices. That hypothesis is needed, since on infinitely many vertices without edges every self-extension splits. The homological argument, with the Tits form, is [classical](related-work.md#topos-theoretic-representation-theory) in the representation theory of quivers.
+### What the internal language cannot see
+
+A closed formula is tested stage by stage, and a stage $i$ sees only the slice $C/i$. Let $F:D\to C$ be a functor for which every arrow into $F(i)$ has a unique lift to an arrow into $i$. Then $F$ identifies the slices, and if it is also surjective on objects, $D$ and $C$ validate the same formulas.
+
+Take the quiver of type $A_3$ with both edges into the middle vertex. It covers the pair of parallel arrows by identifying the two outer vertices. The first has six classes of indecomposables, the second infinitely many.
+
+**Theorem.** Fix a field $K$. No set $\Phi$ of formulas in the operations of the constant field has the property that, for every finite connected quiver $Q$ with at most two edge ends at each vertex, all formulas of $\Phi$ hold in $\mathbf{PSh}(FQ)$ if and only if $\mathcal I_K(Q)$ is finite.
+
+[LocalLanguage](../representation/LocalLanguage.lean) proves this as `no_internal_criterion`. The formulas may quantify over $K$, over the constant natural numbers and over all higher types built from them, including subspaces of $K^n$. The proof builds a relation between the interpretations at every type and shows that it is a bijection. The statement concerns closed formulas over constant sorts. It leaves room for conditions with global witnesses, as in the criterion above, and for formulas about a given space.
+
+**Limits.** Exactness and splitting are formulas of the internal language. The condition as a whole is external. It quantifies over global objects, and it uses vertexwise finite dimension, indecomposability and a global witness. [No formula of the internal language could replace it.](#what-the-internal-language-cannot-see) The criterion tests the same indecomposables whose classes are counted, so it characterizes finite type structurally and gives no decision procedure. The toposes are presheaves on free categories of quivers with finitely many vertices. That hypothesis is needed, since on infinitely many vertices without edges every self-extension splits. The homological argument, with the Tits form, is [classical](related-work.md#topos-theoretic-representation-theory) in the representation theory of quivers.
 
 ## Reproduction
 
