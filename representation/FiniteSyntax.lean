@@ -103,7 +103,7 @@ def respects {g : Ctx} {a b : Ty} (f : Tm g (.arr a b)) (plus : Tm g (op a a a))
 def cancels {g : Ctx} {a b : Ty} (f : Tm g (.arr a b)) (h : Tm g (.arr b a)) : Form g :=
   .bind (.all (a := a)) (.bin .eq (.bin .app (wk h) (.bin .app (wk f) (.var .z))) (.var .z))
 
-/-- `f : V → W` and `h : W → V` are linear and mutually inverse. -/
+/-- `f : V → W` is linear and `h : W → V` is its inverse. Then `h` is linear as well. -/
 def inversePair : Form (.arr W V :: .arr V W :: isoCtx) :=
   .bin .conj
     (respects (.var (.s .z)) (.var (.s (.s .z))) (.var (.s (.s (.s .z))))

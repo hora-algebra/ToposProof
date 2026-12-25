@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from metatheory.check import build
 from metatheory.replay import packet, run
-from representation import finite_signature
+from representation import finite_signature, mutations
 from representation.signature import application, generate
 import typed
 
@@ -24,10 +24,11 @@ MODULES = ("Signature", "Linear", "Interpretation", "Internal", "Models", "Scala
            "Pencil", "Transfer", "Comparison", "Extension", "Classes",
            "Pointwise", "Slices", "FiniteSyntax", "FiniteCheck", "CodeFamily", "FreeFormula", "ArrowNotFree",
            "PrimitiveFormula", "IsoFormula", "SignLocal", "PencilLocal",
-           "FiniteTypeFormula", "MatrixCodes", "CodeMeaning", "LocalFreeCollapse",
+           "FiniteTypeFormula", "MatrixCodes", "CodeMeaning", "LocalFreeCollapse", "FormulaTests",
            "LineQuiver", "LineFlags", "LineFinite", "CycleInfinite", "ValenceTwo",
            "TreeCandidate", "ParallelCandidate", "LoopCandidate", "CandidateSummary",
-           "Monodromy", "LocalGlobal", "TreeLimit")
+           "Monodromy", "LocalGlobal", "TreeLimit",
+           "SelfExtension", "FiniteRigid", "TitsForm", "MinimalEnd", "RigidFinite")
 
 
 def dependencies():
@@ -60,7 +61,7 @@ end ToposProof.Representations.Shear
     print("PASS shear replay", flush=True)
 
 
-def check(tmp, *, with_bridge=False):
+def check(tmp, *, with_bridge=False, with_mutations=False):
     paths = dependencies()
     if (ROOT / "representation/Signature.lean").read_text() != generate():
         raise SystemExit("signature differs from the ToposProof vector-space theory")
@@ -86,6 +87,8 @@ def check(tmp, *, with_bridge=False):
         for name, axioms in rows:
             if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
                 raise SystemExit(f"unexpected assumptions in {name}")
+    if with_mutations:
+        mutations.check(tmp, paths)
     if with_bridge:
         bridge(tmp, paths)
     print("PASS representation", len(MODULES), "modules", flush=True)
@@ -95,6 +98,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bridge", action="store_true",
                         help="also replay the full R1 complement proof in the shear model")
+    parser.add_argument("--mutations", action="store_true",
+                        help="also compile altered statements, each of which must fail")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        check(Path(work), with_bridge=args.bridge)
+        check(Path(work), with_bridge=args.bridge, with_mutations=args.mutations)

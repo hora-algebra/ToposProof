@@ -177,10 +177,10 @@ theorem loop_agrees (K : Type) [Field K] :
 namespace Line
 
 /-- The number of vertices before a given one. -/
-def pos : (o : List Bool) → Line o → ℕ
+def place : (o : List Bool) → Line o → ℕ
   | [], _ => 0
   | _ :: _, none => 0
-  | _ :: o, some i => pos o i + 1
+  | _ :: o, some i => place o i + 1
 
 /-- The vertex at a position. -/
 def spot : (o : List Bool) → ℕ → Line o
@@ -188,54 +188,54 @@ def spot : (o : List Bool) → ℕ → Line o
   | _ :: _, 0 => none
   | _ :: o, m + 1 => some (spot o m)
 
-theorem pos_le : ∀ (o : List Bool) (i : Line o), pos o i ≤ o.length
+theorem place_le : ∀ (o : List Bool) (i : Line o), place o i ≤ o.length
   | [], _ => le_rfl
   | _ :: _, none => Nat.zero_le _
-  | _ :: o, some i => Nat.succ_le_succ (pos_le o i)
+  | _ :: o, some i => Nat.succ_le_succ (place_le o i)
 
-theorem spot_pos : ∀ (o : List Bool) (i : Line o), spot o (pos o i) = i
+theorem spot_place : ∀ (o : List Bool) (i : Line o), spot o (place o i) = i
   | [], _ => rfl
   | _ :: _, none => rfl
-  | _ :: o, some i => congrArg some (spot_pos o i)
+  | _ :: o, some i => congrArg some (spot_place o i)
 
-theorem pos_spot : ∀ (o : List Bool) (m : ℕ), m ≤ o.length → pos o (spot o m) = m
+theorem place_spot : ∀ (o : List Bool) (m : ℕ), m ≤ o.length → place o (spot o m) = m
   | [], _, h => (Nat.le_zero.mp h).symm
   | _ :: _, 0, _ => rfl
-  | _ :: o, m + 1, h => congrArg Nat.succ (pos_spot o m (Nat.le_of_succ_le_succ h))
+  | _ :: o, m + 1, h => congrArg Nat.succ (place_spot o m (Nat.le_of_succ_le_succ h))
 
-theorem pos_injective {o : List Bool} {i j : Line o} (h : pos o i = pos o j) : i = j := by
-  rw [← spot_pos o i, h, spot_pos]
+theorem place_injective {o : List Bool} {i j : Line o} (h : place o i = place o j) : i = j := by
+  rw [← spot_place o i, h, spot_place]
 
-theorem pos_head : ∀ o : List Bool, pos o (head o) = 0
+theorem place_head : ∀ o : List Bool, place o (head o) = 0
   | [] => rfl
   | _ :: _ => rfl
 
-theorem pos_last : ∀ o : List Bool, pos o (last o) = o.length
+theorem place_last : ∀ o : List Bool, place o (last o) = o.length
   | [] => rfl
-  | _ :: o => congrArg Nat.succ (pos_last o)
+  | _ :: o => congrArg Nat.succ (place_last o)
 
-theorem edge_iff : ∀ (o : List Bool) (i j : Line o), Nonempty (i ⟶ j) ↔
-    (o[pos o i]? = some true ∧ pos o j = pos o i + 1) ∨
-      (o[pos o j]? = some false ∧ pos o i = pos o j + 1)
+theorem edge_neighbours : ∀ (o : List Bool) (i j : Line o), Nonempty (i ⟶ j) ↔
+    (o[place o i]? = some true ∧ place o j = place o i + 1) ∨
+      (o[place o j]? = some false ∧ place o i = place o j + 1)
   | [], _, _ => ⟨fun ⟨a⟩ => a.elim, by simp⟩
-  | _ :: _, none, none => ⟨fun ⟨a⟩ => a.elim, by simp [pos]⟩
+  | _ :: _, none, none => ⟨fun ⟨a⟩ => a.elim, by simp [place]⟩
   | b :: o, none, some j => by
-    have h : j = head o ↔ pos o j = 0 :=
-      ⟨fun h => h ▸ pos_head o, fun h => pos_injective (h.trans (pos_head o).symm)⟩
+    have h : j = head o ↔ place o j = 0 :=
+      ⟨fun h => h ▸ place_head o, fun h => place_injective (h.trans (place_head o).symm)⟩
     have e : Nonempty (Quiver.Hom (V := Line (b :: o)) none (some j)) ↔ b = true ∧ j = head o :=
       ⟨fun ⟨a⟩ => a.down, fun a => ⟨⟨a⟩⟩⟩
     rw [e, h]
-    simp [pos]
+    simp [place]
   | b :: o, some i, none => by
-    have h : i = head o ↔ pos o i = 0 :=
-      ⟨fun h => h ▸ pos_head o, fun h => pos_injective (h.trans (pos_head o).symm)⟩
+    have h : i = head o ↔ place o i = 0 :=
+      ⟨fun h => h ▸ place_head o, fun h => place_injective (h.trans (place_head o).symm)⟩
     have e : Nonempty (Quiver.Hom (V := Line (b :: o)) (some i) none) ↔ b = false ∧ i = head o :=
       ⟨fun ⟨a⟩ => a.down, fun a => ⟨⟨a⟩⟩⟩
     rw [e, h]
-    simp [pos]
+    simp [place]
   | b :: o, some i, some j => by
-    refine (edge_iff o i j).trans ?_
-    simp [pos]
+    refine (edge_neighbours o i j).trans ?_
+    simp [place]
 
 theorem edge_unique : ∀ (o : List Bool) (i j : Line o) (a a' : i ⟶ j), a = a'
   | [], _, _, a, _ => a.elim
@@ -264,7 +264,7 @@ end Line
 /-! ### Cycles -/
 
 namespace Cycle
-open Line (pos spot)
+open Line (place spot)
 variable (c : Bool) (o : List Bool)
 
 /-- The orientation of the edge from position t to position t+1, where the
@@ -273,8 +273,8 @@ def turn (t : ℕ) : Bool := o.getD t c
 
 /-- The edge at position t runs from i to j. -/
 def Joins (t : ℕ) (i j : Line o) : Prop :=
-  (turn c o t = true ∧ pos o i = t ∧ pos o j = (t + 1) % (o.length + 1)) ∨
-    (turn c o t = false ∧ pos o i = (t + 1) % (o.length + 1) ∧ pos o j = t)
+  (turn c o t = true ∧ place o i = t ∧ place o j = (t + 1) % (o.length + 1)) ∨
+    (turn c o t = false ∧ place o i = (t + 1) % (o.length + 1) ∧ place o j = t)
 
 theorem turn_closing : turn c o o.length = c := by simp [turn]
 
@@ -284,9 +284,9 @@ theorem turn_line {t : ℕ} (h : t < o.length) (b : Bool) : turn c o t = b ↔ o
 variable {c o}
 
 /-- Whether an edge is the closing one. -/
-def closing {i j : Cycle c o} (a : i ⟶ j) : Bool := Sum.isRight (α := Line.Edge o i j) a
+def closes {i j : Cycle c o} (a : i ⟶ j) : Bool := Sum.isRight (α := Line.Edge o i j) a
 
-theorem closing_unique {i j : Cycle c o} {a a' : i ⟶ j} (h : closing a = closing a') : a = a' := by
+theorem closes_unique {i j : Cycle c o} {a a' : i ⟶ j} (h : closes a = closes a') : a = a' := by
   match a, a' with
   | .inl a, .inl a' => exact congrArg Sum.inl (Line.edge_unique o i j a a')
   | .inr ⟨_⟩, .inr ⟨_⟩ => rfl
@@ -294,34 +294,34 @@ theorem closing_unique {i j : Cycle c o} {a a' : i ⟶ j} (h : closing a = closi
   | .inr _, .inl _ => exact Bool.noConfusion h
 
 theorem edge_position {i j : Cycle c o} (a : i ⟶ j) :
-    ∃ t ≤ o.length, Joins c o t i j ∧ closing a = decide (t = o.length) := by
+    ∃ t ≤ o.length, Joins c o t i j ∧ closes a = decide (t = o.length) := by
   match a with
   | .inl a =>
-    have hi := Line.pos_le o i
-    have hj := Line.pos_le o j
-    rcases (Line.edge_iff o i j).mp ⟨a⟩ with ⟨h, e⟩ | ⟨h, e⟩
-    · have lt : pos o i < o.length := by omega
-      refine ⟨pos o i, lt.le, .inl ⟨(turn_line c o lt _).mpr h, rfl, ?_⟩,
+    have hi := Line.place_le o i
+    have hj := Line.place_le o j
+    rcases (Line.edge_neighbours o i j).mp ⟨a⟩ with ⟨h, e⟩ | ⟨h, e⟩
+    · have lt : place o i < o.length := by omega
+      refine ⟨place o i, lt.le, .inl ⟨(turn_line c o lt _).mpr h, rfl, ?_⟩,
         (decide_eq_false lt.ne).symm⟩
       rw [Nat.mod_eq_of_lt (Nat.succ_lt_succ lt), e]
-    · have lt : pos o j < o.length := by omega
-      refine ⟨pos o j, lt.le, .inr ⟨(turn_line c o lt _).mpr h, ?_, rfl⟩,
+    · have lt : place o j < o.length := by omega
+      refine ⟨place o j, lt.le, .inr ⟨(turn_line c o lt _).mpr h, ?_, rfl⟩,
         (decide_eq_false lt.ne).symm⟩
       rw [Nat.mod_eq_of_lt (Nat.succ_lt_succ lt), e]
   | .inr ⟨h⟩ =>
     refine ⟨o.length, le_rfl, ?_, (decide_eq_true rfl).symm⟩
     cases c
     · obtain ⟨rfl, rfl⟩ : i = Line.head o ∧ j = Line.last o := h
-      exact .inr ⟨turn_closing _ _, by rw [Line.pos_head, Nat.mod_self], Line.pos_last o⟩
+      exact .inr ⟨turn_closing _ _, by rw [Line.place_head, Nat.mod_self], Line.place_last o⟩
     · obtain ⟨rfl, rfl⟩ : i = Line.last o ∧ j = Line.head o := h
-      exact .inl ⟨turn_closing _ _, Line.pos_last o, by rw [Line.pos_head, Nat.mod_self]⟩
+      exact .inl ⟨turn_closing _ _, Line.place_last o, by rw [Line.place_head, Nat.mod_self]⟩
 
 theorem edge_at {t : ℕ} (ht : t ≤ o.length) {i j : Cycle c o} (h : Joins c o t i j) :
-    ∃ a : i ⟶ j, closing a = decide (t = o.length) := by
+    ∃ a : i ⟶ j, closes a = decide (t = o.length) := by
   rcases ht.lt_or_eq with lt | rfl
   · unfold Joins at h
     rw [Nat.mod_eq_of_lt (Nat.succ_lt_succ lt), turn_line c o lt, turn_line c o lt] at h
-    obtain ⟨a⟩ := (Line.edge_iff o i j).mpr (by
+    obtain ⟨a⟩ := (Line.edge_neighbours o i j).mpr (by
       rcases h with ⟨h, rfl, e⟩ | ⟨h, e, rfl⟩
       · exact .inl ⟨h, e⟩
       · exact .inr ⟨h, e⟩)
@@ -329,11 +329,11 @@ theorem edge_at {t : ℕ} (ht : t ≤ o.length) {i j : Cycle c o} (h : Joins c o
   · unfold Joins at h
     rw [Nat.mod_self, turn_closing] at h
     refine ⟨.inr ⟨?_⟩, (decide_eq_true rfl).symm⟩
-    have hd := Line.pos_head o
-    have la := Line.pos_last o
+    have hd := Line.place_head o
+    have la := Line.place_last o
     rcases h with ⟨rfl, a, b⟩ | ⟨rfl, a, b⟩
-    · exact ⟨Line.pos_injective (a.trans la.symm), Line.pos_injective (b.trans hd.symm)⟩
-    · exact ⟨Line.pos_injective (a.trans hd.symm), Line.pos_injective (b.trans la.symm)⟩
+    · exact ⟨Line.place_injective (a.trans la.symm), Line.place_injective (b.trans hd.symm)⟩
+    · exact ⟨Line.place_injective (a.trans hd.symm), Line.place_injective (b.trans la.symm)⟩
 
 /-! The line which starts after the edge at position z and has n edges. -/
 section Window
@@ -348,35 +348,35 @@ theorem window_at {m : ℕ} (h : m < n) :
   simp [window, h]
 
 def wrap (u : Line (window c o z n)) : Cycle c o :=
-  spot o ((z + 1 + pos _ u) % (o.length + 1))
+  spot o ((z + 1 + place _ u) % (o.length + 1))
 
 variable {c o z n}
 
-theorem pos_wrap (u : Line (window c o z n)) :
-    pos o (wrap c o z n u) = (z + 1 + pos _ u) % (o.length + 1) :=
-  Line.pos_spot o _ (Nat.le_of_lt_succ (Nat.mod_lt _ (Nat.succ_pos _)))
+theorem place_wrap (u : Line (window c o z n)) :
+    place o (wrap c o z n u) = (z + 1 + place _ u) % (o.length + 1) :=
+  Line.place_spot o _ (Nat.le_of_lt_succ (Nat.mod_lt _ (Nat.succ_pos _)))
 
 theorem window_edge {u w : Line (window c o z n)} (a : u ⟶ w) :
-    (pos _ u < n ∧ pos _ w = pos _ u + 1 ∧
-        turn c o ((z + 1 + pos _ u) % (o.length + 1)) = true) ∨
-      (pos _ w < n ∧ pos _ u = pos _ w + 1 ∧
-        turn c o ((z + 1 + pos _ w) % (o.length + 1)) = false) := by
-  have hu := (Line.pos_le _ u).trans_eq (window_length c o z n)
-  have hw := (Line.pos_le _ w).trans_eq (window_length c o z n)
-  rcases (Line.edge_iff _ u w).mp ⟨a⟩ with ⟨h, e⟩ | ⟨h, e⟩
-  · have lt : pos _ u < n := by omega
+    (place _ u < n ∧ place _ w = place _ u + 1 ∧
+        turn c o ((z + 1 + place _ u) % (o.length + 1)) = true) ∨
+      (place _ w < n ∧ place _ u = place _ w + 1 ∧
+        turn c o ((z + 1 + place _ w) % (o.length + 1)) = false) := by
+  have hu := (Line.place_le _ u).trans_eq (window_length c o z n)
+  have hw := (Line.place_le _ w).trans_eq (window_length c o z n)
+  rcases (Line.edge_neighbours _ u w).mp ⟨a⟩ with ⟨h, e⟩ | ⟨h, e⟩
+  · have lt : place _ u < n := by omega
     rw [window_at c o z n lt] at h
     exact .inl ⟨lt, e, Option.some.inj h⟩
-  · have lt : pos _ w < n := by omega
+  · have lt : place _ w < n := by omega
     rw [window_at c o z n lt] at h
     exact .inr ⟨lt, e, Option.some.inj h⟩
 
 theorem wrap_edge {u w : Line (window c o z n)} (a : u ⟶ w) :
-    ∃ e : wrap c o z n u ⟶ wrap c o z n w, closing e =
-      decide ((z + 1 + min (pos _ u) (pos _ w)) % (o.length + 1) = o.length) := by
+    ∃ e : wrap c o z n u ⟶ wrap c o z n w, closes e =
+      decide ((z + 1 + min (place _ u) (place _ w)) % (o.length + 1) = o.length) := by
   refine edge_at (Nat.le_of_lt_succ (Nat.mod_lt _ (Nat.succ_pos _))) ?_
   unfold Joins
-  rw [pos_wrap, pos_wrap, Nat.mod_add_mod]
+  rw [place_wrap, place_wrap, Nat.mod_add_mod]
   rcases window_edge a with ⟨_, e, h⟩ | ⟨_, e, h⟩
   · rw [min_eq_left (by omega), e]
     exact .inl ⟨h, rfl, rfl⟩
@@ -391,16 +391,16 @@ def around : Line (window c o z n) ⥤q Cycle c o where
 /-- Two edges into a vertex of the line which come from different sides have
 different images, as long as the cycle is not a loop. -/
 theorem around_sides (long : 0 < o.length) {u u' w : Line (window c o z n)} (a : u ⟶ w)
-    (a' : u' ⟶ w) (hu : pos _ w = pos _ u + 1) (hu' : pos _ u' = pos _ w + 1)
+    (a' : u' ⟶ w) (hu : place _ w = place _ u + 1) (hu' : place _ u' = place _ w + 1)
     (e : (around c o z n).costar w ⟨u, a⟩ = (around c o z n).costar w ⟨u', a'⟩) : False := by
-  have v : pos o (wrap c o z n u) = pos o (wrap c o z n u') :=
-    congrArg (fun x : Quiver.Costar (wrap c o z n w) => pos o x.1) e
-  have t : closing ((around c o z n).map a) = closing ((around c o z n).map a') :=
-    congrArg (fun x : Quiver.Costar (wrap c o z n w) => closing x.2) e
+  have v : place o (wrap c o z n u) = place o (wrap c o z n u') :=
+    congrArg (fun x : Quiver.Costar (wrap c o z n w) => place o x.1) e
+  have t : closes ((around c o z n).map a) = closes ((around c o z n).map a') :=
+    congrArg (fun x : Quiver.Costar (wrap c o z n w) => closes x.2) e
   replace t := (wrap_edge a).choose_spec.symm.trans (t.trans (wrap_edge a').choose_spec)
   rw [min_eq_left (by omega),
     min_eq_right (by omega), decide_eq_decide, hu] at t
-  rw [pos_wrap, pos_wrap, hu', hu] at v
+  rw [place_wrap, place_wrap, hu', hu] at v
   have two := Nat.le_of_dvd (by omega) ((Nat.modEq_iff_dvd' (by omega)).mp v)
   have one : o.length = 1 := by omega
   rw [one] at t
@@ -411,8 +411,8 @@ theorem around_lifts (long : 0 < o.length) (first : turn c o (z % (o.length + 1)
     Function.Bijective ((around c o z n).costar w) := by
   constructor
   · rintro ⟨u, a⟩ ⟨u', a'⟩ e
-    have same (h : pos _ u = pos _ u') : (⟨u, a⟩ : Quiver.Costar w) = ⟨u', a'⟩ := by
-      obtain rfl := Line.pos_injective h
+    have same (h : place _ u = place _ u') : (⟨u, a⟩ : Quiver.Costar w) = ⟨u', a'⟩ := by
+      obtain rfl := Line.place_injective h
       rw [Line.edge_unique _ _ _ a a']
     rcases window_edge a with ⟨_, h, _⟩ | ⟨_, h, _⟩ <;>
       rcases window_edge a' with ⟨_, h', _⟩ | ⟨_, h', _⟩
@@ -423,16 +423,16 @@ theorem around_lifts (long : 0 < o.length) (first : turn c o (z % (o.length + 1)
   · rintro ⟨k, e⟩
     -- It is enough to find an edge of the line at the same position.
     have found (u : Line (window c o z n)) (t : ℕ) (a : u ⟶ w)
-        (ht : (z + 1 + min (pos _ u) (pos _ w)) % (o.length + 1) = t)
-        (hk : pos o k = pos o (wrap c o z n u)) (he : closing e = decide (t = o.length)) :
+        (ht : (z + 1 + min (place _ u) (place _ w)) % (o.length + 1) = t)
+        (hk : place o k = place o (wrap c o z n u)) (he : closes e = decide (t = o.length)) :
         ∃ x, (around c o z n).costar w x = ⟨k, e⟩ := by
-      obtain rfl := Line.pos_injective hk
-      refine ⟨⟨u, a⟩, congrArg (Sigma.mk (wrap c o z n u)) (closing_unique ?_)⟩
+      obtain rfl := Line.place_injective hk
+      refine ⟨⟨u, a⟩, congrArg (Sigma.mk (wrap c o z n u)) (closes_unique ?_)⟩
       refine (wrap_edge a).choose_spec.trans (Eq.trans ?_ he.symm)
       rw [ht]
-    have hw := (Line.pos_le _ w).trans_eq (window_length c o z n)
+    have hw := (Line.place_le _ w).trans_eq (window_length c o z n)
     obtain ⟨t, ht, j, he⟩ := edge_position e
-    have at_w : pos o ((around c o z n).obj w) = (z + 1 + pos _ w) % (o.length + 1) := pos_wrap w
+    have at_w : place o ((around c o z n).obj w) = (z + 1 + place _ w) % (o.length + 1) := place_wrap w
     unfold Joins at j
     rw [at_w] at j
     rcases j with ⟨h, hk, m⟩ | ⟨h, hk, m⟩
@@ -440,40 +440,40 @@ theorem around_lifts (long : 0 < o.length) (first : turn c o (z % (o.length + 1)
           x % (o.length + 1) = t :=
         (show x % _ = t % _ from Nat.ModEq.add_right_cancel' 1 e).trans
           (Nat.mod_eq_of_lt (Nat.lt_succ_of_le ht))
-      rcases hq : pos _ w with _ | q
+      rcases hq : place _ w with _ | q
       · rw [hq] at m
         rw [back m, h] at first
         exact Bool.noConfusion first
       · rw [hq] at m
         have r := back (x := z + 1 + q) m
-        have hu : pos _ (spot (window c o z n) q) = q :=
-          Line.pos_spot _ _ (by rw [window_length]; omega)
-        obtain ⟨a⟩ := (Line.edge_iff _ (spot (window c o z n) q) w).mpr
+        have hu : place _ (spot (window c o z n) q) = q :=
+          Line.place_spot _ _ (by rw [window_length]; omega)
+        obtain ⟨a⟩ := (Line.edge_neighbours _ (spot (window c o z n) q) w).mpr
           (.inl ⟨by rw [hu, window_at c o z n (by omega), r, h], by rw [hu, hq]⟩)
         refine found _ t a ?_ ?_ he
         · rw [hu, hq, min_eq_left (Nat.le_succ q), r]
-        · rw [pos_wrap, hu, r, hk]
-    · have lt : pos _ w < n := by
+        · rw [place_wrap, hu, r, hk]
+    · have lt : place _ w < n := by
         refine lt_of_le_of_ne hw fun h' => ?_
         rw [h'] at m
         rw [m, h] at stop
         exact Bool.noConfusion stop
-      have hu : pos _ (spot (window c o z n) (pos _ w + 1)) = pos _ w + 1 :=
-        Line.pos_spot _ _ (by rw [window_length]; omega)
-      obtain ⟨a⟩ := (Line.edge_iff _ (spot (window c o z n) (pos _ w + 1)) w).mpr
+      have hu : place _ (spot (window c o z n) (place _ w + 1)) = place _ w + 1 :=
+        Line.place_spot _ _ (by rw [window_length]; omega)
+      obtain ⟨a⟩ := (Line.edge_neighbours _ (spot (window c o z n) (place _ w + 1)) w).mpr
         (.inr ⟨by rw [window_at c o z n lt, m, h], hu⟩)
       refine found _ t a ?_ ?_ he
       · rw [hu, min_eq_right (Nat.le_succ _), m]
-      · rw [pos_wrap, hu, hk, ← m, Nat.mod_add_mod, Nat.add_assoc]
+      · rw [place_wrap, hu, hk, ← m, Nat.mod_add_mod, Nat.add_assoc]
 
 theorem around_onto (hz : z ≤ o.length) (hn : o.length + o.length ≤ z + n) :
     Function.Surjective (around c o z n).obj := by
   intro k
-  have hk := Line.pos_le o k
-  refine ⟨spot _ (pos o k + (o.length - z)), Line.pos_injective ?_⟩
-  refine (pos_wrap _).trans ?_
-  rw [Line.pos_spot _ _ (by rw [window_length]; omega)]
-  rw [show z + 1 + (pos o k + (o.length - z)) = pos o k + (o.length + 1) by omega,
+  have hk := Line.place_le o k
+  refine ⟨spot _ (place o k + (o.length - z)), Line.place_injective ?_⟩
+  refine (place_wrap _).trans ?_
+  rw [Line.place_spot _ _ (by rw [window_length]; omega)]
+  rw [show z + 1 + (place o k + (o.length - z)) = place o k + (o.length + 1) by omega,
     Nat.add_mod_right, Nat.mod_eq_of_lt (Nat.lt_succ_of_le hk)]
 
 end Window

@@ -20,17 +20,17 @@ All proofs below work for an arbitrary field unless a hypothesis is written.
 | Formula | In words | Interpretation in $\mathbf{PSh}(C)$ |
 |---|---|---|
 | `finiteFree n` | $\exists v\in V^n\ \forall x\in V\ \exists! a\in R^n.\ x=\sum a_kv_k$ | All fibres have dimension $n$ and all restrictions are bijective. Equivalently $V/i\cong K^n$ for every $i$. [Proof](../representation/FreeFormula.lean) |
-| `isomorphic` | $\exists f:V\to W\ \exists h:W\to V$, linear and mutually inverse | $V/i\cong W/i$ for every $i$. [Proof](../representation/IsoFormula.lean) |
+| `isomorphic` | $\exists f:V\to W\ \exists h:W\to V$ with $f$ linear, $hf=1$ and $fh=1$ | $V/i\cong W/i$ for every $i$. [Proof](../representation/IsoFormula.lean) |
 | `primitive` | Every linear $e:V\to V$ with $e^2=e$ is $0$ or $1$ | For every $i$, the only idempotent endomorphisms of $V/i$ are $0$ and $1$. [Proof](../representation/PrimitiveFormula.lean) |
 | `nonzero` | $\neg\forall x\in V.\ x=0$ | Into every $i$ there is an arrow $j\to i$ with $V(j)\neq0$. |
 | `indecomposable` | `nonzero` and `primitive` | Both conditions |
 | `finiteType n` | $\exists c\in U^n\ \forall x\in U.\ \mathrm{prim}(x)\Rightarrow\bigvee_k x\cong c_k$ | See below |
 
-For a space with `finiteFree n`, `indecomposable` holds exactly when $n=1$.
+For a space with `finiteFree n` over a nonempty $C$, `indecomposable` holds exactly when $n=1$.
 
 **Splitting an idempotent uses no choice.** The kernel and the fixed part of $e$ are given by formulas, and $v=(v-ev)+ev$. Passing from a decomposition back to the projection uses unique description. [The table of principles](finite-dimension.md) lists the axioms of each object-language proof.
 
-**The comparison map.** A global isomorphism gives a global point of the predicate "linear and mutually inverse", hence validity of `isomorphic`. [`globalEquiv`](../representation/IsoFormula.lean) is a bijection between global isomorphisms $V\cong W$ and global witnesses. `stageEquiv` is the corresponding bijection between isomorphisms $V/i\cong W/i$ and witnesses at $i$. `comparison_stage` and `stage_restrict` say that restricting a witness is restricting the isomorphism. Over a slice, or any category with a terminal object, internal and global isomorphism coincide.
+**The comparison map.** A global isomorphism gives a global point of the predicate "$f$ is linear with inverse $h$", hence validity of `isomorphic`. [`globalEquiv`](../representation/IsoFormula.lean) is a bijection between global isomorphisms $V\cong W$ and global witnesses. `stageEquiv` is the corresponding bijection between isomorphisms $V/i\cong W/i$ and witnesses at $i$. `comparison_stage` and `stage_restrict` say that restricting a witness is restricting the isomorphism. Over a slice, or any category with a terminal object, internal and global isomorphism coincide.
 
 **The universe.** The formula `finiteType n` quantifies over a sort $U$ of codes. [MatrixCodes](../representation/MatrixCodes.lean) declares one. A code at stage $i$ consists of a dimension for each arrow into $i$ and a matrix for each arrow between them, with the functor laws. It is a strict presheaf in `Type 0` and names every vertexwise finite-dimensional space over the slice. [The relations](../representation/CodeMeaning.lean) $\cong$ and prim on codes are the formulas `isomorphic` and `primitive`, evaluated in the topos over the current stage. [`internallyFiniteType_codes`](../representation/MatrixCodes.lean) proves that any other complete family of codes for vertexwise finite-dimensional spaces gives the same answer.
 
@@ -42,8 +42,10 @@ Unwound, there is one $n$ such that for each stage $i$ there are $n$ spaces $c_1
 
 * **Ranks vary inside the quantifier.** A code carries a dimension for every arrow into the stage. The bound $n$ counts classes and does not bound a dimension.
 * **Equivalence is tested over the slice.** Two spaces that become isomorphic over every stage are counted once.
-* **The zero space counts.** The candidate uses `primitive` in place of `indecomposable`. The formula `nonzero` is tested after every restriction, so it would discard $K\to0$ over an arrow. Admitting zero adds one class.
+* **The zero space counts.** The candidate uses `primitive` in place of `indecomposable`. The formula `nonzero` is tested after every restriction, so [it fails for $K\to0$ and holds for $0\to K$](../representation/FormulaTests.lean). With `primitive` alone both representations are counted, together with the zero space.
 * **Restricting $U$ to locally finite free spaces makes the condition empty.** [For every $C$ there are at most two classes](../representation/LocalFreeCollapse.lean), the zero space and the constant line.
+
+**Limits.** The interpretation is for presheaf toposes on small categories in `Type 0` with a constant field. The bound $n$ is one external number for all stages. The core language has no dependent types, so decoding a code into a space takes place outside the formula. The two relations on $U$ are symbols of the signature whose interpretation is the one described above.
 
 ## B · Three separating examples
 

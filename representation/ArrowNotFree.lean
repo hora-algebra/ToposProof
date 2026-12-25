@@ -148,7 +148,8 @@ theorem points_faithful {A B : Linear K C} (f g : A ⟶ B)
 
 /-- The zero map `K → K` is free of rank 1 at each of the two points and is
 free of no rank on the arrow. The vertices are jointly faithful, but freeness
-at both of them does not give freeness: they do not cover the terminal object. -/
+at both of them does not give freeness. A cover of the terminal presheaf must
+contain an element over the vertex whose slice sees the arrow. -/
 theorem points_not_cover (K : Type) [Field K] :
     (∀ i, Holds (eval (finiteFree 1)
       ((arrowSpace (0 : K →ₗ[K] K)).pull (vertexPoint i)).symbols.ops)) ∧
