@@ -154,14 +154,14 @@ Take the quiver of type $A_3$ with both edges into the middle vertex. It covers 
 
 ## Reproduction
 
-At commit `045ea60b96a57ffa6f112b53863c1f48ef5b5f0e`, with Lean 4.37.0-rc1, Python 3.11 or later and the dependencies in `lake-manifest.json`, run from the repository root
+At commit `d3d9767957b215f3c576753eb7a09d7e5867b546`, with Lean 4.37.0-rc1, Python 3.11 or later and the dependencies in `lake-manifest.json`, run from the repository root
 
 ```sh
 lake exe cache get
-python3 -I -S -B representation/check.py --mutations --bridge --jobs 2
+python3 -I -S -B representation/check.py --mutations --bridge --jobs 1
 python3 -B -m unittest -q test_finite
 ```
 
-The run in an empty build directory compiled 67 modules of this track and the metatheory. The 260 printed dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`. [Fifteen altered statements](../representation/mutations.py) were rejected, each in its own proof. Among them are local isomorphism replaced by global isomorphism, rank $n=1$ by $n\le1$, a cycle in place of a line, and a local section in place of a global one. The complement certificate of R1 was replayed in the shear model. The Python tests compare the formulas with their object-language versions and check the axiom lists of [the splitting proofs](finite-dimension.md).
+The run in an empty build directory compiled 68 modules of this track and the metatheory. The 264 printed dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`. [Sixteen altered statements](../representation/mutations.py) were rejected, each in its own proof. Among them are local isomorphism replaced by global isomorphism, rank $n=1$ by $n\le1$, a cycle in place of a line, and a local section in place of a global one. The complement certificate of R1 was replayed in the shear model. The Python tests compare the formulas with their object-language versions and check the axiom lists of [the splitting proofs](finite-dimension.md).
 
 [`release/second.py`](../release/second.py) compares kind, statement digest and axioms of every public declaration with [stored tables](../release/second). The tables detect later changes of a statement. They do not certify that it expresses the intended mathematics.
