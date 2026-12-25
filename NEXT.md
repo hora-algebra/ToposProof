@@ -10,8 +10,8 @@ The first programme passed 12 milestones. An independent AI agent reviewed the i
 |---|---|---:|
 | Platform | [P7](#p7) · [P8](#p8) · [P9](#p9) · [P10](#p10) | 32 / 34 |
 | General relativity | [G4](#g4) · [G5](#g5) · [G6](#g6) | 22 / 33 |
-| Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 0 / 33 |
-| Total | 5 of 10 milestones | 54 / 100 |
+| Representations | [R4](#r4) · [R5](#r5) · [R6](#r6) | 33 / 33 |
+| Total | 8 of 10 milestones | 87 / 100 |
 
 ## Platform
 
@@ -96,25 +96,31 @@ A useful test is $g_\varepsilon=(1+\varepsilon)\eta$ with $\varepsilon^2=0$ and 
 
 **A · Finite type in the internal language · 11 points**
 
-- [ ] **4** Specify finite dimension and indecomposability over a constant field in the internal language, with explicit size bounds or a schema. Track the principles used to obtain splittings.
-- [ ] **4** Define internal isomorphism and finiteness of the collection of classes. Construct the comparison map from global isomorphisms to internal existence and identify its meaning under restriction.
-- [ ] **3** State a precise candidate for an internal finite-type criterion. Explain how its quantifiers treat varying ranks and the difference between local and global equivalence.
+[Formulas and candidate](docs/finite-type.md#a--the-formulas) · [Principles used by the object proofs](docs/finite-dimension.md) · [Reproduction](docs/finite-type.md#reproduction)
+
+- [x] **4** Specify finite dimension and indecomposability over a constant field in the internal language, with explicit size bounds or a schema. Track the principles used to obtain splittings.
+- [x] **4** Define internal isomorphism and finiteness of the collection of classes. Construct the comparison map from global isomorphisms to internal existence and identify its meaning under restriction.
+- [x] **3** State a precise candidate for an internal finite-type criterion. Explain how its quantifiers treat varying ranks and the difference between local and global equivalence.
 
 ### R5
 
 **B · Separating examples · 11 points**
 
-- [ ] **4** For one arrow, show why the vertexwise finite-dimensional representation $k\to0$ escapes the candidate of local finite freeness. Pin down the direction of restriction and the covering notion.
-- [ ] **4** For the complex trivial and sign representations of $C_2$, prove internal existence of an isomorphism and failure of global equivariant isomorphism. Interpret the same isomorphism formula in both tests.
-- [ ] **3** For two parallel arrows compute local and global isomorphism for the family $(1,\lambda)$. Include parameter pairs that force any difference in the two tests to be visible, or prove coincidence for this family.
+[The three examples](docs/finite-type.md#b--three-separating-examples)
+
+- [x] **4** For one arrow, show why the vertexwise finite-dimensional representation $k\to0$ escapes the candidate of local finite freeness. Pin down the direction of restriction and the covering notion.
+- [x] **4** For the complex trivial and sign representations of $C_2$, prove internal existence of an isomorphism and failure of global equivariant isomorphism. Interpret the same isomorphism formula in both tests.
+- [x] **3** For two parallel arrows compute local and global isomorphism for the family $(1,\lambda)$. Include parameter pairs that force any difference in the two tests to be visible, or prove coincidence for this family.
 
 ### R6
 
 **C · Comparison with finite representation type · 11 points**
 
-- [ ] **5** Test the candidate on a single arrow, two parallel arrows, a loop and different orientations of $A_3$. For each give a verified agreement or a counterexample.
-- [ ] **6** Prove both directions between a topos criterion and finite representation type for an explicit general family of finite connected quivers. The criterion must avoid encoding the external classification or the ADE list.
+[Tests of the candidate](docs/finite-type.md#the-candidate-against-external-finite-type) · [Criterion and Gabriel's theorem](docs/finite-type.md#a-criterion-for-every-finite-quiver)
+
+- [x] **5** Test the candidate on a single arrow, two parallel arrows, a loop and different orientations of $A_3$. For each give a verified agreement or a counterexample.
+- [x] **6** Prove both directions between a topos criterion and finite representation type for an explicit general family of finite connected quivers. The criterion must avoid encoding the external classification or the ADE list.
 
 ## Longer term
 
-The [GR research map](ROADMAP.md) also covers variational principles, matter, exact solutions, weak fields, causality and the initial value problem. For the [Dynkin topos question](https://dualab.ryuyahora.jp/Dynkin+topos) the goal is an internal explanation of the full ADE classification and the role of positive roots. Both programmes extend beyond these checks.
+The [GR research map](ROADMAP.md) also covers variational principles, matter, exact solutions, weak fields, causality and the initial value problem. For the [Dynkin topos question](https://dualab.ryuyahora.jp/Dynkin+topos) the criterion in [R6](#r6) recovers the ADE list and the bijection with positive roots from the splitting of self-extensions. It still quantifies over indecomposable spaces from outside and asks for global sections. An explanation by one formula of the internal language remains open. Both programmes extend beyond these checks.

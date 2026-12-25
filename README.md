@@ -6,7 +6,7 @@
 
 ToposProof aims to let mathematicians write a proof in the internal language of a topos, state exactly which axioms it uses, and interpret it in any model satisfying those axioms. The first two applications are **general relativity in synthetic differential geometry** and **topos-theoretic representation theory**.
 
-**Status · 13 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Lean, Agda and Rocq](docs/common-semantics.md#three-host-replay) interpret all 23 rules in arbitrary elementary toposes. All three check the same proof of local existence. Lean also exhibits an example where the object has no global point.
+**Status · 25 December 2026.** [ToposProof/1](docs/core.md) checks intuitionistic higher-order proofs with Python 3.11+ and its standard library. [Typed substitution](metatheory/Substitution.lean) is proved separately in Lean. [User theories](docs/theory.md) support typed operations, named axioms and interpretations. [The Lean soundness theorem](docs/semantics.md) interprets typed derivations in any elementary topos. [TPW/2](docs/wide.md) checks a proof against a separately declared theory and theorem, with exact byte round trips proved in Lean. [TPW/1](docs/wire.md) remains supported. [Lean, Agda and Rocq](docs/common-semantics.md#three-host-replay) interpret all 23 rules in arbitrary elementary toposes. All three check the same proof of local existence. Lean also exhibits an example where the object has no global point.
 
 ## Progress
 
@@ -14,7 +14,7 @@ ToposProof aims to let mathematicians write a proof in the internal language of 
 | Programme | Milestones complete | Platform | General relativity | Representations | Accepted points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [First](MILESTONES.md) | 12 / 12 | 50 / 50 | 25 / 25 | 25 / 25 | **100 / 100** |
-| [Second](NEXT.md) | 5 / 10 | 32 / 34 | 22 / 33 | 0 / 33 | **54 / 100** |
+| [Second](NEXT.md) | 8 / 10 | 32 / 34 | 22 / 33 | 33 / 33 | **87 / 100** |
 <!-- /scores -->
 
 The first programme tested the kernel, its interpretations and the first two applications. After all twelve milestones passed, the project proposed ten follow-up milestones in a second programme. Each programme has its own 100-point checklist. The points record passed checks. They give no percentage for the completion of GR, representation theory or the proof assistant.
@@ -87,9 +87,11 @@ In the [smooth four-dimensional model](docs/smooth-chart.md), every perfect metr
 
 [Families on a fixed chart](docs/solution-families.md) are represented by an object over the prescribed data. In the smooth model, its points at any sheaf $X$ correspond to solutions on $X\times R^4$ with differentiation only in the spacetime directions. This correspondence commutes with changes of parameter and satisfies descent.
 
+[Smooth families and first variations](docs/smooth-families.md) identify these points in ordinary terms. An open set of parameters gives jointly smooth families of solutions. The infinitesimal parameter gives pairs of a solution and a first variation satisfying the explicit linearized equation. All prescribed fields may vary, and changes of coordinates act by the Lie derivative.
+
 [The comparison theorem](docs/comparison-rep.md#three-classes-and-an-infinite-family) counts external isomorphism classes of vertexwise finite-dimensional indecomposable models over $\mathbb C$. There are exactly three for one arrow. With two parallel arrows there is an injection from $\mathbb C$.
 
-The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? Finding a [condition in the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) that explains this is an open research goal.
+The representation programme follows [duaLab](https://dualab.ryuyahora.jp/Topos-theoretic+representation+theories). With the presheaf convention, internal vector spaces in $\mathbf{PSh}(FQ)$ give representations of $Q^{\mathrm{op}}$. Why do the ADE diagrams govern finite representation type? [A criterion in the topos](docs/finite-type.md#a-criterion-for-every-finite-quiver) answers without naming them. For a finite quiver over any field, there are finitely many indecomposables exactly when every self-extension of an indecomposable space has a global section. [Gabriel's theorem](docs/finite-type.md#where-the-dynkin-diagrams-come-from) follows. The section exists internally in cases of infinite type, so its being global matters. Whether [one formula of the internal language](https://dualab.ryuyahora.jp/Dynkin+topos) can express the condition remains open.
 
 ## Milestones
 
@@ -155,6 +157,10 @@ ToposProof は、トポスの内部言語で証明を書き、必要な公理を
 
 [解の族](docs/solution-families.md)については、固定した4次元の座標空間で、解対象のパラメータ付きの点が、時空方向だけに微分する場の方程式の解に対応することを証明しました。パラメータを任意の層に取ることができ、パラメータの引き戻しと被覆上での貼り合わせにも対応します。
 
+[滑らかな族と一次変分](docs/smooth-families.md)では、パラメータを普通の開集合に取ると滑らかな解の族に、2乗が0になる無限小に取ると背景の解と線形化方程式の解の組に、双方向に対応することを証明しました。座標変換による一次変分はリー微分で表され、ゲージによる商は取っていません。
+
 二つの応用はいずれも、**公理からの理論展開・具体的モデルの構成・古典理論との比較**に分けて進めます。一般相対論では無限小の平行移動から場の方程式を組み立てます。表現論では同じ線形代数がトポスによってどう変わるかを調べ、Gabriel の定理に現れる ADE 型を内部から説明する条件を探ります。
+
+[有限表現型の判定条件](docs/finite-type.md)では、直既約なベクトル空間の自己拡大がすべて大域的に分裂することと、有限表現型であることが、任意の体と有限箙について同値であると証明しました。ADE 型の一覧はこの条件に現れず、そこから組合せ論によって導かれます。内部で存在する切断だけでは足りないことも、4本の辺をもつ星型の箙で確かめました。条件全体を内部言語の一つの論理式で書けるかは未解決です。
 
 [第1期の達成基準](MILESTONES.md) · [先行研究との関係](docs/related-work.md) · [従来のGR研究報告（PDF）](docs/research-ja.pdf) · [組版用ソース](docs/research-ja.tex)

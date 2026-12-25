@@ -60,7 +60,7 @@ The right side has explicit conditions on the fields. [Vertical transport](../co
 
 ## Scope
 
-The proof language supplies the field formula, uniqueness and the residual comparison. Lean supplies the categorical constructions, the smooth sheaf interpretation and the external bijection via `Equiv.ofBijective`. A fixed chart, its coordinates and a chosen observer are part of this comparison. The general comparison of parameterized atlases, the linearized equation and a gauge quotient require further work. See [G6](../NEXT.md#g6).
+The proof language supplies the field formula, uniqueness and the residual comparison. Lean supplies the categorical constructions, the smooth sheaf interpretation and the external bijection via `Equiv.ofBijective`. A fixed chart, its coordinates and a chosen observer are part of this comparison. [Smooth families and first variations](smooth-families.md) treat ordinary parameters, changes of spacetime coordinates and the linearized equation on this chart. Parameterized atlases and a gauge quotient require further work.
 
 ## Reproduction
 

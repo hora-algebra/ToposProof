@@ -141,3 +141,17 @@ For a connected quiver, condition 3 is a statement about its underlying graph. [
 [Gabriel](../representation/Gabriel.lean) states both as `splits_iff_dynkin` and `finite_iff_dynkin`. The second is Gabriel's theorem. The list is an output of the combinatorial step. It does not occur in the criterion or in its comparison with finite type.
 
 **Limits.** Exactness and splitting are formulas of the internal language. The condition as a whole is external. It quantifies over global objects, and it uses vertexwise finite dimension, indecomposability and a global witness. No single internal formula is shown to express finite type. The criterion tests the same indecomposables whose classes are counted, so it characterizes finite type structurally and gives no decision procedure. The toposes are presheaves on free categories of quivers with finitely many vertices. That hypothesis is needed, since on infinitely many vertices without edges every self-extension splits. The homological argument, with the Tits form, is classical in the representation theory of quivers.
+
+## Reproduction
+
+At commit `045ea60b96a57ffa6f112b53863c1f48ef5b5f0e`, with Lean 4.37.0-rc1, Python 3.11 or later and the dependencies in `lake-manifest.json`, run from the repository root
+
+```sh
+lake exe cache get
+python3 -I -S -B representation/check.py --mutations --bridge --jobs 2
+python3 -B -m unittest -q test_finite
+```
+
+The run in an empty build directory compiled 67 modules of this track and the metatheory. The 260 printed dependency lists contain only `propext`, `Classical.choice` and `Quot.sound`. [Fifteen altered statements](../representation/mutations.py) were rejected, each in its own proof. Among them are local isomorphism replaced by global isomorphism, rank $n=1$ by $n\le1$, a cycle in place of a line, and a local section in place of a global one. The complement certificate of R1 was replayed in the shear model. The Python tests compare the formulas with their object-language versions and check the axiom lists of [the splitting proofs](finite-dimension.md).
+
+[`release/second.py`](../release/second.py) compares kind, statement digest and axioms of every public declaration with [stored tables](../release/second). The tables detect later changes of a statement. They do not certify that it expresses the intended mathematics.
